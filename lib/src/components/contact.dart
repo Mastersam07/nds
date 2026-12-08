@@ -102,34 +102,31 @@ class NdsContactBlock extends StatelessWidget {
     final linkSize = compact ? NdsLinkSize.md : NdsLinkSize.lg;
 
     Widget item(NdsContactItem item) {
-      final Widget value;
-      if (item.text case final text?) {
-        value = Text(text, style: textStyle);
-      } else if (item.links.isNotEmpty) {
-        value = Wrap(
+      final Widget value = switch (item) {
+        NdsContactItem(:final text?) => Text(text, style: textStyle),
+        NdsContactItem(:final links) when links.isNotEmpty => Wrap(
           crossAxisAlignment: .end,
           children: [
-            for (var i = 0; i < item.links.length; i++) ...[
+            for (final (i, link) in links.indexed) ...[
               Semantics(
-                label: item.links[i].semanticLabel,
-                child: NdsLink(label: item.links[i].label, onPressed: item.links[i].onPressed, size: linkSize),
+                label: link.semanticLabel,
+                child: NdsLink(label: link.label, onPressed: link.onPressed, size: linkSize),
               ),
-              if (i < item.links.length - 1) Text(', ', style: textStyle),
+              if (i < links.length - 1) Text(', ', style: textStyle),
             ],
           ],
-        );
-      } else {
-        value = Column(
+        ),
+        NdsContactItem(:final entries) => Column(
           crossAxisAlignment: .stretch,
           mainAxisSize: .min,
           children: [
-            for (var i = 0; i < item.entries.length; i++)
+            for (final (i, entry) in entries.indexed)
               Container(
                 padding: .only(
                   top: i == 0 ? 0 : NdsSpacing.s150,
-                  bottom: i == item.entries.length - 1 ? 0 : NdsSpacing.s150,
+                  bottom: i == entries.length - 1 ? 0 : NdsSpacing.s150,
                 ),
-                decoration: i == item.entries.length - 1
+                decoration: i == entries.length - 1
                     ? null
                     : BoxDecoration(
                         border: Border(bottom: BorderSide(color: c.borderSubtle)),
@@ -139,17 +136,17 @@ class NdsContactBlock extends StatelessWidget {
                   mainAxisSize: .min,
                   children: [
                     Text(
-                      item.entries[i].region,
+                      entry.region,
                       style: (i == 0 ? t.labelSmallRegular : t.labelMediumRegular).copyWith(color: c.textSecondary),
                     ),
                     const SizedBox(height: NdsSpacing.s025),
-                    Text(item.entries[i].text, style: textStyle),
+                    Text(entry.text, style: textStyle),
                   ],
                 ),
               ),
           ],
-        );
-      }
+        ),
+      };
       final labelGap = item.entries.isNotEmpty ? NdsSpacing.s150 : NdsSpacing.s050;
       return Semantics(
         container: true,
@@ -194,9 +191,9 @@ class NdsContactBlock extends StatelessWidget {
             ),
             SizedBox(height: compact ? NdsSpacing.s200 : NdsSpacing.s300),
           ],
-          for (var i = 0; i < items.length; i++) ...[
+          for (final (i, entry) in items.indexed) ...[
             if (i > 0) SizedBox(height: compact ? NdsSpacing.s150 : NdsSpacing.s200),
-            item(items[i]),
+            item(entry),
           ],
         ],
       ),

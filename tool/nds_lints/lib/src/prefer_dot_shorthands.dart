@@ -139,44 +139,32 @@ class _Visitor extends SimpleAstVisitor<void> {
 
   /// The class or enum Dart resolves a shorthand against at [node], or null
   /// where there is no usable context type.
-  InterfaceElement? _contextElement(Expression node) {
-    final type = _contextType(node);
-    return type is InterfaceType ? type.element : null;
-  }
+  InterfaceElement? _contextElement(Expression node) => switch (_contextType(node)) {
+    InterfaceType(:final element) => element,
+    _ => null,
+  };
 
   DartType? _contextType(Expression node) {
     final parent = node.parent;
-    switch (parent) {
-      case ArgumentList():
-        return node.correspondingParameter?.type;
-      case NamedArgument():
-        return parent.correspondingParameter?.type;
-      case ParenthesizedExpression():
-        return _contextType(parent);
-      case ConditionalExpression() when node != parent.condition:
-        return _contextType(parent);
-      case VariableDeclaration(parent: VariableDeclarationList(type: final declared?)) when parent.initializer == node:
-        return declared.type;
-      case AssignmentExpression(operator: Token(type: TokenType.EQ)) when parent.rightHandSide == node:
-        return parent.writeType;
-      case FormalParameterDefaultClause(parent: FormalParameter(:final declaredFragment)):
-        return declaredFragment?.element.type;
-      case BinaryExpression(operator: Token(type: TokenType.EQ_EQ || TokenType.BANG_EQ))
-          when parent.rightOperand == node:
-        return parent.leftOperand.staticType;
-      case ReturnStatement():
-        return _declaredReturnType(parent);
-      case ExpressionFunctionBody():
-        return _declaredReturnType(parent);
-      case ListLiteral(typeArguments: TypeArgumentList(arguments: [final element])):
-        return element.type;
-      case ConstantPattern():
-        return _scrutineeType(parent);
-      case SwitchExpressionCase(parent: final SwitchExpression switchExpression) when parent.expression == node:
-        return _contextType(switchExpression);
-      default:
-        return null;
-    }
+    return switch (parent) {
+      ArgumentList() => node.correspondingParameter?.type,
+      NamedArgument() => parent.correspondingParameter?.type,
+      ParenthesizedExpression() => _contextType(parent),
+      ConditionalExpression() when node != parent.condition => _contextType(parent),
+      VariableDeclaration(parent: VariableDeclarationList(type: final declared?)) when parent.initializer == node =>
+        declared.type,
+      AssignmentExpression(operator: Token(type: TokenType.EQ)) when parent.rightHandSide == node => parent.writeType,
+      FormalParameterDefaultClause(parent: FormalParameter(:final declaredFragment)) => declaredFragment?.element.type,
+      BinaryExpression(operator: Token(type: TokenType.EQ_EQ || TokenType.BANG_EQ)) when parent.rightOperand == node =>
+        parent.leftOperand.staticType,
+      ReturnStatement() => _declaredReturnType(parent),
+      ExpressionFunctionBody() => _declaredReturnType(parent),
+      ListLiteral(typeArguments: TypeArgumentList(arguments: [final element])) => element.type,
+      ConstantPattern() => _scrutineeType(parent),
+      SwitchExpressionCase(parent: final SwitchExpression switchExpression) when parent.expression == node =>
+        _contextType(switchExpression),
+      _ => null,
+    };
   }
 
   /// The return type a function declares, for a `return` or `=>` inside it.
@@ -195,14 +183,13 @@ class _Visitor extends SimpleAstVisitor<void> {
   /// The switched-on type, for `case Type.member` and switch expression arms.
   DartType? _scrutineeType(ConstantPattern pattern) {
     // `case .a || .b:` and `(.a)`: the constants share the switch's type.
-    AstNode? guarded = pattern.parent;
-    while (guarded is LogicalOrPattern || guarded is LogicalAndPattern || guarded is ParenthesizedPattern) {
-      guarded = guarded!.parent;
-    }
-    if (guarded is! GuardedPattern) return null;
-    return switch (guarded.parent) {
-      SwitchPatternCase(parent: SwitchStatement(:final expression)) => expression.staticType,
-      SwitchExpressionCase(parent: SwitchExpression(:final expression)) => expression.staticType,
+    final guarded = pattern.parent?.thisOrAncestorMatching(
+      (n) => n is! LogicalOrPattern && n is! LogicalAndPattern && n is! ParenthesizedPattern,
+    );
+    return switch (guarded) {
+      GuardedPattern(parent: SwitchPatternCase(parent: SwitchStatement(:final expression))) => expression.staticType,
+      GuardedPattern(parent: SwitchExpressionCase(parent: SwitchExpression(:final expression))) =>
+        expression.staticType,
       _ => null,
     };
   }

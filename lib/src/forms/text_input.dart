@@ -281,26 +281,7 @@ class _NdsTextareaState extends State<NdsTextarea> with NdsTextFieldOwner<NdsTex
       },
     );
 
-    String? hint = widget.hint;
-    if (maxLength != null) {
-      return ValueListenableBuilder<TextEditingValue>(
-        valueListenable: controller,
-        builder: (context, value, _) {
-          final left = maxLength - value.text.characters.length;
-          final count = left == 1 ? 'You have 1 character remaining' : 'You have $left characters remaining';
-          return NdsFieldLayout(
-            label: widget.label,
-            required: widget.required,
-            optional: widget.optional,
-            enabled: widget.enabled,
-            hint: hint == null ? count : '$hint $count',
-            error: widget.errorText,
-            control: control,
-          );
-        },
-      );
-    }
-    return NdsFieldLayout(
+    Widget layout(String? hint) => NdsFieldLayout(
       label: widget.label,
       required: widget.required,
       optional: widget.optional,
@@ -308,6 +289,19 @@ class _NdsTextareaState extends State<NdsTextarea> with NdsTextFieldOwner<NdsTex
       hint: hint,
       error: widget.errorText,
       control: control,
+    );
+
+    if (maxLength == null) return layout(widget.hint);
+    return ValueListenableBuilder<TextEditingValue>(
+      valueListenable: controller,
+      builder: (context, value, _) {
+        final left = maxLength - value.text.characters.length;
+        final count = left == 1 ? 'You have 1 character remaining' : 'You have $left characters remaining';
+        return layout(switch (widget.hint) {
+          final hint? => '$hint $count',
+          null => count,
+        });
+      },
     );
   }
 }

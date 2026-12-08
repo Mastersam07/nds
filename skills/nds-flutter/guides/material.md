@@ -8,7 +8,7 @@ import 'package:nds_flutter/nds_flutter.dart';
 
 NdsApp(
   localizationsDelegates: ndsMaterialLocalizationsDelegates,
-  builder: (context, child) => NdsMaterial(child: child!),
+  builder: (context, child) => NdsMaterial(child: child ?? const SizedBox.shrink()),
   home: const HomePage(),
 );
 ```
@@ -21,7 +21,7 @@ Inside your own `MaterialApp`:
 final nds = NdsThemeData();
 MaterialApp(
   theme: ndsMaterialThemeFrom(nds),
-  builder: (context, child) => NdsTheme(data: nds, child: child!),
+  builder: (context, child) => NdsTheme(data: nds, child: child ?? const SizedBox.shrink()),
 );
 ```
 

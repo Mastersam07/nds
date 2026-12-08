@@ -58,12 +58,7 @@ class NdsBrandScale {
     final hsl = HSLColor.fromColor(seed);
     final l = hsl.lightness;
     Color step(int i) {
-      final double lightness;
-      if (i < 6) {
-        lightness = l + (ladder[i] - anchor) / (1 - anchor) * (1 - l);
-      } else {
-        lightness = l * ladder[i] / anchor;
-      }
+      final lightness = i < 6 ? l + (ladder[i] - anchor) / (1 - anchor) * (1 - l) : l * ladder[i] / anchor;
       final saturation = i < 3 ? math.min(hsl.saturation, 0.6) : hsl.saturation;
       return hsl.withLightness(lightness.clamp(0.0, 1.0).toDouble()).withSaturation(saturation).toColor();
     }

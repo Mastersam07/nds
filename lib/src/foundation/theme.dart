@@ -90,11 +90,8 @@ class NdsTheme extends StatelessWidget {
   final bool responsive;
   final Widget child;
 
-  static NdsThemeData of(BuildContext context) {
-    final scope = context.dependOnInheritedWidgetOfExactType<_NdsThemeScope>();
-    assert(scope != null, 'No NdsTheme found. Wrap your app in NdsApp or NdsTheme.');
-    return scope!.data;
-  }
+  static NdsThemeData of(BuildContext context) =>
+      maybeOf(context) ?? (throw FlutterError('No NdsTheme found. Wrap your app in NdsApp or NdsTheme.'));
 
   static NdsThemeData? maybeOf(BuildContext context) =>
       context.dependOnInheritedWidgetOfExactType<_NdsThemeScope>()?.data;

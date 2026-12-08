@@ -153,11 +153,11 @@ class _NdsHeaderState extends State<NdsHeader> {
     final c = theme.colors;
     final mobile = (widget.device ?? theme.device) == .mobile;
     final divider = Container(height: NdsBorderWidth.thin, color: c.borderSubtle);
-    final rows = widget.loading
-        ? _loading(context, mobile)
-        : mobile
-        ? _mobile(context)
-        : _desktop(context);
+    final rows = switch ((widget.loading, mobile)) {
+      (true, _) => _loading(context, mobile),
+      (false, true) => _mobile(context),
+      (false, false) => _desktop(context),
+    };
     return Semantics(
       container: true,
       explicitChildNodes: true,
@@ -172,11 +172,11 @@ class _NdsHeaderState extends State<NdsHeader> {
             divider,
             NdsContainer(child: rows.nav),
             divider,
-            if (!widget.loading && mobile && _searchOpen && widget.onSearch != null) ...[
+            if (widget.onSearch case final onSearch? when !widget.loading && mobile && _searchOpen) ...[
               Padding(
                 padding: const .symmetric(vertical: NdsSpacing.s150),
                 child: NdsContainer(
-                  child: NdsSearchField(placeholder: widget.searchPlaceholder, onSubmitted: widget.onSearch!),
+                  child: NdsSearchField(placeholder: widget.searchPlaceholder, onSubmitted: onSearch),
                 ),
               ),
               divider,
@@ -227,9 +227,9 @@ class _NdsHeaderState extends State<NdsHeader> {
                 child: Row(
                   crossAxisAlignment: .stretch,
                   children: [
-                    for (var i = 0; i < widget.navigation.length; i++)
+                    for (final (i, item) in widget.navigation.indexed)
                       _DesktopItem(
-                        item: widget.navigation[i],
+                        item: item,
                         open: _openIndex == i,
                         onToggle: () => setState(() => _openIndex = _openIndex == i ? null : i),
                         onClose: () => setState(() => _openIndex = null),
@@ -341,37 +341,33 @@ class _NdsHeaderState extends State<NdsHeader> {
   Widget _mobileMenu(BuildContext context) {
     final c = NdsTheme.of(context).colors;
     final items = widget.navigation;
-    final drill = _drillIndex;
-    final List<Widget> rows;
-    if (widget.mobileMenu == .drillDown && drill != null) {
-      final item = items[drill];
-      rows = [
+    final rows = switch ((widget.mobileMenu, _drillIndex)) {
+      (.drillDown, final drill?) => [
         _MobileRow(
           label: widget.backLabel,
           leading: RotatedBox(quarterTurns: 1, child: NdsIcon(NdsIcons.caret, size: NdsIconSize.sm)),
           onPressed: () => setState(() => _drillIndex = null),
         ),
-        _MobileGroupLabel(item.subMenuHeading ?? item.label),
-        for (final link in item.links) _MobileRow(label: link.label, onPressed: () => _go(link.onPressed)),
-      ];
-    } else {
-      rows = [
-        for (var i = 0; i < items.length; i++) ...[
+        _MobileGroupLabel(items[drill].subMenuHeading ?? items[drill].label),
+        for (final link in items[drill].links) _MobileRow(label: link.label, onPressed: () => _go(link.onPressed)),
+      ],
+      _ => [
+        for (final (i, item) in items.indexed) ...[
           _MobileRow(
-            label: items[i].label,
-            current: items[i].current,
-            trailing: !items[i].hasSubMenu
-                ? null
-                : widget.mobileMenu == .drillDown
-                ? RotatedBox(quarterTurns: 3, child: NdsIcon(NdsIcons.caret, size: NdsIconSize.sm))
-                : AnimatedRotation(
-                    turns: _expanded.contains(i) ? 0.5 : 0,
-                    duration: ndsDuration(context, NdsMotion.normal),
-                    child: NdsIcon(NdsIcons.caret, size: NdsIconSize.sm),
-                  ),
-            expanded: items[i].hasSubMenu && widget.mobileMenu == .dropdown ? _expanded.contains(i) : null,
-            onPressed: !items[i].hasSubMenu
-                ? () => _go(items[i].onPressed)
+            label: item.label,
+            current: item.current,
+            trailing: switch ((item.hasSubMenu, widget.mobileMenu)) {
+              (false, _) => null,
+              (true, .drillDown) => RotatedBox(quarterTurns: 3, child: NdsIcon(NdsIcons.caret, size: NdsIconSize.sm)),
+              (true, .dropdown) => AnimatedRotation(
+                turns: _expanded.contains(i) ? 0.5 : 0,
+                duration: ndsDuration(context, NdsMotion.normal),
+                child: NdsIcon(NdsIcons.caret, size: NdsIconSize.sm),
+              ),
+            },
+            expanded: item.hasSubMenu && widget.mobileMenu == .dropdown ? _expanded.contains(i) : null,
+            onPressed: !item.hasSubMenu
+                ? () => _go(item.onPressed)
                 : () => setState(() {
                     if (widget.mobileMenu == .drillDown) {
                       _drillIndex = i;
@@ -380,11 +376,10 @@ class _NdsHeaderState extends State<NdsHeader> {
                     }
                   }),
           ),
-          if (widget.mobileMenu == .dropdown && _expanded.contains(i))
-            _MobileSublinks(links: items[i].links, onGo: _go),
+          if (widget.mobileMenu == .dropdown && _expanded.contains(i)) _MobileSublinks(links: item.links, onGo: _go),
         ],
-      ];
-    }
+      ],
+    };
     return DecoratedBox(
       decoration: BoxDecoration(color: c.surfaceCanvas),
       child: Column(crossAxisAlignment: .stretch, mainAxisSize: .min, children: rows),
@@ -550,10 +545,10 @@ class _SubMenu extends StatelessWidget {
         crossAxisAlignment: .stretch,
         mainAxisSize: .min,
         children: [
-          if (rich && item.subMenuHeading != null) ...[
+          if (item.subMenuHeading case final heading? when rich) ...[
             Semantics(
               header: true,
-              child: Text(item.subMenuHeading!, style: t.labelMediumEmphasized.copyWith(color: c.textSecondary)),
+              child: Text(heading, style: t.labelMediumEmphasized.copyWith(color: c.textSecondary)),
             ),
             const SizedBox(height: NdsSpacing.s150),
           ],

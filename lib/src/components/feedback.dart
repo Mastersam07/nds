@@ -64,9 +64,9 @@ class NdsAlert extends StatelessWidget {
         Column(
           crossAxisAlignment: .start,
           children: [
-            for (var i = 0; i < links.length; i++) ...[
+            for (final (i, NdsAlertLink(:label, :onPressed)) in links.indexed) ...[
               if (i > 0) const SizedBox(height: NdsSpacing.s050),
-              NdsLink(label: links[i].label, onPressed: links[i].onPressed, color: c.textPrimary),
+              NdsLink(label: label, onPressed: onPressed, color: c.textPrimary),
             ],
           ],
         ),
@@ -101,7 +101,7 @@ class NdsAlert extends StatelessWidget {
                     crossAxisAlignment: .start,
                     mainAxisSize: .min,
                     children: [
-                      for (var i = 0; i < children.length; i++) ...[if (i > 0) SizedBox(height: gap), children[i]],
+                      for (final (i, child) in children.indexed) ...[if (i > 0) SizedBox(height: gap), child],
                     ],
                   ),
                 ),
@@ -172,16 +172,12 @@ class NdsBadge extends StatelessWidget {
       .error => (c.error.background, c.error.border, c.error.surface),
     };
     final style = theme.typography.labelSmall.copyWith(color: fg);
-    final EdgeInsetsGeometry padding;
-    if (count != null) {
-      padding = const .all(NdsSpacing.s050);
-    } else if (onRemove != null) {
-      padding = const EdgeInsetsDirectional.only(start: NdsSpacing.s100, end: NdsSpacing.s050);
-    } else if (icon != null) {
-      padding = const .fromSTEB(NdsSpacing.s050, NdsSpacing.s050, NdsSpacing.s100, NdsSpacing.s050);
-    } else {
-      padding = const .symmetric(horizontal: NdsSpacing.s100, vertical: NdsSpacing.s050);
-    }
+    final EdgeInsetsGeometry padding = switch ((count, onRemove, icon)) {
+      (_?, _, _) => const .all(NdsSpacing.s050),
+      (null, _?, _) => const EdgeInsetsDirectional.only(start: NdsSpacing.s100, end: NdsSpacing.s050),
+      (null, null, _?) => const .fromSTEB(NdsSpacing.s050, NdsSpacing.s050, NdsSpacing.s100, NdsSpacing.s050),
+      (null, null, null) => const .symmetric(horizontal: NdsSpacing.s100, vertical: NdsSpacing.s050),
+    };
     final content = Row(
       mainAxisSize: .min,
       children: [
@@ -189,15 +185,15 @@ class NdsBadge extends StatelessWidget {
           NdsIcon(icon, size: NdsIconSize.sm, color: fg),
           const SizedBox(width: NdsSpacing.s025),
         ],
-        if (count != null)
+        if (count case final count?)
           Semantics(
             label: '$count $countLabel',
             excludeSemantics: true,
             child: Text('$count', style: style),
           )
-        else
+        else if (label case final label?)
           Flexible(
-            child: Text(label!, style: style, maxLines: 1, overflow: .ellipsis),
+            child: Text(label, style: style, maxLines: 1, overflow: .ellipsis),
           ),
         if (onRemove != null) ...[
           const SizedBox(width: NdsSpacing.s050),
@@ -221,7 +217,7 @@ class NdsBadge extends StatelessWidget {
     );
     return Container(
       constraints: BoxConstraints(minHeight: NdsSpacing.s300, minWidth: count != null ? NdsSpacing.s300 : 0),
-      padding: onRemove != null ? (padding as EdgeInsetsDirectional).copyWith(top: 0, bottom: 0) : padding,
+      padding: padding,
       decoration: BoxDecoration(
         color: bg,
         borderRadius: const .all(.circular(NdsRadius.r050)),
@@ -333,7 +329,7 @@ class NdsBanner extends StatelessWidget {
                 spacing: NdsSpacing.s100,
                 runSpacing: NdsSpacing.s025,
                 children: [
-                  Text(message!, style: messageStyle),
+                  if (message case final message?) Text(message, style: messageStyle),
                   if (linkText case final linkText?)
                     NdsPressable(
                       onPressed: onLink,

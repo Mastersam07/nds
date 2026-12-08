@@ -43,7 +43,7 @@ class DocsApp extends StatelessWidget {
               textScaler: .linear(config.textScale),
               disableAnimations: config.reduceMotion || MediaQuery.of(context).disableAnimations,
             ),
-            child: child!,
+            child: child ?? const SizedBox.shrink(),
           ),
         );
       },

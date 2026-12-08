@@ -61,20 +61,21 @@ class NdsModal extends StatelessWidget {
     final mobile = theme.layout.isMobile;
     final isDialog = type == .dialog;
 
-    final close = onClose == null
-        ? null
-        : NdsPressable(
-            onPressed: onClose,
-            semanticLabel: closeLabel,
-            excludeChildSemantics: true,
-            builder: (context, s) => NdsFocusRing(
-              visible: s.focusVisible,
-              child: SizedBox.square(
-                dimension: NdsSpacing.s300,
-                child: Center(child: NdsIcon(NdsIcons.close, color: c.textPrimary)),
-              ),
-            ),
-          );
+    final close = switch (onClose) {
+      final onClose? => NdsPressable(
+        onPressed: onClose,
+        semanticLabel: closeLabel,
+        excludeChildSemantics: true,
+        builder: (context, s) => NdsFocusRing(
+          visible: s.focusVisible,
+          child: SizedBox.square(
+            dimension: NdsSpacing.s300,
+            child: Center(child: NdsIcon(NdsIcons.close, color: c.textPrimary)),
+          ),
+        ),
+      ),
+      null => null,
+    };
 
     final buttons = <Widget>[
       if (isDialog && showCancel)
@@ -127,14 +128,15 @@ class NdsModal extends StatelessWidget {
                       crossAxisAlignment: .start,
                       children: [
                         Expanded(
-                          child: title == null
-                              ? const SizedBox.shrink()
-                              : Semantics(
-                                  header: true,
-                                  child: Text(title!, style: t.titleMedium.copyWith(color: c.textPrimary)),
-                                ),
+                          child: switch (title) {
+                            final title? => Semantics(
+                              header: true,
+                              child: Text(title, style: t.titleMedium.copyWith(color: c.textPrimary)),
+                            ),
+                            null => const SizedBox.shrink(),
+                          },
                         ),
-                        if (close != null) ...[const SizedBox(width: NdsSpacing.s300), close],
+                        if (close case final close?) ...[const SizedBox(width: NdsSpacing.s300), close],
                       ],
                     ),
                   ),
@@ -145,9 +147,9 @@ class NdsModal extends StatelessWidget {
                       child: mobile
                           ? Row(
                               children: [
-                                for (var i = 0; i < buttons.length; i++) ...[
+                                for (final (i, button) in buttons.indexed) ...[
                                   if (i > 0) const SizedBox(width: NdsSpacing.s200),
-                                  Expanded(child: buttons[i]),
+                                  Expanded(child: button),
                                 ],
                               ],
                             )

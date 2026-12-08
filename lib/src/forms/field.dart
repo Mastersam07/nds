@@ -128,13 +128,14 @@ NdsFieldState ndsResolveFieldState({
   required bool hasError,
   required bool active,
   required bool hovered,
-}) {
-  if (!enabled) return .disabled;
-  if (hasError) return active ? .errorActive : .error;
-  if (active) return .active;
-  if (hovered) return .hover;
-  return .idle;
-}
+}) => switch ((enabled, hasError, active, hovered)) {
+  (false, _, _, _) => .disabled,
+  (_, true, true, _) => .errorActive,
+  (_, true, false, _) => .error,
+  (_, _, true, _) => .active,
+  (_, _, _, true) => .hover,
+  _ => .idle,
+};
 
 /// Label, hint, control and error stacked with the NDS 8px rhythm.
 ///
@@ -172,7 +173,7 @@ class NdsFieldLayout extends StatelessWidget {
       crossAxisAlignment: .stretch,
       mainAxisSize: .min,
       children: [
-        for (var i = 0; i < children.length; i++) ...[if (i > 0) const SizedBox(height: NdsSpacing.s100), children[i]],
+        for (final (i, child) in children.indexed) ...[if (i > 0) const SizedBox(height: NdsSpacing.s100), child],
       ],
     );
   }

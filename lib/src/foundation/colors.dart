@@ -4,6 +4,9 @@ import 'package:flutter/foundation.dart';
 
 import 'tokens.dart';
 
+/// [Color.lerp] is only null when both ends are null.
+Color _lerpColor(Color a, Color b, double t) => Color.lerp(a, b, t) ?? b;
+
 @immutable
 class NdsActionColors {
   const NdsActionColors({
@@ -25,13 +28,13 @@ class NdsActionColors {
   final Color disabled;
 
   static NdsActionColors lerp(NdsActionColors a, NdsActionColors b, double t) => NdsActionColors(
-    base: Color.lerp(a.base, b.base, t)!,
-    hover: Color.lerp(a.hover, b.hover, t)!,
-    pressed: Color.lerp(a.pressed, b.pressed, t)!,
-    subtle: Color.lerp(a.subtle, b.subtle, t)!,
-    border: Color.lerp(a.border, b.border, t)!,
-    text: Color.lerp(a.text, b.text, t)!,
-    disabled: Color.lerp(a.disabled, b.disabled, t)!,
+    base: _lerpColor(a.base, b.base, t),
+    hover: _lerpColor(a.hover, b.hover, t),
+    pressed: _lerpColor(a.pressed, b.pressed, t),
+    subtle: _lerpColor(a.subtle, b.subtle, t),
+    border: _lerpColor(a.border, b.border, t),
+    text: _lerpColor(a.text, b.text, t),
+    disabled: _lerpColor(a.disabled, b.disabled, t),
   );
 }
 
@@ -49,9 +52,9 @@ class NdsStatusColors {
   final Color border;
 
   static NdsStatusColors lerp(NdsStatusColors a, NdsStatusColors b, double t) => NdsStatusColors(
-    background: Color.lerp(a.background, b.background, t)!,
-    surface: Color.lerp(a.surface, b.surface, t)!,
-    border: Color.lerp(a.border, b.border, t)!,
+    background: _lerpColor(a.background, b.background, t),
+    surface: _lerpColor(a.surface, b.surface, t),
+    border: _lerpColor(a.border, b.border, t),
   );
 }
 
@@ -262,7 +265,7 @@ class NdsColors {
   );
 
   static NdsColors lerp(NdsColors a, NdsColors b, double t) {
-    Color c(Color x, Color y) => Color.lerp(x, y, t)!;
+    Color c(Color x, Color y) => _lerpColor(x, y, t);
     return NdsColors(
       textPrimary: c(a.textPrimary, b.textPrimary),
       textSecondary: c(a.textSecondary, b.textSecondary),

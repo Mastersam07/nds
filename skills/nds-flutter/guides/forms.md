@@ -18,8 +18,8 @@ void _submit() {
 }
 
 Column(children: [
-  if (_nameError != null)
-    NdsErrorSummary(focusNode: _summary, errors: [NdsErrorItem(text: _nameError!, onTap: _nameFocus.requestFocus)]),
+  if (_nameError case final error?)
+    NdsErrorSummary(focusNode: _summary, errors: [NdsErrorItem(text: error, onTap: _nameFocus.requestFocus)]),
   NdsTextInput(label: 'Full name', controller: _name, focusNode: _nameFocus, errorText: _nameError),
   NdsButton(label: 'Submit application', onPressed: _submit),
 ])

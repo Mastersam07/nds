@@ -89,10 +89,18 @@ class NdsButton extends StatelessWidget {
       .special => null,
     };
     if (action == null) {
-      final fill = _brightness(c.staticNaijaRed, s.pressed ? 0.85 : (s.hovered ? 0.92 : 1.0));
+      final fill = _brightness(c.staticNaijaRed, switch (s) {
+        NdsStates(pressed: true) => 0.85,
+        NdsStates(hovered: true) => 0.92,
+        _ => 1.0,
+      });
       return (fill: fill, border: fill, text: c.textWhite);
     }
-    final fill = s.pressed ? action.pressed : (s.hovered ? action.hover : action.base);
+    final fill = switch (s) {
+      NdsStates(pressed: true) => action.pressed,
+      NdsStates(hovered: true) => action.hover,
+      _ => action.base,
+    };
     // Only the primary button's border follows its fill on hover and press.
     final border = variant == .primary && (s.pressed || s.hovered) ? fill : action.border;
     return (fill: fill, border: border, text: action.text);
@@ -108,11 +116,11 @@ class NdsButton extends StatelessWidget {
     final theme = NdsTheme.of(context);
     final height = size == .sm ? NdsSpacing.s400 : NdsSpacing.s500;
     final iconOnly = icon != null;
-    final padding = iconOnly
-        ? EdgeInsets.zero
-        : size == .sm
-        ? const EdgeInsets.symmetric(horizontal: NdsSpacing.s150, vertical: NdsSpacing.s050)
-        : const EdgeInsets.symmetric(horizontal: NdsSpacing.s200, vertical: NdsSpacing.s100);
+    final EdgeInsets padding = switch ((iconOnly, size)) {
+      (true, _) => .zero,
+      (false, .sm) => const .symmetric(horizontal: NdsSpacing.s150, vertical: NdsSpacing.s050),
+      (false, .md) => const .symmetric(horizontal: NdsSpacing.s200, vertical: NdsSpacing.s100),
+    };
     const radius = BorderRadius.all(.circular(NdsRadius.r050));
 
     final button = NdsPressable(
@@ -123,11 +131,9 @@ class NdsButton extends StatelessWidget {
       builder: (context, states) {
         final colors = _colors(theme, states);
         final textStyle = theme.typography.labelMedium.copyWith(color: colors.text);
-        Widget content;
-        if (iconOnly) {
-          content = NdsIcon(icon!, size: NdsIconSize.sm, color: colors.text);
-        } else {
-          content = Row(
+        final Widget content = switch ((icon, label)) {
+          (final icon?, _) => NdsIcon(icon, size: NdsIconSize.sm, color: colors.text),
+          (_, final label?) => Row(
             mainAxisSize: fullWidth ? .max : .min,
             mainAxisAlignment: .center,
             children: [
@@ -136,23 +142,26 @@ class NdsButton extends StatelessWidget {
                 const SizedBox(width: NdsSpacing.s100),
               ],
               Flexible(
-                child: Text(label!, style: textStyle, textAlign: .center),
+                child: Text(label, style: textStyle, textAlign: .center),
               ),
               if (trailingIcon case final trailingIcon?) ...[
                 const SizedBox(width: NdsSpacing.s100),
                 NdsIcon(trailingIcon, size: NdsIconSize.sm, color: colors.text),
               ],
             ],
-          );
-        }
+          ),
+          (null, null) => throw StateError('NdsButton needs a label or an icon.'),
+        };
         return NdsFocusRing(
           visible: states.focusVisible,
           borderRadius: radius,
           child: NdsAnimatedBox(
             padding: padding,
-            constraints: iconOnly
-                ? .tightFor(width: height, height: height)
-                : BoxConstraints(minHeight: height, minWidth: fullWidth ? .infinity : 0),
+            constraints: switch ((iconOnly, fullWidth)) {
+              (true, _) => .tightFor(width: height, height: height),
+              (false, true) => BoxConstraints(minHeight: height, minWidth: .infinity),
+              (false, false) => BoxConstraints(minHeight: height),
+            },
             alignment: iconOnly ? .center : null,
             decoration: BoxDecoration(
               color: colors.fill,

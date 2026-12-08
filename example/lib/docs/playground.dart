@@ -29,18 +29,18 @@ class _Playground extends StatelessWidget {
         _FaqCard(),
       ];
       final lists = List.generate(columns, (_) => <Widget>[]);
-      for (var i = 0; i < cards.length; i++) {
-        lists[i % columns].add(cards[i]);
+      for (final (i, card) in cards.indexed) {
+        lists[i % columns].add(card);
       }
       return Row(
         crossAxisAlignment: .start,
         children: [
-          for (var col = 0; col < columns; col++) ...[
+          for (final (col, list) in lists.indexed) ...[
             if (col > 0) const SizedBox(width: NdsSpacing.s200),
             Expanded(
               child: Column(
                 children: [
-                  for (final card in lists[col]) ...[card, const SizedBox(height: NdsSpacing.s200)],
+                  for (final card in list) ...[card, const SizedBox(height: NdsSpacing.s200)],
                 ],
               ),
             ),

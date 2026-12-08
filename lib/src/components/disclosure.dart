@@ -62,11 +62,11 @@ class _NdsAccordionState extends State<NdsAccordion> {
     final t = theme.typography;
     final open = _isOpen;
     const radius = BorderRadius.all(.circular(NdsRadius.r050));
-    final bg = open
-        ? c.surfaceSubtle
-        : (_hovered || _focusVisible)
-        ? c.surfaceMuted
-        : c.surfaceCanvas;
+    final bg = switch ((open, _hovered || _focusVisible)) {
+      (true, _) => c.surfaceSubtle,
+      (false, true) => c.surfaceMuted,
+      (false, false) => c.surfaceCanvas,
+    };
 
     final header = NdsPressable(
       onPressed: _toggle,
@@ -125,7 +125,11 @@ class _NdsAccordionState extends State<NdsAccordion> {
                         padding: const .only(top: NdsSpacing.s100),
                         child: DefaultTextStyle.merge(
                           style: t.bodySmall.copyWith(color: c.textSecondary),
-                          child: widget.child ?? Text(widget.content!),
+                          child: switch ((widget.child, widget.content)) {
+                            (final child?, _) => child,
+                            (null, final content?) => Text(content),
+                            (null, null) => throw FlutterError('NdsAccordion needs content or a child.'),
+                          },
                         ),
                       )
                     : const SizedBox(width: .infinity),
@@ -151,7 +155,7 @@ class NdsAccordionGroup extends StatelessWidget {
     crossAxisAlignment: .stretch,
     mainAxisSize: .min,
     children: [
-      for (var i = 0; i < children.length; i++) ...[if (i > 0) const SizedBox(height: NdsSpacing.s100), children[i]],
+      for (final (i, child) in children.indexed) ...[if (i > 0) const SizedBox(height: NdsSpacing.s100), child],
     ],
   );
 }
@@ -221,12 +225,14 @@ class _NdsTabsState extends State<NdsTabs> {
   KeyEventResult _onKey(FocusNode node, KeyEvent event) {
     if (event is! KeyDownEvent) return .ignored;
     final n = widget.tabs.length;
-    int? next;
     final rtl = Directionality.of(context) == .rtl;
-    if (event.logicalKey == .arrowRight) next = (_current + (rtl ? -1 : 1)) % n;
-    if (event.logicalKey == .arrowLeft) next = (_current + (rtl ? 1 : -1)) % n;
-    if (event.logicalKey == .home) next = 0;
-    if (event.logicalKey == .end) next = n - 1;
+    final next = switch (event.logicalKey) {
+      .arrowRight => (_current + (rtl ? -1 : 1)) % n,
+      .arrowLeft => (_current + (rtl ? 1 : -1)) % n,
+      .home => 0,
+      .end => n - 1,
+      _ => null,
+    };
     if (next == null) return .ignored;
     final target = next < 0 ? next + n : next;
     _select(target);
@@ -257,14 +263,14 @@ class _NdsTabsState extends State<NdsTabs> {
             container: true,
             child: Row(
               children: [
-                for (var i = 0; i < widget.tabs.length; i++)
+                for (final (i, item) in widget.tabs.indexed)
                   FocusTraversalOrder(
                     order: NumericFocusOrder(i == current ? 0 : 1),
                     child: NdsPressable(
                       onPressed: () => _select(i),
                       focusNode: _nodes[i],
                       selected: i == current,
-                      semanticLabel: '${widget.tabs[i].label}, tab ${i + 1} of ${widget.tabs.length}',
+                      semanticLabel: '${item.label}, tab ${i + 1} of ${widget.tabs.length}',
                       excludeChildSemantics: true,
                       builder: (context, s) {
                         final selected = i == current;
@@ -286,7 +292,7 @@ class _NdsTabsState extends State<NdsTabs> {
                                   borderRadius: const .vertical(top: .circular(NdsRadius.r050)),
                                 ),
                                 child: Text(
-                                  widget.tabs[i].label,
+                                  item.label,
                                   style: t.labelMedium.copyWith(color: selected ? c.textPrimary : c.textSecondary),
                                 ),
                               ),

@@ -37,14 +37,14 @@ class NdsInputGroup extends StatelessWidget {
           if (hint case final hint?) ...[const SizedBox(height: NdsSpacing.s100), NdsFieldHint(hint)],
           const SizedBox(height: NdsSpacing.s200),
           if (direction == .vertical)
-            for (var i = 0; i < fields.length; i++) ...[if (i > 0) const SizedBox(height: NdsSpacing.s300), fields[i]]
+            for (final (i, field) in fields.indexed) ...[if (i > 0) const SizedBox(height: NdsSpacing.s300), field]
           else
             Row(
               crossAxisAlignment: .start,
               children: [
-                for (var i = 0; i < fields.length; i++) ...[
+                for (final (i, field) in fields.indexed) ...[
                   if (i > 0) const SizedBox(width: NdsSpacing.s200),
-                  Expanded(child: fields[i]),
+                  Expanded(child: field),
                 ],
               ],
             ),
@@ -65,13 +65,15 @@ class NdsDateParts {
 
   /// Null unless all three parts make a real calendar date.
   DateTime? get date {
-    final d = int.tryParse(day);
-    final m = int.tryParse(month);
-    final y = int.tryParse(year);
-    if (d == null || m == null || y == null || year.length != 4) return null;
-    final value = DateTime(y, m, d);
-    if (value.year != y || value.month != m || value.day != d) return null;
-    return value;
+    if ((int.tryParse(day), int.tryParse(month), int.tryParse(year)) case (
+      final d?,
+      final m?,
+      final y?,
+    ) when year.length == 4) {
+      final value = DateTime(y, m, d);
+      if (value.year == y && value.month == m && value.day == d) return value;
+    }
+    return null;
   }
 
   NdsDateParts copyWith({String? day, String? month, String? year}) =>
@@ -114,10 +116,13 @@ class _NdsDateInputState extends State<NdsDateInput> {
   @override
   void initState() {
     super.initState();
-    final v = widget.initialValue;
-    _day = TextEditingController(text: v == null ? '' : '${v.day}');
-    _month = TextEditingController(text: v == null ? '' : '${v.month}');
-    _year = TextEditingController(text: v == null ? '' : '${v.year}');
+    final (day, month, year) = switch (widget.initialValue) {
+      final v? => ('${v.day}', '${v.month}', '${v.year}'),
+      null => ('', '', ''),
+    };
+    _day = TextEditingController(text: day);
+    _month = TextEditingController(text: month);
+    _year = TextEditingController(text: year);
   }
 
   @override
@@ -245,11 +250,11 @@ class NdsFileUpload extends StatelessWidget {
     final c = theme.colors;
     final t = theme.typography;
     final enabled = onChoose != null;
-    final state = !enabled
-        ? NdsFieldState.disabled
-        : errorText != null
-        ? NdsFieldState.error
-        : NdsFieldState.idle;
+    final NdsFieldState state = switch ((enabled, errorText)) {
+      (false, _) => .disabled,
+      (_, _?) => .error,
+      _ => .idle,
+    };
 
     Widget smallButton(String text, VoidCallback? onPressed) => NdsPressable(
       onPressed: onPressed,
@@ -259,13 +264,12 @@ class NdsFileUpload extends StatelessWidget {
           height: NdsSpacing.s400,
           padding: const .symmetric(horizontal: NdsSpacing.s150),
           decoration: BoxDecoration(
-            color: !enabled
-                ? c.tertiary.disabled
-                : s.pressed
-                ? c.tertiary.pressed
-                : s.hovered
-                ? c.tertiary.hover
-                : c.tertiary.base,
+            color: switch ((enabled, s)) {
+              (false, _) => c.tertiary.disabled,
+              (_, NdsStates(pressed: true)) => c.tertiary.pressed,
+              (_, NdsStates(hovered: true)) => c.tertiary.hover,
+              _ => c.tertiary.base,
+            },
             borderRadius: const .all(.circular(NdsRadius.r050)),
             border: .all(color: c.borderStrong),
           ),
@@ -311,9 +315,8 @@ class NdsFileUpload extends StatelessWidget {
       ],
     );
 
-    final Widget body;
-    if (files.isEmpty) {
-      body = Wrap(
+    final Widget body = switch ((files, multiple)) {
+      ([], _) => Wrap(
         spacing: NdsSpacing.s150,
         runSpacing: NdsSpacing.s100,
         crossAxisAlignment: .center,
@@ -321,18 +324,16 @@ class NdsFileUpload extends StatelessWidget {
           smallButton(chooseLabel, onChoose),
           Text(emptyText, style: t.bodyMedium.copyWith(color: c.textSecondary)),
         ],
-      );
-    } else if (!multiple) {
-      body = fileRow(files.first, showChange: true);
-    } else {
-      body = Column(
+      ),
+      ([final first, ...], false) => fileRow(first, showChange: true),
+      _ => Column(
         crossAxisAlignment: .stretch,
         children: [
           for (final f in files) ...[fileRow(f, showChange: false), const SizedBox(height: NdsSpacing.s100)],
           Align(alignment: .centerStart, child: smallButton(chooseLabel, onChoose)),
         ],
-      );
-    }
+      ),
+    };
 
     return NdsFieldLayout(
       label: label,
@@ -412,17 +413,17 @@ class NdsErrorSummary extends StatelessWidget {
                       ],
                     ),
                     const SizedBox(height: NdsSpacing.s200),
-                    for (var i = 0; i < errors.length; i++) ...[
+                    for (final (i, error) in errors.indexed) ...[
                       if (i > 0) const SizedBox(height: NdsSpacing.s050),
                       NdsPressable(
-                        onPressed: errors[i].onTap,
+                        onPressed: error.onTap,
                         isLink: true,
                         behavior: .translucent,
                         builder: (context, s) => NdsFocusRing(
                           visible: s.focusVisible,
                           borderRadius: const .all(.circular(NdsRadius.r025)),
                           child: Text(
-                            errors[i].text,
+                            error.text,
                             style: t.bodySmallEmphasized.copyWith(
                               color: c.error.surface,
                               decoration: .underline,

@@ -169,16 +169,12 @@ class _AssetCodeBlockState extends State<_AssetCodeBlock> {
   @override
   Widget build(BuildContext context) => FutureBuilder<String>(
     future: _code,
-    builder: (context, snapshot) {
-      if (snapshot.hasError) {
-        return CodeBlock(
-          code: '// Missing source asset: ${widget.assetPath}\n// Add its folder to the example pubspec assets.',
-        );
-      }
-      if (!snapshot.hasData) {
-        return const SizedBox(height: 120, child: Center(child: NdsSpinner()));
-      }
-      return CodeBlock(code: snapshot.data!);
+    builder: (context, snapshot) => switch (snapshot) {
+      AsyncSnapshot(hasError: true) => CodeBlock(
+        code: '// Missing source asset: ${widget.assetPath}\n// Add its folder to the example pubspec assets.',
+      ),
+      AsyncSnapshot(:final data?) => CodeBlock(code: data),
+      _ => const SizedBox(height: 120, child: Center(child: NdsSpinner())),
     },
   );
 }
@@ -233,8 +229,8 @@ List<InlineSpan> docSpans(BuildContext context, String text) {
   );
   final parts = text.split('`');
   return [
-    for (var i = 0; i < parts.length; i++)
-      if (parts[i].isNotEmpty) TextSpan(text: parts[i], style: i.isOdd ? code : null),
+    for (final (i, part) in parts.indexed)
+      if (part.isNotEmpty) TextSpan(text: part, style: i.isOdd ? code : null),
   ];
 }
 
@@ -401,12 +397,9 @@ class _DocExampleState extends State<DocExample> {
       crossAxisAlignment: .stretch,
       children: [
         Semantics(header: true, child: Text(example.title, style: theme.typography.titleLarge)),
-        if (example.description != null) ...[
+        if (example.description case final description?) ...[
           const SizedBox(height: NdsSpacing.s050),
-          DocParagraph(
-            example.description!,
-            style: theme.typography.bodyMedium.copyWith(color: theme.colors.textSecondary),
-          ),
+          DocParagraph(description, style: theme.typography.bodyMedium.copyWith(color: theme.colors.textSecondary)),
         ],
         const SizedBox(height: NdsSpacing.s100),
         NdsTabs(
@@ -453,13 +446,13 @@ class ComponentDocPage extends StatelessWidget {
               Semantics(header: true, child: Text(doc.title, style: theme.typography.headlineLarge)),
               const SizedBox(height: NdsSpacing.s100),
               DocParagraph(doc.description, style: theme.typography.bodyLarge.copyWith(color: c.textSecondary)),
-              if (doc.specName != null) ...[
+              if (doc.specName case final specName?) ...[
                 const SizedBox(height: NdsSpacing.s150),
                 Wrap(
                   spacing: NdsSpacing.s100,
                   runSpacing: NdsSpacing.s100,
                   children: [
-                    NdsBadge(label: 'NDS ${doc.specName}', variant: .success, icon: NdsIcons.shieldCheck),
+                    NdsBadge(label: 'NDS $specName', variant: .success, icon: NdsIcons.shieldCheck),
                     const NdsBadge(label: 'Widgets layer only'),
                   ],
                 ),
@@ -494,7 +487,7 @@ class ComponentDocPage extends StatelessWidget {
                 ),
                 const SizedBox(height: NdsSpacing.s600),
               ],
-              if (doc.body != null) Builder(builder: doc.body!),
+              if (doc.body case final body?) Builder(builder: body),
             ],
           ),
         ),

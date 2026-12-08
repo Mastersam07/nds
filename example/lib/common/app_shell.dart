@@ -13,13 +13,11 @@ final List<DocGroup> allGroups = [
 ];
 
 ComponentDoc? docForRoute(String? name) {
-  final slug = (name == null || name == '/' || name.isEmpty) ? 'introduction' : name.replaceFirst('/', '');
-  for (final g in allGroups) {
-    for (final p in g.pages) {
-      if (p.slug == slug) return p;
-    }
-  }
-  return null;
+  final slug = switch (name) {
+    null || '/' || '' => 'introduction',
+    final name => name.replaceFirst('/', ''),
+  };
+  return allGroups.expand((g) => g.pages).where((p) => p.slug == slug).firstOrNull;
 }
 
 /// Pages swap in place, so the shell does not appear to move.
@@ -276,11 +274,11 @@ class _SidebarState extends State<_Sidebar> {
                       padding: const .symmetric(horizontal: NdsSpacing.s150),
                       alignment: .centerStart,
                       decoration: BoxDecoration(
-                        color: selected
-                            ? c.primary.subtle
-                            : s.hovered
-                            ? c.surfaceMuted
-                            : null,
+                        color: switch ((selected, s.hovered)) {
+                          (true, _) => c.primary.subtle,
+                          (_, true) => c.surfaceMuted,
+                          _ => null,
+                        },
                         borderRadius: const .all(.circular(NdsRadius.r050)),
                       ),
                       child: Text(

@@ -138,17 +138,11 @@ class _NdsSearchFieldState extends State<NdsSearchField> with NdsTextFieldOwner<
                 semanticLabel: widget.submitLabel,
                 excludeChildSemantics: true,
                 builder: (context, s) {
-                  final fill = active ? c.primary.base : c.surfaceMuted;
-                  final fg = !widget.enabled
-                      ? c.textDisabled
-                      : active
-                      ? c.primary.text
-                      : c.textPrimary;
-                  final divider = !widget.enabled
-                      ? c.borderSubtle
-                      : active
-                      ? c.primary.base
-                      : c.borderStrong;
+                  final (fill, fg, divider) = switch ((widget.enabled, active)) {
+                    (false, _) => (c.surfaceMuted, c.textDisabled, c.borderSubtle),
+                    (_, true) => (c.primary.base, c.primary.text, c.primary.base),
+                    _ => (c.surfaceMuted, c.textPrimary, c.borderStrong),
+                  };
                   return NdsFocusRing(
                     visible: s.focusVisible,
                     inset: true,

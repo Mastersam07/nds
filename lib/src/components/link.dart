@@ -60,9 +60,11 @@ class NdsLink extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = NdsTheme.of(context);
     final c = theme.colors;
-    final padding = !standalone
-        ? EdgeInsets.zero
-        : EdgeInsets.symmetric(vertical: size == .sm ? NdsSpacing.s100 : NdsSpacing.s050);
+    final EdgeInsets padding = switch ((standalone, size)) {
+      (false, _) => .zero,
+      (true, .sm) => const .symmetric(vertical: NdsSpacing.s100),
+      (true, .md || .lg) => const .symmetric(vertical: NdsSpacing.s050),
+    };
     return NdsPressable(
       onPressed: onPressed,
       isLink: true,
@@ -70,13 +72,12 @@ class NdsLink extends StatelessWidget {
       builder: (context, s) {
         final fg =
             color ??
-            (s.pressed
-                ? c.primary.pressed
-                : s.hovered
-                ? c.primary.hover
-                : visited
-                ? c.textMuted
-                : c.textLink);
+            switch (s) {
+              NdsStates(pressed: true) => c.primary.pressed,
+              NdsStates(hovered: true) => c.primary.hover,
+              _ when visited => c.textMuted,
+              _ => c.textLink,
+            };
         final style = styleFor(theme, size).copyWith(color: fg, decorationColor: fg);
         return Padding(
           padding: padding,

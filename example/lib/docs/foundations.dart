@@ -245,8 +245,7 @@ class _PrinciplesBody extends StatelessWidget {
           const DocParagraph(
             'Understand the context first. Ground every design, technical or buying decision in these two.',
           ),
-          for (var i = 0; i < _foundations.length; i++)
-            _Principle(number: i + 1, title: _foundations[i].$1, body: _foundations[i].$2),
+          for (final (i, (title, body)) in _foundations.indexed) _Principle(number: i + 1, title: title, body: body),
         ],
       ),
       const SizedBox(height: NdsSpacing.s600),
@@ -254,8 +253,7 @@ class _PrinciplesBody extends StatelessWidget {
         title: 'Enablers',
         children: [
           const DocParagraph('How we build. Use them as checks throughout design, development and improvement.'),
-          for (var i = 0; i < _enablers.length; i++)
-            _Principle(number: i + 3, title: _enablers[i].$1, body: _enablers[i].$2),
+          for (final (i, (title, body)) in _enablers.indexed) _Principle(number: i + 3, title: title, body: body),
         ],
       ),
     ],
@@ -653,17 +651,17 @@ class _BrandRow extends StatelessWidget {
           scrollDirection: .horizontal,
           child: Row(
             children: [
-              for (var i = 0; i < colors.length; i++)
+              for (final (i, color) in colors.indexed)
                 Container(
                   width: 72,
                   height: 64,
                   padding: const .all(NdsSpacing.s075),
-                  color: colors[i],
+                  color: color,
                   alignment: .bottomLeft,
                   child: Text(
-                    '${_steps[i]}\n${_hex(colors[i])}',
+                    '${_steps[i]}\n${_hex(color)}',
                     style: t.utilityCaption.copyWith(
-                      color: ndsContrast(c.staticWhite, colors[i]) >= 4.5 ? c.staticWhite : c.staticBlack,
+                      color: ndsContrast(c.staticWhite, color) >= 4.5 ? c.staticWhite : c.staticBlack,
                     ),
                   ),
                 ),
@@ -745,7 +743,10 @@ class _TypographyBody extends StatelessWidget {
         ('utilityOverline', t.utilityOverline, 'Category labels above headings'),
       ],
     };
-    String now(TextStyle s) => '${s.fontSize!.round()}/${(s.fontSize! * s.height!).round()}';
+    String now(TextStyle s) => switch (s) {
+      TextStyle(:final fontSize?, :final height?) => '${fontSize.round()}/${(fontSize * height).round()}',
+      _ => throw StateError('Every NDS type style sets fontSize and height.'),
+    };
     const gap = SizedBox(height: NdsSpacing.s600);
     return Column(
       crossAxisAlignment: .stretch,
@@ -783,12 +784,12 @@ class _TypographyBody extends StatelessWidget {
         gap,
         NdsBadge(label: 'Current device: ${theme.device.name}', variant: .info),
         const SizedBox(height: NdsSpacing.s300),
-        for (final group in groups.entries) ...[
+        for (final MapEntry(key: (title, intro), value: styles) in groups.entries) ...[
           DocSection(
-            title: group.key.$1,
+            title: title,
             children: [
-              DocParagraph(group.key.$2),
-              for (final (name, style, use) in group.value)
+              DocParagraph(intro),
+              for (final (name, style, use) in styles)
                 Container(
                   padding: const .symmetric(vertical: NdsSpacing.s200),
                   decoration: BoxDecoration(
@@ -1249,15 +1250,15 @@ class _IconsBody extends StatelessWidget {
     return Column(
       crossAxisAlignment: .stretch,
       children: [
-        for (final group in groups.entries) ...[
+        for (final MapEntry(key: title, value: icons) in groups.entries) ...[
           DocSection(
-            title: group.key,
+            title: title,
             children: [
               Wrap(
                 spacing: NdsSpacing.s200,
                 runSpacing: NdsSpacing.s200,
                 children: [
-                  for (final (name, icon) in group.value)
+                  for (final (name, icon) in icons)
                     Container(
                       width: 124,
                       padding: const .all(NdsSpacing.s200),

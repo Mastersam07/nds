@@ -170,7 +170,7 @@ class NdsFooter extends StatelessWidget {
                 crossAxisAlignment: .stretch,
                 mainAxisSize: .min,
                 children: [
-                  for (var i = 0; i < rows.length; i++) ...[if (i > 0) SizedBox(height: gap), rows[i]],
+                  for (final (i, row) in rows.indexed) ...[if (i > 0) SizedBox(height: gap), row],
                 ],
               ),
             ),
@@ -249,18 +249,19 @@ class _Parts {
     children: [for (final g in f.groups) _FooterGroup(group: g)],
   );
 
-  Widget contact({bool showHeading = true}) =>
-      _FooterContactView(contact: f.contact!, heading: f.contactHeading, showHeading: showHeading);
+  Widget contactView(NdsFooterContact contact, {bool showHeading = true}) =>
+      _FooterContactView(contact: contact, heading: f.contactHeading, showHeading: showHeading);
 
   Widget body() {
+    final contact = f.contact;
     if (!wide) {
       return Column(
         crossAxisAlignment: .stretch,
         mainAxisSize: .min,
         children: [
           if (f.groups.isNotEmpty) groups(2),
-          if (f.groups.isNotEmpty && f.contact != null) SizedBox(height: gap),
-          if (f.contact != null) contact(),
+          if (f.groups.isNotEmpty && contact != null) SizedBox(height: gap),
+          if (contact != null) contactView(contact),
         ],
       );
     }
@@ -269,8 +270,9 @@ class _Parts {
         crossAxisAlignment: .start,
         children: [
           if (f.groups.isNotEmpty) Expanded(child: groups(3)),
-          if (f.groups.isNotEmpty && f.contact != null) SizedBox(width: gap),
-          if (f.contact != null) SizedBox(width: constraints.maxWidth * 0.25 - NdsSpacing.s300, child: contact()),
+          if (f.groups.isNotEmpty && contact != null) SizedBox(width: gap),
+          if (contact != null)
+            SizedBox(width: constraints.maxWidth * 0.25 - NdsSpacing.s300, child: contactView(contact)),
         ],
       ),
     );
@@ -282,8 +284,14 @@ class _Parts {
       mainAxisSize: .min,
       children: [
         identity(),
-        if (f.parentName != null) ...[const SizedBox(height: NdsSpacing.s100), _FooterParent(footer: f)],
-        if (f.contact != null) ...[const SizedBox(height: NdsSpacing.s300), contact(showHeading: false)],
+        if (f.parentName case final parentName?) ...[
+          const SizedBox(height: NdsSpacing.s100),
+          _FooterParent(footer: f, name: parentName),
+        ],
+        if (f.contact case final contact?) ...[
+          const SizedBox(height: NdsSpacing.s300),
+          contactView(contact, showHeading: false),
+        ],
         if (f.social.isNotEmpty) ...[const SizedBox(height: NdsSpacing.s300), socialRow(withLabel: false)],
       ],
     );
@@ -310,14 +318,15 @@ class _Parts {
   }
 
   Widget twoToneBody() {
-    final cells = [if (f.contact != null) contact(), for (final g in f.groups) _FooterGroup(group: g)];
+    final contact = f.contact;
+    final cells = [if (contact != null) contactView(contact), for (final g in f.groups) _FooterGroup(group: g)];
     if (wide) return _Grid(columns: 4, columnGap: NdsSpacing.s400, children: cells);
     return Column(
       crossAxisAlignment: .stretch,
       mainAxisSize: .min,
       children: [
-        if (f.contact != null) contact(),
-        if (f.contact != null && f.groups.isNotEmpty) SizedBox(height: gap),
+        if (contact != null) contactView(contact),
+        if (contact != null && f.groups.isNotEmpty) SizedBox(height: gap),
         if (f.groups.isNotEmpty) groups(2),
       ],
     );
@@ -365,7 +374,10 @@ class _FooterIdentity extends StatelessWidget {
     final theme = NdsTheme.of(context);
     final c = theme.colors;
     final t = theme.typography;
-    final full = footer.prefix == null ? footer.name : '${footer.prefix} ${footer.name}';
+    final full = switch (footer.prefix) {
+      final prefix? => '$prefix ${footer.name}',
+      null => footer.name,
+    };
     return NdsPressable(
       onPressed: footer.onHome,
       isLink: true,
@@ -378,10 +390,10 @@ class _FooterIdentity extends StatelessWidget {
         child: Row(
           mainAxisSize: .min,
           children: [
-            if (footer.logo != null) ...[
+            if (footer.logo case final logo?) ...[
               SizedBox(
                 width: NdsSpacing.s500,
-                child: FittedBox(fit: .contain, child: footer.logo),
+                child: FittedBox(fit: .contain, child: logo),
               ),
               const SizedBox(width: NdsSpacing.s150),
             ],
@@ -411,9 +423,10 @@ class _FooterIdentity extends StatelessWidget {
 }
 
 class _FooterParent extends StatelessWidget {
-  const _FooterParent({required this.footer});
+  const _FooterParent({required this.footer, required this.name});
 
   final NdsFooter footer;
+  final String name;
 
   @override
   Widget build(BuildContext context) {
@@ -422,7 +435,7 @@ class _FooterParent extends StatelessWidget {
       crossAxisAlignment: .end,
       children: [
         Text('${footer.parentText} ', style: theme.typography.bodySmall.copyWith(color: theme.colors.textSecondary)),
-        NdsLink(label: footer.parentName!, onPressed: footer.onParent, size: .sm),
+        NdsLink(label: name, onPressed: footer.onParent, size: .sm),
       ],
     );
   }
@@ -612,7 +625,7 @@ class _FooterContactView extends StatelessWidget {
       children: [
         if (showHeading) ...[_FooterHeading(heading), const SizedBox(height: NdsSpacing.s100)],
         if (!showHeading) Semantics(header: true, label: heading, child: const SizedBox.shrink()),
-        for (var i = 0; i < items.length; i++) ...[if (i > 0) const SizedBox(height: NdsSpacing.s200), items[i]],
+        for (final (i, entry) in items.indexed) ...[if (i > 0) const SizedBox(height: NdsSpacing.s200), entry],
       ],
     );
   }

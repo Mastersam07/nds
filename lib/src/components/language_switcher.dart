@@ -179,16 +179,16 @@ class _LanguageMenu extends StatelessWidget {
                   alignment: .centerStart,
                   child: Text(header, style: t.bodyMedium.copyWith(color: c.textPrimary)),
                 ),
-              for (var i = 0; i < languages.length; i++)
+              for (final language in languages)
                 NdsPressable(
-                  onPressed: () => onSelect(languages[i]),
-                  autofocus: languages[i].code == current,
+                  onPressed: () => onSelect(language),
+                  autofocus: language.code == current,
                   isLink: true,
-                  selected: languages[i].code == current,
-                  semanticLabel: languages[i].name,
+                  selected: language.code == current,
+                  semanticLabel: language.name,
                   excludeChildSemantics: true,
                   builder: (context, s) {
-                    final chosen = languages[i].code == current;
+                    final chosen = language.code == current;
                     return NdsFocusRing(
                       visible: s.focusVisible,
                       inset: true,
@@ -201,8 +201,8 @@ class _LanguageMenu extends StatelessWidget {
                           children: [
                             Expanded(
                               child: Text(
-                                languages[i].name,
-                                locale: Locale(languages[i].code),
+                                language.name,
+                                locale: Locale(language.code),
                                 maxLines: 1,
                                 overflow: .ellipsis,
                                 style: (chosen ? t.bodyMediumEmphasized : t.bodyMedium).copyWith(color: c.textPrimary),

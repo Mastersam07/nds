@@ -92,13 +92,15 @@ class NdsPersonCard extends StatelessWidget {
             borderRadius: m ? .zero : radius,
             child: ColoredBox(
               color: c.surfaceMuted,
-              child: photo == null ? null : FittedBox(fit: .cover, clipBehavior: .hardEdge, child: photo),
+              child: switch (photo) {
+                final photo? => FittedBox(fit: .cover, clipBehavior: .hardEdge, child: photo),
+                null => null,
+              },
             ),
           ),
         );
-        final Widget body;
-        if (m) {
-          body = ClipRRect(
+        final body = switch (m) {
+          true => ClipRRect(
             borderRadius: radius,
             child: IntrinsicHeight(
               child: Row(
@@ -122,9 +124,8 @@ class NdsPersonCard extends StatelessWidget {
                 ],
               ),
             ),
-          );
-        } else {
-          body = Column(
+          ),
+          false => Column(
             crossAxisAlignment: .stretch,
             mainAxisSize: .min,
             children: [
@@ -134,8 +135,8 @@ class NdsPersonCard extends StatelessWidget {
               const SizedBox(height: NdsSpacing.s100),
               roleText,
             ],
-          );
-        }
+          ),
+        };
         return NdsFocusRing(visible: s.focusVisible, borderRadius: radius, child: body);
       },
     );
@@ -193,12 +194,12 @@ class NdsMeetTheLeadership extends StatefulWidget {
 class _NdsMeetTheLeadershipState extends State<NdsMeetTheLeadership> {
   String _query = '';
 
-  List<NdsPersonCard> get _visible {
-    if (widget.view == .preview) return widget.people.take(4).toList();
-    final q = _query.trim().toLowerCase();
-    if (q.isEmpty) return widget.people;
-    return widget.people.where((p) => p.name.toLowerCase().contains(q) || p.role.toLowerCase().contains(q)).toList();
-  }
+  List<NdsPersonCard> get _visible => switch ((widget.view, _query.trim().toLowerCase())) {
+    (.preview, _) => widget.people.take(4).toList(),
+    (.all, '') => widget.people,
+    (.all, final q) =>
+      widget.people.where((p) => p.name.toLowerCase().contains(q) || p.role.toLowerCase().contains(q)).toList(),
+  };
 
   @override
   Widget build(BuildContext context) {
@@ -287,9 +288,12 @@ class _NdsMeetTheLeadershipState extends State<NdsMeetTheLeadership> {
       );
     }
 
-    final status = !preview && _query.trim().isNotEmpty
-        ? (people.isEmpty ? 'No results found for “${_query.trim()}”' : '${people.length} results')
-        : null;
+    final query = _query.trim();
+    final status = switch ((preview, query.isEmpty, people.isEmpty)) {
+      (true, _, _) || (_, true, _) => null,
+      (_, _, true) => 'No results found for “$query”',
+      _ => '${people.length} results',
+    };
 
     return Column(
       crossAxisAlignment: .stretch,

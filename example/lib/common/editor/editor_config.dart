@@ -85,7 +85,10 @@ class EditorConfig {
     customSeed: customSeed ?? this.customSeed,
     font: font ?? this.font,
     textScale: textScale ?? this.textScale,
-    device: device != null ? device() : this.device,
+    device: switch (device) {
+      final device? => device(),
+      null => this.device,
+    },
     reduceMotion: reduceMotion ?? this.reduceMotion,
   );
 
@@ -167,5 +170,8 @@ class EditorScope extends InheritedNotifier<EditorController> {
     : super(notifier: controller);
 
   static EditorController of(BuildContext context) =>
-      context.dependOnInheritedWidgetOfExactType<EditorScope>()!.notifier!;
+      switch (context.dependOnInheritedWidgetOfExactType<EditorScope>()) {
+        EditorScope(:final notifier?) => notifier,
+        _ => throw FlutterError('EditorScope.of() called with no EditorScope above this context.'),
+      };
 }

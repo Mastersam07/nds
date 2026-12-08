@@ -71,22 +71,12 @@ class NdsCheckbox extends StatelessWidget {
       excludeChildSemantics: true,
       behavior: .opaque,
       builder: (context, s) {
-        final Color border;
-        final Color fill;
-        final Color tick;
-        if (!enabled) {
-          border = c.borderSubtle;
-          fill = value ? c.borderSubtle : c.surfaceMuted;
-          tick = c.textDisabled;
-        } else if (value) {
-          border = c.primary.base;
-          fill = c.primary.base;
-          tick = c.primary.text;
-        } else {
-          border = hasError ? c.error.surface : c.borderStrong;
-          fill = c.surfaceCanvas;
-          tick = c.textWhite;
-        }
+        final (border, fill, tick) = switch ((enabled, value)) {
+          (false, true) => (c.borderSubtle, c.borderSubtle, c.textDisabled),
+          (false, false) => (c.borderSubtle, c.surfaceMuted, c.textDisabled),
+          (true, true) => (c.primary.base, c.primary.base, c.primary.text),
+          (true, false) => (hasError ? c.error.surface : c.borderStrong, c.surfaceCanvas, c.textWhite),
+        };
         final box = _controlRing(
           context,
           s.focusVisible,
@@ -173,18 +163,11 @@ class NdsRadio<T> extends StatelessWidget {
       semanticLabel: label,
       excludeChildSemantics: true,
       builder: (context, s) {
-        final Color border;
-        final Color dot;
-        if (!enabled) {
-          border = c.borderSubtle;
-          dot = c.textDisabled;
-        } else if (selected) {
-          border = c.primary.base;
-          dot = c.primary.base;
-        } else {
-          border = hasError ? c.error.surface : c.borderStrong;
-          dot = c.primary.base;
-        }
+        final (border, dot) = switch ((enabled, selected)) {
+          (false, _) => (c.borderSubtle, c.textDisabled),
+          (true, true) => (c.primary.base, c.primary.base),
+          (true, false) => (hasError ? c.error.surface : c.borderStrong, c.primary.base),
+        };
         final circle = _controlRing(
           context,
           s.focusVisible,
@@ -249,10 +232,7 @@ class NdsChoiceGroup extends StatelessWidget {
           ],
           const SizedBox(height: NdsSpacing.s100),
           if (direction == .vertical)
-            for (var i = 0; i < children.length; i++) ...[
-              if (i > 0) const SizedBox(height: NdsSpacing.s150),
-              children[i],
-            ]
+            for (final (i, child) in children.indexed) ...[if (i > 0) const SizedBox(height: NdsSpacing.s150), child]
           else
             Wrap(spacing: NdsSpacing.s300, runSpacing: NdsSpacing.s150, children: children),
         ],
@@ -405,11 +385,11 @@ class NdsToggle extends StatelessWidget {
       semanticLabel: label,
       excludeChildSemantics: true,
       builder: (context, s) {
-        final track = !enabled
-            ? c.surfaceContainer
-            : value
-            ? c.primary.base
-            : c.textMuted;
+        final track = switch ((enabled, value)) {
+          (false, _) => c.surfaceContainer,
+          (_, true) => c.primary.base,
+          _ => c.textMuted,
+        };
         return Row(
           children: [
             Expanded(
@@ -452,15 +432,17 @@ class NdsToggle extends StatelessWidget {
         );
       },
     );
-    if (hint == null) return row;
-    return Column(
-      crossAxisAlignment: .stretch,
-      mainAxisSize: .min,
-      children: [
-        row,
-        const SizedBox(height: NdsSpacing.s100),
-        NdsFieldHint(hint!),
-      ],
-    );
+    return switch (hint) {
+      final hint? => Column(
+        crossAxisAlignment: .stretch,
+        mainAxisSize: .min,
+        children: [
+          row,
+          const SizedBox(height: NdsSpacing.s100),
+          NdsFieldHint(hint),
+        ],
+      ),
+      null => row,
+    };
   }
 }

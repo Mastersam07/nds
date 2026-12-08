@@ -100,12 +100,12 @@ class _NdsOptionMenuState<T> extends State<NdsOptionMenu<T>> {
               alignment: .centerStart,
               child: Text(header, style: t.bodyMedium.copyWith(color: c.textPrimary)),
             ),
-          if (options.isEmpty && widget.emptyText != null)
+          if (widget.emptyText case final emptyText? when options.isEmpty)
             Padding(
               padding: const .symmetric(horizontal: NdsSpacing.s150, vertical: NdsSpacing.s150),
               child: Semantics(
                 liveRegion: true,
-                child: Text(widget.emptyText!, style: t.bodyMedium.copyWith(color: c.textSecondary)),
+                child: Text(emptyText, style: t.bodyMedium.copyWith(color: c.textSecondary)),
               ),
             ),
           if (options.isNotEmpty)
@@ -220,29 +220,30 @@ class _NdsSelectState<T> extends State<NdsSelect<T>> {
     final key = event.logicalKey;
     final count = widget.options.length;
     if (!_open) {
-      if (key == .arrowDown || key == .arrowUp || key == .enter || key == .space) {
+      if (key case .arrowDown || .arrowUp || .enter || .space) {
         _setOpen(true);
         return .handled;
       }
       return .ignored;
     }
-    if (key == .escape || key == .tab) {
-      _setOpen(false);
-      return key == .tab ? .ignored : .handled;
-    }
-    if (count == 0) return .handled;
-    if (key == .arrowDown) {
-      setState(() => _highlight = (_highlight + 1).clamp(0, count - 1).toInt());
-    } else if (key == .arrowUp) {
-      setState(() => _highlight = (_highlight - 1).clamp(0, count - 1).toInt());
-    } else if (key == .home) {
-      setState(() => _highlight = 0);
-    } else if (key == .end) {
-      setState(() => _highlight = count - 1);
-    } else if (key == .enter || key == .space) {
-      if (_highlight >= 0) _choose(widget.options[_highlight]);
-    } else {
-      return .ignored;
+    switch (key) {
+      case .escape || .tab:
+        _setOpen(false);
+        return key == .tab ? .ignored : .handled;
+      case _ when count == 0:
+        return .handled;
+      case .arrowDown:
+        setState(() => _highlight = (_highlight + 1).clamp(0, count - 1).toInt());
+      case .arrowUp:
+        setState(() => _highlight = (_highlight - 1).clamp(0, count - 1).toInt());
+      case .home:
+        setState(() => _highlight = 0);
+      case .end:
+        setState(() => _highlight = count - 1);
+      case .enter || .space:
+        if (_highlight >= 0) _choose(widget.options[_highlight]);
+      case _:
+        return .ignored;
     }
     return .handled;
   }
@@ -293,11 +294,11 @@ class _NdsSelectState<T> extends State<NdsSelect<T>> {
                     maxLines: 1,
                     overflow: .ellipsis,
                     style: theme.typography.bodyMedium.copyWith(
-                      color: !_enabled
-                          ? c.textDisabled
-                          : selected == null
-                          ? c.textSecondary
-                          : c.textPrimary,
+                      color: switch ((_enabled, selected)) {
+                        (false, _) => c.textDisabled,
+                        (_, null) => c.textSecondary,
+                        _ => c.textPrimary,
+                      },
                     ),
                   ),
                 ),
@@ -393,20 +394,18 @@ class _NdsComboBoxState<T> extends State<NdsComboBox<T>> {
 
   bool get _enabled => widget.onChanged != null;
 
-  NdsOption<T>? get _selected {
-    for (final o in widget.options) {
-      if (o.value == widget.value) return o;
-    }
-    return null;
-  }
+  NdsOption<T>? get _selected => widget.options.where((o) => o.value == widget.value).firstOrNull;
 
   List<NdsOption<T>> get _filtered {
     if (_query.isEmpty) return widget.options;
     final q = _query.toLowerCase();
-    final f = widget.filter;
+    final bool Function(NdsOption<T> option) matches = switch (widget.filter) {
+      final filter? => (o) => filter(o, _query),
+      null => (o) => o.label.toLowerCase().contains(q),
+    };
     return [
       for (final o in widget.options)
-        if (f != null ? f(o, _query) : o.label.toLowerCase().contains(q)) o,
+        if (matches(o)) o,
     ];
   }
 
@@ -450,27 +449,22 @@ class _NdsComboBoxState<T> extends State<NdsComboBox<T>> {
   KeyEventResult _onKey(FocusNode node, KeyEvent event) {
     if (event is! KeyDownEvent && event is! KeyRepeatEvent) return .ignored;
     final items = _filtered;
-    final key = event.logicalKey;
-    if (key == .arrowDown) {
-      setState(() {
-        _open = true;
-        _highlight = items.isEmpty ? -1 : (_highlight + 1).clamp(0, items.length - 1).toInt();
-      });
-      return .handled;
+    switch (event.logicalKey) {
+      case .arrowDown:
+        setState(() {
+          _open = true;
+          _highlight = items.isEmpty ? -1 : (_highlight + 1).clamp(0, items.length - 1).toInt();
+        });
+      case .arrowUp when _open:
+        setState(() => _highlight = items.isEmpty ? -1 : (_highlight - 1).clamp(0, items.length - 1).toInt());
+      case .enter when _open && _highlight >= 0 && _highlight < items.length:
+        _choose(items[_highlight]);
+      case .escape when _open:
+        setState(() => _open = false);
+      case _:
+        return .ignored;
     }
-    if (key == .arrowUp && _open) {
-      setState(() => _highlight = items.isEmpty ? -1 : (_highlight - 1).clamp(0, items.length - 1).toInt());
-      return .handled;
-    }
-    if (key == .enter && _open && _highlight >= 0 && _highlight < items.length) {
-      _choose(items[_highlight]);
-      return .handled;
-    }
-    if (key == .escape && _open) {
-      setState(() => _open = false);
-      return .handled;
-    }
-    return .ignored;
+    return .handled;
   }
 
   @override

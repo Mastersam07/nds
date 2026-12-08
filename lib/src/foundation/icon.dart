@@ -49,8 +49,7 @@ class _NdsIconPainter extends CustomPainter {
       final paint = Paint()
         ..color = color
         ..isAntiAlias = true;
-      final stroke = shape.strokeWidth;
-      if (stroke != null) {
+      if (shape.strokeWidth case final stroke?) {
         paint
           ..style = .stroke
           ..strokeWidth = stroke

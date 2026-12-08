@@ -121,14 +121,10 @@ class _NdsBreadcrumbState extends State<NdsBreadcrumb> {
     }
 
     final linkStyle = t.utilityCaption.copyWith(color: c.textSecondary);
-    final crumbs = <Widget>[];
     final collapsed = widget.collapse && !_expanded && items.length > 3;
-    final visible = collapsed ? [items.first] : items;
-    for (final item in visible) {
-      crumbs.add(_link(theme, item, linkStyle));
-    }
-    if (collapsed) {
-      crumbs.add(
+    final crumbs = <Widget>[
+      for (final item in collapsed ? [items.first] : items) _link(theme, item, linkStyle),
+      if (collapsed)
         NdsPressable(
           onPressed: () => setState(() => _expanded = true),
           semanticLabel: widget.expandLabel,
@@ -141,15 +137,12 @@ class _NdsBreadcrumbState extends State<NdsBreadcrumb> {
             ),
           ),
         ),
-      );
-    }
-    crumbs.add(
       Semantics(
         label: '${widget.current}, current page',
         excludeSemantics: true,
         child: Text(widget.current, style: t.labelSmall.copyWith(color: c.textPrimary)),
       ),
-    );
+    ];
 
     return Semantics(
       container: true,
@@ -159,13 +152,13 @@ class _NdsBreadcrumbState extends State<NdsBreadcrumb> {
         spacing: NdsSpacing.s100,
         runSpacing: 0,
         children: [
-          for (var i = 0; i < crumbs.length; i++)
+          for (final (i, crumb) in crumbs.indexed)
             Padding(
               padding: const .symmetric(vertical: NdsSpacing.s050),
               child: Row(
                 mainAxisSize: .min,
                 children: [
-                  crumbs[i],
+                  crumb,
                   if (i < crumbs.length - 1) ...[
                     const SizedBox(width: NdsSpacing.s100),
                     _caret(c.textSecondary, NdsSpacing.s150, 0.75),
@@ -240,11 +233,11 @@ class NdsPagination extends StatelessWidget {
           constraints: BoxConstraints(minWidth: size, minHeight: size),
           padding: const .symmetric(horizontal: NdsSpacing.s150),
           decoration: BoxDecoration(
-            color: current
-                ? c.primary.subtle
-                : s.hovered
-                ? c.tertiary.hover
-                : c.tertiary.hover.withValues(alpha: 0),
+            color: switch ((current, s.hovered)) {
+              (true, _) => c.primary.subtle,
+              (false, true) => c.tertiary.hover,
+              (false, false) => c.tertiary.hover.withValues(alpha: 0),
+            },
             borderRadius: const .all(.circular(NdsRadius.r050)),
           ),
           child: Center(widthFactor: 1, heightFactor: 1, child: child),
@@ -264,10 +257,11 @@ class NdsPagination extends StatelessWidget {
     final text = t.bodyMedium.copyWith(color: c.textPrimary);
 
     Widget arrowCell(bool next) {
-      final enabled = next ? hasNext : hasPrev;
-      final label = next ? nextLabel : previousLabel;
+      final (enabled, label, arrow) = next
+          ? (hasNext, nextLabel, NdsIcons.arrowRight)
+          : (hasPrev, previousLabel, NdsIcons.arrowLeft);
       final showLabel = wide || type == .prevNext;
-      final icon = NdsIcon(next ? NdsIcons.arrowRight : NdsIcons.arrowLeft, color: c.textPrimary);
+      final icon = NdsIcon(arrow, color: c.textPrimary);
       return Opacity(
         opacity: enabled ? 1 : 0,
         child: IgnorePointer(
@@ -296,40 +290,37 @@ class NdsPagination extends StatelessWidget {
       );
     }
 
-    final middle = <Widget>[];
-    if (type == .prevNext) {
-      middle.add(
+    Widget pageCell(int page) {
+      final current = page == currentPage;
+      return _cell(
+        theme,
+        onPressed: () => onPageChanged(page),
+        current: current,
+        semantic: current ? 'Page $page, current page' : 'Page $page',
+        child: Text('$page', style: current ? t.bodyMediumEmphasized.copyWith(color: c.brand900) : text),
+      );
+    }
+
+    final List<Widget> middle = switch (type) {
+      .prevNext => [
         Padding(
           padding: const .symmetric(horizontal: NdsSpacing.s100),
           child: Text('Page $currentPage of $totalPages', style: t.bodySmall.copyWith(color: c.textSecondary)),
         ),
-      );
-    } else {
-      final pages = wide ? pageWindow(currentPage, totalPages) : pageWindow(currentPage, totalPages, siblings: 0);
-      for (final p in pages) {
-        if (p == null) {
-          middle.add(
+      ],
+      .numbered => [
+        for (final page in pageWindow(currentPage, totalPages, siblings: wide ? 1 : 0))
+          if (page case final page?)
+            pageCell(page)
+          else
             Padding(
               padding: const .symmetric(horizontal: NdsSpacing.s050),
               child: ExcludeSemantics(
                 child: Text('…', style: t.bodyMedium.copyWith(color: c.textSecondary)),
               ),
             ),
-          );
-        } else {
-          final current = p == currentPage;
-          middle.add(
-            _cell(
-              theme,
-              onPressed: () => onPageChanged(p),
-              current: current,
-              semantic: current ? 'Page $p, current page' : 'Page $p',
-              child: Text('$p', style: current ? t.bodyMediumEmphasized.copyWith(color: c.brand900) : text),
-            ),
-          );
-        }
-      }
-    }
+      ],
+    };
 
     return Semantics(
       container: true,
@@ -380,14 +371,13 @@ class NdsStepper extends StatelessWidget {
   final NdsStepperLayout layout;
   final String semanticLabel;
 
-  NdsStepState _state(int i) {
-    final cur = currentStep;
-    if (steps[i].hasError) return .error;
-    if (cur == null) return .explainer;
-    if (i < cur) return .complete;
-    if (i == cur) return .current;
-    return .upcoming;
-  }
+  NdsStepState _state(int i) => switch (currentStep) {
+    _ when steps[i].hasError => .error,
+    null => .explainer,
+    final cur when i < cur => .complete,
+    final cur when i == cur => .current,
+    _ => .upcoming,
+  };
 
   String _semantic(int i) {
     final state = switch (_state(i)) {
@@ -505,7 +495,7 @@ class NdsStepper extends StatelessWidget {
         scrollDirection: .horizontal,
         child: Row(
           children: [
-            for (var i = 0; i < n; i++) ...[
+            for (final (i, step) in steps.indexed) ...[
               Semantics(
                 label: _semantic(i),
                 excludeSemantics: true,
@@ -514,7 +504,7 @@ class NdsStepper extends StatelessWidget {
                   children: [
                     _marker(theme, i, NdsSpacing.s300),
                     const SizedBox(width: NdsSpacing.s100),
-                    Text(steps[i].label, style: _labelStyle(theme, i, big: false)),
+                    Text(step.label, style: _labelStyle(theme, i, big: false)),
                   ],
                 ),
               ),
@@ -534,7 +524,7 @@ class NdsStepper extends StatelessWidget {
       .stacked => Row(
         crossAxisAlignment: .start,
         children: [
-          for (var i = 0; i < n; i++)
+          for (final (i, step) in steps.indexed)
             Expanded(
               child: Semantics(
                 label: _semantic(i),
@@ -560,8 +550,8 @@ class NdsStepper extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: .start,
                         children: [
-                          Text(steps[i].label, style: _labelStyle(theme, i, big: true)),
-                          if (steps[i].description case final description?) ...[
+                          Text(step.label, style: _labelStyle(theme, i, big: true)),
+                          if (step.description case final description?) ...[
                             const SizedBox(height: NdsSpacing.s100),
                             Text(description, style: t.bodyMedium.copyWith(color: c.textSecondary)),
                           ],
@@ -578,7 +568,7 @@ class NdsStepper extends StatelessWidget {
         crossAxisAlignment: .stretch,
         mainAxisSize: .min,
         children: [
-          for (var i = 0; i < n; i++)
+          for (final (i, step) in steps.indexed)
             Semantics(
               label: _semantic(i),
               excludeSemantics: true,
@@ -605,8 +595,8 @@ class NdsStepper extends StatelessWidget {
                         child: Column(
                           crossAxisAlignment: .start,
                           children: [
-                            Text(steps[i].label, style: _labelStyle(theme, i, big: true)),
-                            if (steps[i].description case final description?) ...[
+                            Text(step.label, style: _labelStyle(theme, i, big: true)),
+                            if (step.description case final description?) ...[
                               const SizedBox(height: NdsSpacing.s100),
                               Text(description, style: t.bodyMedium.copyWith(color: c.textSecondary)),
                             ],

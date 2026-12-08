@@ -151,11 +151,9 @@ class NdsToastHost extends StatefulWidget {
 
   final Widget child;
 
-  static NdsToastHostState of(BuildContext context) {
-    final state = context.findAncestorStateOfType<NdsToastHostState>();
-    assert(state != null, 'No NdsToastHost found. NdsApp adds one for you.');
-    return state!;
-  }
+  static NdsToastHostState of(BuildContext context) =>
+      context.findAncestorStateOfType<NdsToastHostState>() ??
+      (throw FlutterError('No NdsToastHost found. NdsApp adds one for you.'));
 
   @override
   State<NdsToastHost> createState() => NdsToastHostState();
@@ -220,9 +218,9 @@ class NdsToastHostState extends State<NdsToastHost> {
                 mainAxisSize: .min,
                 crossAxisAlignment: wide ? .end : .center,
                 children: [
-                  for (final e in _toasts)
+                  for (final _ToastEntry(:id, :status, :title, :message) in _toasts)
                     Padding(
-                      key: ValueKey(e.id),
+                      key: ValueKey(id),
                       padding: const .only(top: NdsSpacing.s100),
                       child: TweenAnimationBuilder<double>(
                         tween: Tween(begin: 0, end: 1),
@@ -232,12 +230,7 @@ class NdsToastHostState extends State<NdsToastHost> {
                           opacity: v,
                           child: Transform.translate(offset: Offset(0, (1 - v) * 12), child: child),
                         ),
-                        child: NdsToast(
-                          status: e.status,
-                          title: e.title,
-                          message: e.message,
-                          onClose: () => dismiss(e.id),
-                        ),
+                        child: NdsToast(status: status, title: title, message: message, onClose: () => dismiss(id)),
                       ),
                     ),
                 ],

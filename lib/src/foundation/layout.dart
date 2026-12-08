@@ -9,11 +9,11 @@ enum NdsDevice {
   tablet,
   desktop;
 
-  static NdsDevice fromWidth(double width) {
-    if (width >= NdsBreakpoints.desktop) return .desktop;
-    if (width >= NdsBreakpoints.tablet) return .tablet;
-    return .mobile;
-  }
+  static NdsDevice fromWidth(double width) => switch (width) {
+    >= NdsBreakpoints.desktop => .desktop,
+    >= NdsBreakpoints.tablet => .tablet,
+    _ => .mobile,
+  };
 }
 
 /// Device-dependent grid and layout tokens.

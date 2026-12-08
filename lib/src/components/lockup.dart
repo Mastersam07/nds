@@ -83,14 +83,23 @@ class NdsLockup extends StatelessWidget {
     final m = mobile ?? theme.layout.isMobile;
     // Masthead sizes are an approved exception to the type scale.
     final gap = m ? NdsSpacing.s150 : NdsSpacing.s200;
-    final nameMax = type == .sealName ? (m ? 249.0 : 520.0) : (m ? 249.0 : 440.0);
+    final nameMax = switch ((type, m)) {
+      (_, true) => 249.0,
+      (.sealName, false) => 520.0,
+      (_, false) => 440.0,
+    };
     final coatSize = m ? const Size(47, 40) : const Size(66, 56);
     final dividerHeight = m ? 36.0 : 48.0;
     final nameSize = m ? 17.0 : 22.0;
     final nameLine = m ? 19.0 : 23.0;
     final tracking = m ? -0.495 : -0.66;
     final sealSize = m ? 52.0 : 72.0;
-    final logoHeight = type == .governmentService ? (m ? 40.0 : 56.0) : (m ? 30.0 : 44.0);
+    final logoHeight = switch ((type, m)) {
+      (.governmentService, true) => 40.0,
+      (.governmentService, false) => 56.0,
+      (_, true) => 30.0,
+      (_, false) => 44.0,
+    };
     final fullName = type == .ministry ? '$prefix $name' : name;
 
     return NdsPressable(
@@ -140,29 +149,40 @@ class NdsLockup extends StatelessWidget {
             ),
           ),
         );
-        Widget logoBox() => SizedBox(
+        Widget logoBox(Widget logo) => SizedBox(
           height: logoHeight,
           child: FittedBox(fit: .contain, alignment: .centerLeft, child: logo),
         );
 
-        final children = switch (type) {
-          .ministry => [
-            mark(coatOfArms!, coatSize),
+        final children = switch ((type, coatOfArms, logo, seal)) {
+          (.ministry, final arms?, _, _) => [
+            mark(arms, coatSize),
             SizedBox(width: gap),
             divider,
             SizedBox(width: gap),
             text(withPrefix: true),
           ],
-          .agency => [mark(coatOfArms!, coatSize), SizedBox(width: gap), divider, SizedBox(width: gap), text()],
-          .logoWithName => [
-            mark(coatOfArms!, coatSize),
+          (.agency, final arms?, _, _) => [
+            mark(arms, coatSize),
             SizedBox(width: gap),
             divider,
             SizedBox(width: gap),
-            logoBox(),
+            text(),
           ],
-          .sealName => [mark(seal!, .square(sealSize)), SizedBox(width: gap), text()],
-          .governmentService => [logoBox()],
+          (.logoWithName, final arms?, final logo?, _) => [
+            mark(arms, coatSize),
+            SizedBox(width: gap),
+            divider,
+            SizedBox(width: gap),
+            logoBox(logo),
+          ],
+          (.sealName, _, _, final seal?) => [mark(seal, .square(sealSize)), SizedBox(width: gap), text()],
+          (.governmentService, _, final logo?, _) => [logoBox(logo)],
+          (final type, _, _, _) => throw FlutterError(
+            'NdsLockup: a ${type.name} lockup is missing its artwork. Ministry, agency and logo-with-name lockups '
+            'need coatOfArms, logo-with-name and government-service lockups need logo, and seal + name lockups '
+            'need seal.',
+          ),
         };
         return NdsFocusRing(
           visible: s.focusVisible,

@@ -199,9 +199,8 @@ class NdsTypography {
       _fromList([for (final style in _all) transform(style)]);
 
   static NdsTypography lerp(NdsTypography a, NdsTypography b, double t) {
-    final xs = a._all;
     final ys = b._all;
-    return _fromList([for (var i = 0; i < xs.length; i++) TextStyle.lerp(xs[i], ys[i], t)!]);
+    return _fromList([for (final (i, x) in a._all.indexed) TextStyle.lerp(x, ys[i], t) ?? ys[i]]);
   }
 
   static List<String> get styleNames => _styleNames;

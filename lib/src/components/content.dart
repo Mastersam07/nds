@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 
 import '../foundation/icon.dart';
+import '../foundation/icon_data.dart';
 import '../foundation/interaction.dart';
 import '../foundation/nds_icons.dart';
 import '../foundation/theme.dart';
@@ -85,7 +86,11 @@ class NdsCard extends StatelessWidget {
         ],
       );
       final content = Padding(
-        padding: bleed ? .zero : .all(large ? NdsSpacing.s400 : NdsSpacing.s200),
+        padding: switch ((bleed, large)) {
+          (true, _) => .zero,
+          (false, true) => const .all(NdsSpacing.s400),
+          (false, false) => const .all(NdsSpacing.s200),
+        },
         child: Column(
           crossAxisAlignment: .stretch,
           mainAxisSize: .min,
@@ -98,14 +103,13 @@ class NdsCard extends StatelessWidget {
           ],
         ),
       );
-      Widget? mediaBox;
-      if (media != null) {
-        mediaBox = ClipRRect(
-          borderRadius: bleed
-              ? .zero
-              : sideBySide
-              ? const BorderRadius.horizontal(left: inner)
-              : const .vertical(top: inner),
+      final mediaBox = switch (media) {
+        final media? => ClipRRect(
+          borderRadius: switch ((bleed, sideBySide)) {
+            (true, _) => .zero,
+            (false, true) => const BorderRadius.horizontal(left: inner),
+            (false, false) => const .vertical(top: inner),
+          },
           child: ColoredBox(
             color: c.surfaceContainer,
             child: sideBySide
@@ -117,8 +121,9 @@ class NdsCard extends StatelessWidget {
                     child: FittedBox(fit: .cover, clipBehavior: .hardEdge, child: media),
                   ),
           ),
-        );
-      }
+        ),
+        null => null,
+      };
       final inside = sideBySide && mediaBox != null
           ? IntrinsicHeight(
               child: Row(
@@ -143,11 +148,11 @@ class NdsCard extends StatelessWidget {
         child: NdsAnimatedBox(
           duration: const Duration(milliseconds: 150),
           decoration: BoxDecoration(
-            color: bleed
-                ? null
-                : s.hovered && onPressed != null
-                ? c.surfaceMuted
-                : c.surfaceCanvas,
+            color: switch ((bleed, s.hovered && onPressed != null)) {
+              (true, _) => null,
+              (false, true) => c.surfaceMuted,
+              (false, false) => c.surfaceCanvas,
+            },
             borderRadius: bleed ? null : const .all(outer),
             border: bleed ? null : .all(color: c.borderSubtle),
           ),
@@ -244,12 +249,12 @@ class NdsKeyFigures extends StatelessWidget {
         child: Row(
           crossAxisAlignment: .stretch,
           children: [
-            for (var i = 0; i < figures.length; i++)
+            for (final (i, figure) in figures.indexed)
               Expanded(
                 child: Container(
                   padding: const .symmetric(horizontal: NdsSpacing.s300),
                   decoration: BoxDecoration(border: i > 0 && divider ? BorderDirectional(start: line) : null),
-                  child: item(figures[i]),
+                  child: item(figure),
                 ),
               ),
           ],
@@ -259,11 +264,11 @@ class NdsKeyFigures extends StatelessWidget {
       list = Column(
         crossAxisAlignment: .stretch,
         children: [
-          for (var i = 0; i < figures.length; i++)
+          for (final (i, figure) in figures.indexed)
             Container(
               padding: const .symmetric(vertical: NdsSpacing.s300),
               decoration: BoxDecoration(border: i > 0 && divider ? Border(top: line) : null),
-              child: item(figures[i]),
+              child: item(figure),
             ),
         ],
       );
@@ -302,24 +307,23 @@ class _CountUp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final match = _number.firstMatch(value);
-    if (!animate || match == null) return Text(value, style: style, textAlign: textAlign);
-    final prefix = match.group(1)!;
-    final digits = match.group(2)!;
-    final suffix = match.group(3)!;
-    final target = double.parse(digits.replaceAll(',', ''));
-    final decimals = digits.contains('.') ? digits.split('.').last.length : 0;
-    final grouped = digits.contains(',');
-    return TweenAnimationBuilder<double>(
-      tween: Tween(begin: 0, end: target),
-      duration: const Duration(milliseconds: 1200),
-      curve: Curves.easeOutCubic,
-      builder: (context, v, _) {
-        var s = v.toStringAsFixed(decimals);
-        if (grouped) s = _group(s);
-        return Text('$prefix$s$suffix', style: style, textAlign: textAlign);
-      },
-    );
+    // A match always fills all three groups, so the nulls never reach the fallback.
+    if (_number.firstMatch(value)?.groups([1, 2, 3]) case [final prefix?, final digits?, final suffix?] when animate) {
+      final target = double.parse(digits.replaceAll(',', ''));
+      final decimals = digits.contains('.') ? digits.split('.').last.length : 0;
+      final grouped = digits.contains(',');
+      return TweenAnimationBuilder<double>(
+        tween: Tween(begin: 0, end: target),
+        duration: const Duration(milliseconds: 1200),
+        curve: Curves.easeOutCubic,
+        builder: (context, v, _) {
+          var s = v.toStringAsFixed(decimals);
+          if (grouped) s = _group(s);
+          return Text('$prefix$s$suffix', style: style, textAlign: textAlign);
+        },
+      );
+    }
+    return Text(value, style: style, textAlign: textAlign);
   }
 
   static String _group(String s) {
@@ -377,12 +381,20 @@ class _NdsDataTableState<T> extends State<NdsDataTable<T>> {
   bool _ascending = true;
 
   List<T> get _sorted {
-    final col = _sortColumn;
-    if (col == null || widget.columns[col].sortKey == null) return widget.rows;
-    final key = widget.columns[col].sortKey!;
+    final key = switch (_sortColumn) {
+      final col? => widget.columns[col].sortKey,
+      null => null,
+    };
+    if (key == null) return widget.rows;
     final list = [...widget.rows]..sort((a, b) => key(a).compareTo(key(b)));
     return _ascending ? list : list.reversed.toList();
   }
+
+  ({String label, NdsIconData icon}) _sortState(int i) => switch ((_sortColumn == i, _ascending)) {
+    (false, _) => (label: 'not sorted', icon: NdsIcons.sortBoth),
+    (true, true) => (label: 'sorted ascending', icon: NdsIcons.sortAsc),
+    (true, false) => (label: 'sorted descending', icon: NdsIcons.sortDesc),
+  };
 
   void _sort(int i) {
     setState(() {
@@ -418,46 +430,40 @@ class _NdsDataTableState<T> extends State<NdsDataTable<T>> {
       ),
       child: Row(
         children: [
-          for (var i = 0; i < widget.columns.length; i++)
-            cellBox(
-              widget.columns[i].sortKey == null
-                  ? Text(widget.columns[i].label, style: t.labelMediumEmphasized.copyWith(color: c.textPrimary))
-                  : NdsPressable(
-                      onPressed: () => _sort(i),
-                      semanticLabel:
-                          '${widget.columns[i].label}, '
-                          '${_sortColumn == i ? (_ascending ? 'sorted ascending' : 'sorted descending') : 'not sorted'}',
-                      excludeChildSemantics: true,
-                      builder: (context, s) => NdsFocusRing(
-                        visible: s.focusVisible,
-                        child: Row(
-                          mainAxisSize: .min,
-                          children: [
-                            Flexible(
-                              child: Text(
-                                widget.columns[i].label,
-                                style: t.labelMediumEmphasized.copyWith(
-                                  color: c.textPrimary,
-                                  decoration: s.hovered ? .underline : null,
-                                ),
-                              ),
-                            ),
-                            const SizedBox(width: NdsSpacing.s050),
-                            NdsIcon(
-                              _sortColumn != i
-                                  ? NdsIcons.sortBoth
-                                  : _ascending
-                                  ? NdsIcons.sortAsc
-                                  : NdsIcons.sortDesc,
-                              size: NdsSpacing.s200,
-                              color: _sortColumn == i ? c.textPrimary : c.textSecondary,
-                            ),
-                          ],
+          for (final (i, column) in widget.columns.indexed)
+            cellBox(switch (column.sortKey) {
+              null => Text(column.label, style: t.labelMediumEmphasized.copyWith(color: c.textPrimary)),
+              _ => NdsPressable(
+                onPressed: () => _sort(i),
+                semanticLabel:
+                    '${column.label}, '
+                    '${_sortState(i).label}',
+                excludeChildSemantics: true,
+                builder: (context, s) => NdsFocusRing(
+                  visible: s.focusVisible,
+                  child: Row(
+                    mainAxisSize: .min,
+                    children: [
+                      Flexible(
+                        child: Text(
+                          column.label,
+                          style: t.labelMediumEmphasized.copyWith(
+                            color: c.textPrimary,
+                            decoration: s.hovered ? .underline : null,
+                          ),
                         ),
                       ),
-                    ),
-              widget.columns[i],
-            ),
+                      const SizedBox(width: NdsSpacing.s050),
+                      NdsIcon(
+                        _sortState(i).icon,
+                        size: NdsSpacing.s200,
+                        color: _sortColumn == i ? c.textPrimary : c.textSecondary,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            }, column),
         ],
       ),
     );

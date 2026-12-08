@@ -38,7 +38,7 @@ import 'package:nds_flutter/nds_flutter.dart';
 
 NdsApp(
   localizationsDelegates: ndsMaterialLocalizationsDelegates,
-  builder: (context, child) => NdsMaterial(child: child!),
+  builder: (context, child) => NdsMaterial(child: child ?? const SizedBox.shrink()),
   home: const HomePage(),
 );''';
 
@@ -46,7 +46,7 @@ const _materialApp = '''final nds = NdsThemeData();
 
 MaterialApp(
   theme: ndsMaterialThemeFrom(nds),
-  builder: (context, child) => NdsTheme(data: nds, child: child!),
+  builder: (context, child) => NdsTheme(data: nds, child: child ?? const SizedBox.shrink()),
   home: const HomePage(),
 );''';
 
@@ -165,7 +165,7 @@ class DocProse extends StatelessWidget {
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: .stretch,
     children: [
-      for (var i = 0; i < children.length; i++) ...[if (i > 0) const SizedBox(height: 40), children[i]],
+      for (final (i, child) in children.indexed) ...[if (i > 0) const SizedBox(height: 40), child],
     ],
   );
 }

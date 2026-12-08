@@ -60,7 +60,7 @@ class NdsVideoEmbed extends StatelessWidget {
         Stack(
           fit: .expand,
           children: [
-            if (poster != null) FittedBox(fit: .cover, clipBehavior: .hardEdge, child: poster),
+            if (poster case final poster?) FittedBox(fit: .cover, clipBehavior: .hardEdge, child: poster),
             if (onPlay != null)
               Center(
                 child: Semantics(

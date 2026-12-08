@@ -9,7 +9,7 @@
 /// import 'package:nds_flutter/nds_flutter.dart';
 ///
 /// NdsApp(
-///   builder: (context, child) => NdsMaterial(child: child!),
+///   builder: (context, child) => NdsMaterial(child: child ?? const SizedBox.shrink()),
 ///   home: const HomePage(),
 /// )
 /// ```
@@ -42,7 +42,7 @@ import 'src/foundation/tokens.dart';
 /// final nds = NdsThemeData();
 /// MaterialApp(
 ///   theme: ndsMaterialThemeFrom(nds),
-///   builder: (context, child) => NdsTheme(data: nds, child: child!),
+///   builder: (context, child) => NdsTheme(data: nds, child: child ?? const SizedBox.shrink()),
 /// )
 /// ```
 m.ThemeData ndsMaterialThemeFrom(NdsThemeData nds) {
@@ -54,12 +54,13 @@ m.ThemeData ndsMaterialThemeFrom(NdsThemeData nds) {
     borderRadius: radius,
     borderSide: BorderSide(color: color, width: width),
   );
-  Color? state(Set<WidgetState> s, {required Color base, required Color hover, required Color pressed}) {
-    if (s.contains(WidgetState.disabled)) return c.primary.disabled;
-    if (s.contains(WidgetState.pressed)) return pressed;
-    if (s.contains(WidgetState.hovered)) return hover;
-    return base;
-  }
+  Color? state(Set<WidgetState> s, {required Color base, required Color hover, required Color pressed}) =>
+      switch ((s.contains(WidgetState.disabled), s.contains(WidgetState.pressed), s.contains(WidgetState.hovered))) {
+        (true, _, _) => c.primary.disabled,
+        (_, true, _) => pressed,
+        (_, _, true) => hover,
+        _ => base,
+      };
 
   final scheme = m.ColorScheme(
     brightness: .light,
@@ -186,11 +187,11 @@ m.ThemeData ndsMaterialThemeFrom(NdsThemeData nds) {
       style: ButtonStyle(
         textStyle: WidgetStatePropertyAll(t.labelMedium.copyWith(decoration: .underline)),
         foregroundColor: .resolveWith(
-          (s) => s.contains(WidgetState.pressed)
-              ? c.primary.pressed
-              : s.contains(WidgetState.hovered)
-              ? c.primary.hover
-              : c.textLink,
+          (s) => switch ((s.contains(WidgetState.pressed), s.contains(WidgetState.hovered))) {
+            (true, _) => c.primary.pressed,
+            (_, true) => c.primary.hover,
+            _ => c.textLink,
+          },
         ),
         overlayColor: const WidgetStatePropertyAll(Colors.transparent),
         shape: buttonShape,
@@ -202,9 +203,11 @@ m.ThemeData ndsMaterialThemeFrom(NdsThemeData nds) {
         (s) => BorderSide(color: s.contains(WidgetState.disabled) ? c.borderSubtle : c.borderStrong),
       ),
       fillColor: .resolveWith(
-        (s) => s.contains(WidgetState.selected)
-            ? (s.contains(WidgetState.disabled) ? c.borderSubtle : c.primary.base)
-            : c.surfaceCanvas,
+        (s) => switch ((s.contains(WidgetState.selected), s.contains(WidgetState.disabled))) {
+          (false, _) => c.surfaceCanvas,
+          (true, true) => c.borderSubtle,
+          (true, false) => c.primary.base,
+        },
       ),
       checkColor: WidgetStatePropertyAll(c.primary.text),
     ),
@@ -214,11 +217,11 @@ m.ThemeData ndsMaterialThemeFrom(NdsThemeData nds) {
     switchTheme: SwitchThemeData(
       thumbColor: WidgetStatePropertyAll(c.surfaceCanvas),
       trackColor: .resolveWith(
-        (s) => s.contains(WidgetState.disabled)
-            ? c.surfaceContainer
-            : s.contains(WidgetState.selected)
-            ? c.primary.base
-            : c.textMuted,
+        (s) => switch ((s.contains(WidgetState.disabled), s.contains(WidgetState.selected))) {
+          (true, _) => c.surfaceContainer,
+          (_, true) => c.primary.base,
+          _ => c.textMuted,
+        },
       ),
       trackOutlineColor: const WidgetStatePropertyAll(Colors.transparent),
     ),
@@ -287,8 +290,7 @@ class NdsMaterial extends StatelessWidget {
   Widget build(BuildContext context) {
     final source = NdsTheme.of(context);
     var theme = _derived[source] ??= ndsMaterialThemeFrom(source);
-    final adjust = themeBuilder;
-    if (adjust != null) theme = adjust(context, theme);
+    if (themeBuilder case final adjust?) theme = adjust(context, theme);
 
     Widget result = m.Theme(
       data: theme,
@@ -307,8 +309,9 @@ class NdsMaterial extends StatelessWidget {
         GlobalCupertinoLocalizations.delegate,
     ];
     if (delegates.isNotEmpty) {
-      final direction = Directionality.maybeOf(context);
-      if (direction != null) result = Directionality(textDirection: direction, child: result);
+      if (Directionality.maybeOf(context) case final direction?) {
+        result = Directionality(textDirection: direction, child: result);
+      }
       result = Localizations.override(context: context, delegates: delegates, child: result);
     }
     return result;

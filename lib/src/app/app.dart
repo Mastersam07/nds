@@ -73,10 +73,13 @@ class NdsApp extends StatelessWidget {
 
   Widget _wrap(BuildContext context, Widget? child) {
     final base = theme ?? _defaultTheme;
-    final pinned = device;
+    final (data, responsive) = switch (device) {
+      final pinned? => (base.forDevice(pinned), false),
+      null => (base, true),
+    };
     return NdsTheme(
-      data: pinned == null ? base : base.forDevice(pinned),
-      responsive: pinned == null,
+      data: data,
+      responsive: responsive,
       child: ScrollConfiguration(
         behavior: const NdsScrollBehavior(),
         child: NdsToastHost(child: builder?.call(context, child) ?? child ?? const SizedBox.shrink()),
@@ -88,8 +91,7 @@ class NdsApp extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = theme?.colors ?? NdsColors.naijaGreen;
     final textStyle = (theme ?? _defaultTheme).baseTextStyle;
-    final config = routerConfig;
-    if (config != null) {
+    if (routerConfig case final config?) {
       return WidgetsApp.router(
         title: title,
         color: colors.primary.base,
@@ -129,12 +131,11 @@ class NdsScrollBehavior extends ScrollBehavior {
   const NdsScrollBehavior();
 
   @override
-  Widget buildOverscrollIndicator(BuildContext context, Widget child, ScrollableDetails details) {
-    if (getPlatform(context) == .android) {
-      return StretchingOverscrollIndicator(axisDirection: details.direction, child: child);
-    }
-    return child;
-  }
+  Widget buildOverscrollIndicator(BuildContext context, Widget child, ScrollableDetails details) =>
+      switch (getPlatform(context)) {
+        .android => StretchingOverscrollIndicator(axisDirection: details.direction, child: child),
+        _ => child,
+      };
 
   @override
   Widget buildScrollbar(BuildContext context, Widget child, ScrollableDetails details) =>

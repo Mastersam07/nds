@@ -95,7 +95,7 @@ class _NdsEditableState extends State<NdsEditable> implements TextSelectionGestu
     );
     final formatters = [
       ...?widget.inputFormatters,
-      if (widget.maxLength != null) LengthLimitingTextInputFormatter(widget.maxLength),
+      if (widget.maxLength case final maxLength?) LengthLimitingTextInputFormatter(maxLength),
     ];
 
     final editable = EditableText(

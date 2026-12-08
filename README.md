@@ -88,7 +88,7 @@ import 'package:nds_flutter/nds_flutter.dart';
 
 NdsApp(
   localizationsDelegates: ndsMaterialLocalizationsDelegates,
-  builder: (context, child) => NdsMaterial(child: child!),
+  builder: (context, child) => NdsMaterial(child: child ?? const SizedBox.shrink()),
   home: const HomePage(),
 )
 ```
