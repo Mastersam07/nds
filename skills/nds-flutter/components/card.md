@@ -6,6 +6,16 @@ NDS spec: `card`. Category: Content.
 
 Design guidance: https://www.design.gov.ng/components/card/
 
+## Guidance
+
+- Use a card for one self-contained item with a title and a short summary, often in a set people scan.
+- Use a table for lists people compare or sort, an alert for urgent messages, and a person card for people.
+- Make the title say what the item is. Avoid "Learn more" or "Click here".
+- Keep the body to one or two sentences and the caption to one short line, like a date.
+- Don't put buttons or links inside a clickable card. The whole card is one link, named by its title.
+- Give images a description, or mark them as decorative.
+- Keep the parts and their order the same across a set.
+
 ## Properties
 
 | Name | Type | Default | Description |

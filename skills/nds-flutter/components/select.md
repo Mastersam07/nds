@@ -8,8 +8,12 @@ Design guidance: https://www.design.gov.ng/components/select/
 
 ## Guidance
 
-- Use radios instead when there are fewer than 6 options.
-- Use a combo box for long lists people know the name of.
+- Use a select for about 7 to 15 options people can scan, like a state or service category.
+- Use radios for fewer than 7 options or a yes/no question, and a combo box for more than 15.
+- Use plain labels like "State" or "Local government area".
+- Make the placeholder say what to choose: "Select a state".
+- Order states and LGAs alphabetically. Put common options first only with evidence.
+- Error messages say what to do, like "Select your state", not "Invalid selection".
 
 ## Properties
 
@@ -19,8 +23,9 @@ Design guidance: https://www.design.gov.ng/components/select/
 | `options` | `List<NdsOption<T>>` | – | Value and label pairs. |
 | `value` | `T?` | – | The chosen value. |
 | `onChanged` | `ValueChanged<T>?` | – | Null disables the select. |
-| `placeholder` | `String` | Select an option | Shown until something is chosen. |
+| `placeholder` | `String` | Select an option | Shown until something is chosen, like "Select a state". |
 | `hint / errorText` | `String?` | – | As for text input. |
+| `keyboard` | `–` | – | Type a letter to jump to the first option that starts with it. |
 
 ## Default, error and disabled
 

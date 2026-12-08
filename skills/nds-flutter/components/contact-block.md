@@ -8,8 +8,13 @@ Design guidance: https://www.design.gov.ng/components/contact-block/
 
 ## Guidance
 
-- Give general enquiries, not a named person's details.
-- Make phone numbers and email addresses actions that open the dialler or mail app.
+- Use the full block on contact and service pages, and the compact one in sidebars and footers.
+- Give the office's general enquiry details, not a named person's.
+- List up to 3 numbers or offices under one label. Link to a page for more.
+- Label addresses by purpose, like "Visiting addresses".
+- Group phone digits, like 0800 123 4567, and say if a number is toll free.
+- Write hours in words: "Monday to Friday, 8am to 4pm". Put closed days on their own line.
+- Make phone numbers and email addresses the link text, opening the dialler or mail app.
 
 ## Properties
 
@@ -21,7 +26,7 @@ Design guidance: https://www.design.gov.ng/components/contact-block/
 
 ## Full
 
-Row labels and large links. Several offices list one entry per region.
+Row labels and large links. Several offices list one entry per region, under "Visiting addresses".
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -45,7 +50,7 @@ class ContactBlockFullExample extends StatelessWidget {
         ),
         NdsContactEntry(region: 'Lagos', text: 'Alausa Secretariat, Block 5\nIkeja'),
         NdsContactEntry(region: 'Kano', text: 'Audu Bako Secretariat\nKano'),
-      ], label: 'Offices'),
+      ], label: 'Visiting addresses'),
       NdsContactItem.hours('Monday to Friday, 8am to 4pm\nClosed on public holidays'),
     ],
   );

@@ -10,8 +10,7 @@ class TextInputPhoneExample extends StatelessWidget {
     child: NdsTextInput(
       label: 'Phone number',
       type: .phone,
-      hint: 'We will text you a code. Leave out the first 0.',
-      placeholder: '803 123 4567',
+      hint: 'We will text you a code. Leave out the first 0, for example 803 123 4567.',
     ),
   );
 }

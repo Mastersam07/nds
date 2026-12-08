@@ -8,7 +8,12 @@ Design guidance: https://www.design.gov.ng/components/file-upload/
 
 ## Guidance
 
-- Say which file types and the size limit in the hint.
+- Use it when a service needs a document as evidence, like an ID or proof of address. Ask for one document per question.
+- Say the file types and size limit in the hint: "PDF, JPG or PNG. Maximum 5MB."
+- Don't use it for information people can type, like a reference number.
+- Errors say what to do and name the allowed types: "The selected file must be a PDF, JPG or PNG".
+- When a file is rejected, keep its name visible and say why.
+- Name the file in remove labels, like "Remove national-id-card.pdf".
 
 ## Properties
 
@@ -18,8 +23,11 @@ Design guidance: https://www.design.gov.ng/components/file-upload/
 | `files` | `List<NdsUploadedFile>` | – | Name and details of chosen files. |
 | `onChoose` | `VoidCallback?` | – | Open your picker here (file_selector, image_picker). Null disables. |
 | `onRemove` | `ValueChanged<NdsUploadedFile>?` | – | Shows a remove button per file. |
+| `chooseLabel / changeLabel / removeLabel` | `String` | Choose file / Change file / Remove | Button labels before and after a file is chosen. |
 | `multiple` | `bool` | false | Lists several files. |
 | `hint` | `String?` | – | File types and size limit. |
+| `selectedAnnouncement` | `String Function(String name)?` | "<name> selected" | Announced when a file is chosen. |
+| `behaviour` | `–` | – | After Remove, focus returns to Choose file. |
 
 ## Single file
 

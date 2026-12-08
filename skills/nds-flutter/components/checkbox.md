@@ -8,6 +8,12 @@ Design guidance: https://www.design.gov.ng/components/checkbox/
 
 ## Guidance
 
+- Use checkboxes when people can pick several answers, or to confirm one thing, like agreeing to terms.
+- Use radios for exactly one answer, and a toggle for a setting that applies straight away.
+- Ask the question in the legend, with "Select all that apply" as the hint.
+- Keep options short and positive: "Send me updates", not "Don't send me updates".
+- Stack options one per line on every screen size, never in columns.
+- Show one error for the group that says what to do: "Select how you want to be contacted".
 - Explain why an option is unavailable instead of only disabling it.
 
 ## Properties

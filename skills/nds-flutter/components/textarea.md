@@ -8,7 +8,12 @@ Design guidance: https://www.design.gov.ng/components/textarea/
 
 ## Guidance
 
-- Use a textarea when the answer may be more than one sentence.
+- Use a textarea when the answer may be more than one line. Use a text input for short answers.
+- Say the limit in the hint before people type: "You can enter up to 500 characters".
+- Label it with what to write, like "Your message".
+- Use the hint to say what to leave out, such as NIN, BVN or bank details.
+- Error messages say how to fix it, like "Enter your message", and keep what people wrote.
+- Don't use a large textarea for a short answer: it invites long replies.
 
 ## Properties
 
@@ -16,9 +21,10 @@ Design guidance: https://www.design.gov.ng/components/textarea/
 | --- | --- | --- | --- |
 | `label` | `String` | – | Visible label. |
 | `rows` | `int` | 5 | Starting height in lines. |
-| `maxLength` | `int?` | – | Character limit with a live countdown. |
+| `maxLength` | `int?` | – | Character limit. Shows "N characters remaining", then "N characters too many". Typing is never cut off. |
 | `hint / errorText` | `String?` | – | As for text input. |
 | `required / optional / enabled` | `bool` | – | As for text input. |
+| `behaviour` | `–` | – | Over the limit the field shows an error and the count; the count is announced once typing pauses. |
 
 ## Default
 
@@ -44,7 +50,7 @@ class TextareaDefaultExample extends StatelessWidget {
 
 ## Character limit
 
-With `maxLength` the hint counts down as people type.
+With `maxLength` the hint counts the characters remaining, then how many are too many.
 
 ```dart
 import 'package:flutter/widgets.dart';

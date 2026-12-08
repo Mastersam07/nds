@@ -8,9 +8,13 @@ Design guidance: https://www.design.gov.ng/components/language-switcher/
 
 ## Guidance
 
-- Name each language in its own language: Hausa, Igbo, Yorùbá.
-- List English first, then the rest in alphabetical order of their own names.
-- Put it at the end of the header's navigation row with `NdsHeader.tools`.
+- Use it on every screen of a service offered in two or more languages. Leave it out otherwise.
+- Put it in `NdsHeader.tools`. NDS places it at the right of the masthead pre-header.
+- Use one switcher only. Don't add another in the page body or footer.
+- Name each language in its own language and spelling: Hausa, Igbo, Yorùbá.
+- List English first, then the rest in alphabetical order of their own names, the same on every screen.
+- Don't use flags or codes like EN or HA.
+- Don't use it to choose the language of form answers or downloads. Use a select or radios.
 
 ## Properties
 
@@ -19,7 +23,7 @@ Design guidance: https://www.design.gov.ng/components/language-switcher/
 | `languages` | `List<NdsLanguage>` | – | `code` (BCP 47) and `name`, written in that language. |
 | `current` | `String` | – | The code of the language on screen. |
 | `onChanged` | `ValueChanged<NdsLanguage>?` | – | Null disables the switcher. |
-| `menuHeader` | `String?` | – | Optional header above the list. |
+| `menuHeader` | `String?` | – | Optional header above the list. NDS shows none by default. |
 | `mobile` | `bool?` | – | 44px trigger for touch. Null follows the screen size. |
 
 ## Default

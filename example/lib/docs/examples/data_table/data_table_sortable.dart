@@ -19,8 +19,8 @@ class DataTableSortableExample extends StatelessWidget {
         flex: 2,
       ),
       NdsTableColumn(
-        label: 'Average wait',
-        cell: (o) => '${o.waitDays} days',
+        label: 'Average wait (days)',
+        cell: (o) => '${o.waitDays}',
         sortKey: (o) => o.waitDays,
         numeric: true,
         flex: 2,

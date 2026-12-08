@@ -9,6 +9,11 @@ Design guidance: https://www.design.gov.ng/components/toggle/
 ## Guidance
 
 - Use a toggle only for changes that apply immediately. In a form with a submit button, use a checkbox.
+- Use radios for more than two options, and a checkbox to agree to terms.
+- Name the setting briefly, not as a question: "Email updates", not "Do you want email updates?".
+- Avoid double negatives: "Show my phone number", not "Hide my phone number".
+- Confirm each change, like "Email updates turned on".
+- If a toggle is disabled, say why next to it.
 
 ## Properties
 

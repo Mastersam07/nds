@@ -18,7 +18,6 @@ import 'package:example/docs/examples/combo_box/combo_box_default.dart';
 import 'package:example/docs/examples/checkbox/checkbox_group.dart';
 import 'package:example/docs/examples/checkbox/checkbox_single.dart';
 import 'package:example/docs/examples/radio/radio_group.dart';
-import 'package:example/docs/examples/radio/radio_inline.dart';
 import 'package:example/docs/examples/toggle/toggle_default.dart';
 import 'package:example/docs/examples/input_group/input_group_name.dart';
 import 'package:example/docs/examples/date_input/date_input_default.dart';
@@ -114,9 +113,13 @@ final buttonDoc = ComponentDoc(
     PropDoc('NdsButton.icon', 'constructor', 'Icon-only. Requires `icon` and `semanticLabel`.'),
   ],
   guidance: [
+    'Use a button to do something: submit, save, continue or open a dialog. Use a link to go to another screen.',
     'Use one primary button per screen, for the action most people should take.',
-    'Write labels as verbs: "Continue", "Save changes". Never "OK" or "Submit" on its own.',
-    'Explain why an action is unavailable instead of leaving a disabled button with no reason.',
+    'Write labels as verbs that say what happens: "Continue", "Save changes". Never "OK" or "Submit" on its own.',
+    'Put the primary action last. On phones, stack buttons full width with the primary on top, 12px apart.',
+    'Don\'t put two primary buttons side by side, or a ReportGov button next to a submit button.',
+    'Prefer an enabled button that shows errors on submit to a disabled one. If an action is unavailable, say why.',
+    'Use icon-only buttons only when the icon is unmistakable, and always give them a `semanticLabel`.',
   ],
 );
 
@@ -130,7 +133,7 @@ final linkDoc = ComponentDoc(
     ComponentExample(
       id: 'link_sizes',
       title: 'Sizes and states',
-      description: '`standalone` adds vertical padding for links on their own line.',
+      description: '`standalone` adds vertical padding for links on their own line. A link that leaves the app says so in its text.',
       minPreviewHeight: 220,
       builder: (_) => const LinkSizesExample(),
     ),
@@ -143,17 +146,23 @@ final linkDoc = ComponentDoc(
     ),
   ],
   props: [
-    PropDoc('label', 'String', 'Link text. Make it make sense out of context.'),
+    PropDoc('label', 'String', 'Link text. Make it make sense out of context, and add "(opens in a new tab)" when it leaves the app.'),
     PropDoc('onPressed', 'VoidCallback?', 'Called on tap or Enter.'),
     PropDoc('size', 'NdsLinkSize', 'sm 12/16, md 14/20, lg 16/20.', defaultValue: 'md'),
     PropDoc('standalone', 'bool', 'Adds 4px or 8px of vertical padding.', defaultValue: 'false'),
     PropDoc('visited', 'bool', 'Shows the visited (muted) colour.', defaultValue: 'false'),
-    PropDoc('trailingIcon', 'NdsIconData?', 'For example `NdsIcons.externalLink` for links that leave the app.'),
+    PropDoc('trailingIcon', 'NdsIconData?', 'NDS links have no icons, so leave this out. If an action needs an icon, use a tertiary button.'),
     PropDoc('color', 'Color?', 'Overrides every state, for links on coloured fills.'),
+    PropDoc('ndsLinkSpan', 'function', 'A link inside `Text.rich`. It can\'t take keyboard focus: use `NdsLink`, or a `WidgetSpan` holding one, when keyboard access matters.'),
   ],
   guidance: [
     'Use a link to go somewhere and a button to do something.',
-    'Avoid "click here". Name the destination.',
+    'Make link text say where it goes. Avoid "click here", "read more" and bare URLs.',
+    'When a link leaves the app or opens a new tab, say so in the text: "(opens in a new tab)".',
+    'Don\'t add icons to links. If an action needs an icon, use a tertiary button.',
+    'Keep the underline in every state, so links never rely on colour alone.',
+    'Don\'t put two links side by side without space or a separator.',
+    'Write link text in sentence case.',
   ],
 );
 
@@ -167,7 +176,7 @@ final textInputDoc = ComponentDoc(
     ComponentExample(
       id: 'text_input_default',
       title: 'Default',
-      description: 'Mark the fewer of required or optional fields, not both.',
+      description: 'Labels are short noun phrases. Required fields show an asterisk; optional ones say "(optional)".',
       minPreviewHeight: 320,
       builder: (_) => const TextInputDefaultExample(),
     ),
@@ -181,7 +190,7 @@ final textInputDoc = ComponentDoc(
     ComponentExample(
       id: 'text_input_phone',
       title: 'Phone',
-      description: '`NdsTextInputType.phone` shows the fixed +234 prefix, which is not part of the value.',
+      description: '`NdsTextInputType.phone` shows the fixed +234 prefix, which is not part of the value. The example number goes in the hint.',
       minPreviewHeight: 140,
       builder: (_) => const TextInputPhoneExample(),
     ),
@@ -199,9 +208,13 @@ final textInputDoc = ComponentDoc(
     PropDoc('onChanged / onSubmitted', 'ValueChanged<String>?', 'Value callbacks.'),
   ],
   guidance: [
-    'Labels are short and sentence case. Put extra help in the hint, not the label.',
-    'Never use the placeholder as the label. Only search uses a placeholder.',
-    'Error messages say what to do: "Enter your NIN as 11 digits".',
+    'Use a text input for short, one-line answers: email addresses, phone numbers, reference numbers.',
+    'Give every field a short, visible label in sentence case. Don\'t start it with "Please enter".',
+    'Never use a placeholder as the label or to show an example. Only search uses a placeholder.',
+    'Ask for names in parts (first, middle, last) with an input group, never in one "Full name" box.',
+    'Size the field to the answer with `width`, like a NIN or postcode. Set `type` and `autofillHints` too.',
+    'Add a hint only when people need help, like a format or where to find a number.',
+    'Error messages say how to fix the problem: "Enter your NIN as 11 digits", not "Invalid input".',
   ],
 );
 
@@ -222,7 +235,7 @@ final textareaDoc = ComponentDoc(
     ComponentExample(
       id: 'textarea_limit',
       title: 'Character limit',
-      description: 'With `maxLength` the hint counts down as people type.',
+      description: 'With `maxLength` the hint counts the characters remaining, then how many are too many.',
       minPreviewHeight: 240,
       builder: (_) => const TextareaLimitExample(),
     ),
@@ -230,12 +243,18 @@ final textareaDoc = ComponentDoc(
   props: [
     PropDoc('label', 'String', 'Visible label.'),
     PropDoc('rows', 'int', 'Starting height in lines.', defaultValue: '5'),
-    PropDoc('maxLength', 'int?', 'Character limit with a live countdown.'),
+    PropDoc('maxLength', 'int?', 'Character limit. Shows "N characters remaining", then "N characters too many". Typing is never cut off.'),
     PropDoc('hint / errorText', 'String?', 'As for text input.'),
     PropDoc('required / optional / enabled', 'bool', 'As for text input.'),
+    PropDoc('behaviour', '–', 'Over the limit the field shows an error and the count; the count is announced once typing pauses.'),
   ],
   guidance: [
-    'Use a textarea when the answer may be more than one sentence.',
+    'Use a textarea when the answer may be more than one line. Use a text input for short answers.',
+    'Say the limit in the hint before people type: "You can enter up to 500 characters".',
+    'Label it with what to write, like "Your message".',
+    'Use the hint to say what to leave out, such as NIN, BVN or bank details.',
+    'Error messages say how to fix it, like "Enter your message", and keep what people wrote.',
+    'Don\'t use a large textarea for a short answer: it invites long replies.',
   ],
 );
 
@@ -248,9 +267,9 @@ final searchFieldDoc = ComponentDoc(
   examples: [
     ComponentExample(
       id: 'search_field_default',
-      title: 'Default, labelled and disabled',
+      title: 'Default and labelled',
       description: 'The submit button turns Naija Green while the field is focused.',
-      minPreviewHeight: 280,
+      minPreviewHeight: 220,
       builder: (_) => const SearchFieldDefaultExample(),
     ),
   ],
@@ -259,9 +278,16 @@ final searchFieldDoc = ComponentDoc(
     PropDoc('placeholder', 'String', 'Say what it searches, like "Search services".', defaultValue: 'Search website'),
     PropDoc('showLabel', 'bool', 'Show the label above, for a results page.', defaultValue: 'false'),
     PropDoc('label', 'String', 'Accessible name; visible only with `showLabel`.', defaultValue: 'Search'),
+    PropDoc('keyboard', '–', 'Escape clears the field.'),
   ],
   guidance: [
+    'Use it for site search in the header, or to search long lists like services and publications.',
+    'Say what it searches in the placeholder: "Search services", not "Search…".',
+    'On a results page, show the label and say what was searched: "12 results for \'passport\'".',
+    'When nothing matches, suggest checking the spelling and link to the full list.',
+    'Hide search when it isn\'t available. Don\'t show it disabled.',
     'Search has no error state. An empty search shows a message, not an error.',
+    'Don\'t use it to filter a short list or to ask a form question.',
   ],
 );
 
@@ -285,12 +311,17 @@ final selectDoc = ComponentDoc(
     PropDoc('options', 'List<NdsOption<T>>', 'Value and label pairs.'),
     PropDoc('value', 'T?', 'The chosen value.'),
     PropDoc('onChanged', 'ValueChanged<T>?', 'Null disables the select.'),
-    PropDoc('placeholder', 'String', 'Shown until something is chosen.', defaultValue: 'Select an option'),
+    PropDoc('placeholder', 'String', 'Shown until something is chosen, like "Select a state".', defaultValue: 'Select an option'),
     PropDoc('hint / errorText', 'String?', 'As for text input.'),
+    PropDoc('keyboard', '–', 'Type a letter to jump to the first option that starts with it.'),
   ],
   guidance: [
-    'Use radios instead when there are fewer than 6 options.',
-    'Use a combo box for long lists people know the name of.',
+    'Use a select for about 7 to 15 options people can scan, like a state or service category.',
+    'Use radios for fewer than 7 options or a yes/no question, and a combo box for more than 15.',
+    'Use plain labels like "State" or "Local government area".',
+    'Make the placeholder say what to choose: "Select a state".',
+    'Order states and LGAs alphabetically. Put common options first only with evidence.',
+    'Error messages say what to do, like "Select your state", not "Invalid selection".',
   ],
 );
 
@@ -313,10 +344,19 @@ final comboBoxDoc = ComponentDoc(
     PropDoc('options', 'List<NdsOption<T>>', 'The full list.'),
     PropDoc('value', 'T?', 'The chosen value, or null.'),
     PropDoc('onChanged', 'ValueChanged<T?>?', 'Null when the text is cleared.'),
-    PropDoc('emptyText', 'String', 'Shown when nothing matches.', defaultValue: 'No results found'),
+    PropDoc('emptyText', 'String', 'Shown when nothing matches. Say what to try next.', defaultValue: 'No results found'),
     PropDoc('filter', 'bool Function(option, query)?', 'Custom matching. Defaults to a case-insensitive "contains".'),
+    PropDoc('optional / focusNode', 'bool / FocusNode?', 'As on select.'),
+    PropDoc('emptyTextBuilder', 'String Function(String query)?', 'Builds the no-match message from the query, like "No LGA matches \'lkj\'".'),
+    PropDoc('behaviour', '–', 'The number of matches is announced politely. Typed text stays in the field on blur.'),
   ],
   guidance: [
+    'Use a combo box for lists of more than about 15 options people know the answer to, like LGAs or countries.',
+    'Use a select for 7 to 15 options, and radios for fewer than 7.',
+    'Write the label in full: "Local government area (LGA)", not "LGA".',
+    'Add a hint such as "Start typing, then choose from the list".',
+    'Keep matches in the same order as the full list.',
+    'Make no-match and error text say how to recover: "No LGA matches \'lkj\'. Check the spelling."',
     'The list scrolls after six options, with a visible scrollbar on desktop.',
   ],
 );
@@ -351,6 +391,12 @@ final checkboxDoc = ComponentDoc(
     PropDoc('NdsCheckboxGroup', 'widget', '`legend`, `options`, `values` (a Set), `onChanged`, `hint`, `errorText`.'),
   ],
   guidance: [
+    'Use checkboxes when people can pick several answers, or to confirm one thing, like agreeing to terms.',
+    'Use radios for exactly one answer, and a toggle for a setting that applies straight away.',
+    'Ask the question in the legend, with "Select all that apply" as the hint.',
+    'Keep options short and positive: "Send me updates", not "Don\'t send me updates".',
+    'Stack options one per line on every screen size, never in columns.',
+    'Show one error for the group that says what to do: "Select how you want to be contacted".',
     'Explain why an option is unavailable instead of only disabling it.',
   ],
 );
@@ -365,25 +411,25 @@ final radioDoc = ComponentDoc(
     ComponentExample(
       id: 'radio_group',
       title: 'Group',
-      description: 'Options sit 12px apart.',
+      description: 'Options are stacked, 12px apart.',
       minPreviewHeight: 240,
       builder: (_) => const RadioGroupExample(),
     ),
-    ComponentExample(
-      id: 'radio_inline',
-      title: 'Inline',
-      description: 'For two short answers like Yes and No.',
-      minPreviewHeight: 140,
-      builder: (_) => const RadioInlineExample(),
-    ),
   ],
   props: [
-    PropDoc('NdsRadioGroup<T>', 'widget', '`legend`, `options`, `value`, `onChanged`, `hint`, `errorText`, `direction`.'),
+    PropDoc('NdsRadioGroup<T>', 'widget', '`legend`, `options`, `value`, `onChanged`, `hint`, `errorText`.'),
+    PropDoc('direction', 'Axis', 'On `NdsRadioGroup`. NDS stacks options vertically and never in columns, so keep the default.', defaultValue: 'vertical'),
     PropDoc('NdsRadio<T>', 'widget', '`label`, `value`, `groupValue`, `onChanged`, `hasError`.'),
+    PropDoc('keyboard', '–', 'The group is one Tab stop. Arrow keys move to the next option and select it.'),
   ],
   guidance: [
-    'Use radios for up to about 6 options; use a select beyond that.',
-    'Order options logically, not alphabetically, unless the list is long.',
+    'Use radios when there is exactly one answer and fewer than 7 options, or for a yes/no question.',
+    'Use checkboxes when more than one answer is allowed, and a select for 7 or more options.',
+    'Stack options vertically, one per line, never in columns.',
+    'Ask the question in the legend and keep options short: "Yes" and "No", not sentences.',
+    'Put the most common option first. Add "None of these" or "Prefer not to say" when they apply.',
+    'Don\'t preselect an option, so people make a real choice.',
+    'Show one error for the group that says what to do: "Select if you have changed your name".',
   ],
 );
 
@@ -411,6 +457,11 @@ final toggleDoc = ComponentDoc(
   ],
   guidance: [
     'Use a toggle only for changes that apply immediately. In a form with a submit button, use a checkbox.',
+    'Use radios for more than two options, and a checkbox to agree to terms.',
+    'Name the setting briefly, not as a question: "Email updates", not "Do you want email updates?".',
+    'Avoid double negatives: "Show my phone number", not "Hide my phone number".',
+    'Confirm each change, like "Email updates turned on".',
+    'If a toggle is disabled, say why next to it.',
   ],
 );
 
@@ -432,11 +483,16 @@ final inputGroupDoc = ComponentDoc(
   props: [
     PropDoc('legend', 'String', 'The question. No asterisk on the legend.'),
     PropDoc('fields', 'List<Widget>', 'Usually `NdsTextInput`s.'),
-    PropDoc('direction', 'Axis', 'vertical, or horizontal for short related parts.', defaultValue: 'vertical'),
+    PropDoc('direction', 'Axis', 'vertical, or horizontal for short related parts. Keep names vertical.', defaultValue: 'vertical'),
     PropDoc('hint', 'String?', 'Help under the legend.'),
   ],
   guidance: [
-    'Keep names stacked on every screen size.',
+    'Use it for an answer in parts under one question, such as first, middle and last name.',
+    'Ask the question in the legend, like "What is your name?", and label each part.',
+    'Mark optional parts on their own label, like "Middle name (optional)". No asterisk on the legend.',
+    'Keep names stacked on every screen size: long names get cut off in a row.',
+    'Errors name the part to fix: "Enter your last name", not "Name is invalid".',
+    'Use the date input for dates, and separate fields for unrelated questions.',
   ],
 );
 
@@ -458,12 +514,21 @@ final dateInputDoc = ComponentDoc(
   props: [
     PropDoc('legend', 'String', 'The question.'),
     PropDoc('hint', 'String?', 'An example date in the format you expect.'),
-    PropDoc('errorText', 'String?', 'One message for the whole date; every part turns red.'),
+    PropDoc('errorText', 'String?', 'One message for the whole date.'),
+    PropDoc('errorParts', 'Set<NdsDatePart>?', 'Which parts are wrong; only those turn red. All parts when null.'),
     PropDoc('onChanged', 'ValueChanged<NdsDateParts>?', '`parts.date` is null until all three make a real date.'),
     PropDoc('initialValue', 'DateTime?', 'Pre-fills the parts.'),
+    PropDoc('autofill', 'bool', 'Adds the birthday day, month and year autofill hints.', defaultValue: 'true'),
+    PropDoc('month', '–', 'The month box also accepts names, like "Mar" or "March".'),
   ],
   guidance: [
-    'Use typed boxes for dates people know, like a date of birth.',
+    'Use typed boxes for dates people know, like a date of birth. Don\'t use a calendar or dropdowns for those.',
+    'Give an example in the hint: "For example, 27 3 2007".',
+    'Validate on submit, not while people type, and don\'t move focus between the boxes for them.',
+    'Show one message for the date, and mark only the parts at fault with `errorParts`.',
+    'Say what to fix: "Enter your date of birth", "Date of birth must include a month".',
+    'Check the date makes sense: "Date of birth must be a real date", "Date of birth must be in the past".',
+    'For approximate dates, ask for the month and year only, or use a text input.',
   ],
 );
 
@@ -487,11 +552,19 @@ final fileUploadDoc = ComponentDoc(
     PropDoc('files', 'List<NdsUploadedFile>', 'Name and details of chosen files.'),
     PropDoc('onChoose', 'VoidCallback?', 'Open your picker here (file_selector, image_picker). Null disables.'),
     PropDoc('onRemove', 'ValueChanged<NdsUploadedFile>?', 'Shows a remove button per file.'),
+    PropDoc('chooseLabel / changeLabel / removeLabel', 'String', 'Button labels before and after a file is chosen.', defaultValue: 'Choose file / Change file / Remove'),
     PropDoc('multiple', 'bool', 'Lists several files.', defaultValue: 'false'),
     PropDoc('hint', 'String?', 'File types and size limit.'),
+    PropDoc('selectedAnnouncement', 'String Function(String name)?', 'Announced when a file is chosen.', defaultValue: '"<name> selected"'),
+    PropDoc('behaviour', '–', 'After Remove, focus returns to Choose file.'),
   ],
   guidance: [
-    'Say which file types and the size limit in the hint.',
+    'Use it when a service needs a document as evidence, like an ID or proof of address. Ask for one document per question.',
+    'Say the file types and size limit in the hint: "PDF, JPG or PNG. Maximum 5MB."',
+    'Don\'t use it for information people can type, like a reference number.',
+    'Errors say what to do and name the allowed types: "The selected file must be a PDF, JPG or PNG".',
+    'When a file is rejected, keep its name visible and say why.',
+    'Name the file in remove labels, like "Remove national-id-card.pdf".',
   ],
 );
 
@@ -505,7 +578,7 @@ final errorSummaryDoc = ComponentDoc(
     ComponentExample(
       id: 'error_summary_form',
       title: 'In a form',
-      description: 'Submit with empty fields. Focus moves to the summary; each link focuses its field.',
+      description: 'Submit with empty fields. Focus moves to the summary; each link focuses its field. A valid submit shows the reference in an alert.',
       minPreviewHeight: 420,
       builder: (_) => const ErrorSummaryFormExample(),
     ),
@@ -516,7 +589,13 @@ final errorSummaryDoc = ComponentDoc(
     PropDoc('focusNode', 'FocusNode?', 'Request focus after submit so screen readers announce it.'),
   ],
   guidance: [
-    'Show it at the top of the form, and repeat each message on its field.',
+    'Show it when a submit fails, listing every error as a link to its field, in field order.',
+    'Show it at the top of the form. NDS pages differ: the error summary page puts it just above the submit button.',
+    'Repeat each message on its field, in the same words.',
+    'Start the page title with "Error: " while there are errors, like "Error: Contact us".',
+    'Move focus to the summary after a failed submit, so screen readers announce it first.',
+    'Keep the title "There is a problem". Avoid "Oops", "Sorry", "Please" and "Invalid".',
+    'Don\'t use it for success messages, and don\'t check fields while people type.',
   ],
 );
 
@@ -549,10 +628,17 @@ final alertDoc = ComponentDoc(
     PropDoc('reference', 'String?', 'A reference number, shown large.'),
     PropDoc('links', 'List<NdsAlertLink>', 'Links listed under the message.'),
     PropDoc('action', 'Widget?', 'A button or link at the end.'),
+    PropDoc('focusNode', 'FocusNode?', 'Lets the app move focus to the alert, for example after a failed submit.'),
+    PropDoc('statusLabel', 'String?', 'The hidden status word read before the message, like "Error:". Defaults by status.'),
   ],
   guidance: [
+    'Use an alert for a message about the screen people are on: a failed submit, a warning or a confirmation.',
+    'Use a toast for brief feedback like "Saved", and a banner for site-wide notices.',
+    'Say what happened and what to do next, in one or two plain sentences.',
+    'Keep reference numbers in a success alert on the page, so people can note them down.',
+    'Put one alert above the content it describes. Combine messages rather than stacking alerts.',
+    'Use the same status for the same meaning across a service. The title and message carry the meaning, not colour.',
     'Error and warning alerts are announced as live regions.',
-    'Do not rely on colour: the title and message carry the meaning.',
   ],
 );
 
@@ -585,6 +671,15 @@ final badgeDoc = ComponentDoc(
     PropDoc('NdsBadge.numeric', 'constructor', '`count` and `countLabel` (what it counts, for screen readers).'),
     PropDoc('NdsBadge.dismissible', 'constructor', '`onRemove` and `removeLabel`, like "Remove Lagos filter".'),
   ],
+  guidance: [
+    'Use a badge to label a status or category, show a count, or show a filter people can remove.',
+    'Don\'t use a badge for sentences or messages. Use an alert, toast or banner.',
+    'Don\'t make a badge a button or link. Only dismissible badges, for filters, can be pressed.',
+    'Keep labels to one or two words in sentence case, and use one word per status everywhere.',
+    'Say the status in words. Never rely on colour alone.',
+    'Say what a numeric badge counts, in nearby text and in `countLabel`.',
+    'Name what the remove button removes: "Remove Lagos filter".',
+  ],
 );
 
 final bannerDoc = ComponentDoc(
@@ -603,11 +698,19 @@ final bannerDoc = ComponentDoc(
     ),
   ],
   props: [
-    PropDoc('NdsBanner.official', 'constructor', '`officialText`, `knowText`, `onKnow`.'),
+    PropDoc('NdsBanner.official', 'constructor', '`officialText`, `knowText`, `onKnow`. Reads "An official website of the Federal Government of Nigeria", shortened to "Official government website" on phones.'),
     PropDoc('NdsBanner.siteWide', 'constructor', '`message` (90 characters at most on mobile), `linkText`, `onLink`, `onDismiss`.'),
+    PropDoc('officialTextShort', 'String', 'Shown on phones.', defaultValue: 'Official government website'),
+    PropDoc('semanticLabel', 'String?', 'Names the banner region.', defaultValue: 'Official website / Site announcement'),
   ],
   guidance: [
-    'Put the official banner at the very top of every screen of a government service.',
+    'Put the official banner at the very top of every screen of a government service, above the header. It can\'t be dismissed.',
+    'Use a site-wide banner only for time-bound notices that affect more than one page, like planned maintenance.',
+    'Say what and when: "Online services unavailable Saturday 8 November, 10pm to 2am."',
+    'Aim for one line of about 45 characters, and 90 at most on phones.',
+    'Include one link at most, named by where it goes. No buttons.',
+    'Show one site-wide banner at a time, and remove it when it expires.',
+    'Don\'t use a banner for marketing, cookie choices, or a problem on one page (use an alert).',
   ],
 );
 
@@ -634,13 +737,21 @@ final toastDoc = ComponentDoc(
     ),
   ],
   props: [
-    PropDoc('NdsToast.show', 'static', '`context`, `status`, `title`, `message`, `duration` (5 seconds).'),
+    PropDoc('NdsToast.show', 'static', '`context`, `status`, `title`, `message`, `duration`. One toast at a time, at the top right; full width at the top on phones.'),
     PropDoc('status', 'NdsStatus', 'Sets the icon and colour.', defaultValue: 'info'),
     PropDoc('title', 'String?', 'A few words. Leave it out for one line.'),
     PropDoc('message', 'String', 'One or two sentences.'),
+    PropDoc('duration', 'Duration', 'Info and success toasts close after it. Warnings and errors stay until dismissed.', defaultValue: '5 seconds'),
+    PropDoc('closeLabel', 'String', 'Accessible name of the close button.', defaultValue: 'Close notification'),
+    PropDoc('statusLabel', 'String?', 'On `show`: the hidden status word read first, like "Error:". Defaults by status.'),
   ],
   guidance: [
-    'Never put the only copy of important information in a toast: it disappears.',
+    'Use a toast to confirm something people just did, like "Changes saved", or a failed action they can retry.',
+    'Never put the only copy of important information in a toast. Keep reference numbers on the page, in an alert.',
+    'Don\'t use toasts for form errors. Use an error summary and field errors.',
+    'Say what happened in plain words: "Changes saved", not "Success!".',
+    'For errors, say what to do next. Don\'t show codes like "Error 500".',
+    'Show one toast at a time. Combine events that happen together into one message.',
   ],
 );
 
@@ -673,10 +784,17 @@ final modalDoc = ComponentDoc(
     PropDoc('message / content', 'String? / Widget?', 'Body.'),
     PropDoc('confirmLabel', 'String', 'The main action, like "Submit". Never "OK".', defaultValue: 'Agree'),
     PropDoc('cancelLabel / showCancel', 'String / bool', 'Secondary action on dialogs.', defaultValue: 'Disagree / true'),
-    PropDoc('onConfirm / onCancel / onClose', 'VoidCallback?', 'Actions.'),
+    PropDoc('onConfirm / onCancel / onClose', 'VoidCallback?', 'Actions. Escape always closes the modal and calls `onClose`.'),
+    PropDoc('dismissible', 'bool', 'On `showNdsModal`: whether a tap on the scrim closes it.', defaultValue: 'false'),
   ],
   guidance: [
-    'Use a modal only when people must deal with something before going on.',
+    'Use a modal only when people must deal with something before going on: a decision or a notice.',
+    'Don\'t use it for feedback (use a toast), marketing, surveys or sign-ups.',
+    'Keep it short. Move long forms and content that scrolls to a screen of their own.',
+    'Don\'t open a modal from another modal.',
+    'Title it with the point, in sentence case: one message per modal.',
+    'Name the actions, like "Submit" and "Cancel". Never "OK".',
+    'Escape and Cancel never confirm. Dialogs don\'t close on a scrim tap.',
   ],
 );
 
@@ -700,6 +818,15 @@ final breadcrumbDoc = ComponentDoc(
     PropDoc('current', 'String', 'The screen people are on. Not a link.'),
     PropDoc('mobile', 'NdsBreadcrumbMobile', 'parent or trail on small screens.', defaultValue: 'parent'),
     PropDoc('collapse', 'bool', 'Collapse long trails.', defaultValue: 'true'),
+    PropDoc('keyboard', '–', 'After the ellipsis expands the trail, focus moves to the first revealed level.'),
+  ],
+  guidance: [
+    'Use a breadcrumb on sites more than two levels deep. Put it under the header, above the page heading.',
+    'Don\'t use it on the home page or for steps in a form. Use a back link there.',
+    'Call the first link "Home", and use each page\'s title as its link text.',
+    'Never cut a title short with "…". The ellipsis only stands for hidden levels.',
+    'Show the same trail however people arrived. If a page sits in two places, pick the main one.',
+    'On phones, name the parent: "‹ Births and deaths", not "‹ Back".',
   ],
 );
 
@@ -730,6 +857,15 @@ final paginationDoc = ComponentDoc(
     PropDoc('totalPages', 'int', 'Hide pagination when there is one page.'),
     PropDoc('onPageChanged', 'ValueChanged<int>', 'Called with the new page.'),
     PropDoc('type', 'NdsPaginationType', 'numbered or prevNext.', defaultValue: 'numbered'),
+    PropDoc('behaviour', '–', 'Every number shows up to 7 pages on wide screens; an ellipsis stands for two or more pages. Previous and Next are hidden, not disabled, at the ends, and can\'t be focused.'),
+  ],
+  guidance: [
+    'Use pagination for lists of more than about 20 items, such as search results or publications.',
+    'Don\'t use it for form steps. Use Continue and Back.',
+    'Put it after the list, left-aligned, with one pager per list.',
+    'Show the range above the list, like "Showing 61–70 of 196 results".',
+    'Use "Previous" and "Next", not "Back", "Older" or bare arrows.',
+    'After a page change, move focus to the result count or list heading, and put the page number in the title.',
   ],
 );
 
@@ -753,9 +889,16 @@ final tabsDoc = ComponentDoc(
     PropDoc('initialIndex / index', 'int', 'Uncontrolled or controlled selection.', defaultValue: '0'),
     PropDoc('onChanged', 'ValueChanged<int>?', 'Called when a tab opens.'),
     PropDoc('semanticLabel', 'String?', 'Says what the tabs are about.'),
+    PropDoc('keyboard', '–', 'Only the open tab is a Tab stop. Arrow keys, Home and End move between tabs and open them.'),
   ],
   guidance: [
-    'Each panel starts with a heading repeating its label.',
+    'Use tabs for 2 to 5 related panels that people need one at a time.',
+    'Don\'t use tabs for content read in order, steps in a process, or moving between screens.',
+    'Keep labels to one or two words, of the same kind throughout.',
+    'Start each panel with a heading that repeats its label.',
+    'Keep tabs on one row. Don\'t wrap or nest them.',
+    'Put icons beside labels, never instead of them.',
+    'Say what the tabs are about in `semanticLabel`.',
   ],
 );
 
@@ -787,6 +930,15 @@ final stepperDoc = ComponentDoc(
     PropDoc('layout', 'NdsStepperLayout', 'inline, stacked, vertical or compact.', defaultValue: 'inline'),
     PropDoc('semanticLabel', 'String', 'Like "Progress" or "How it works".', defaultValue: 'Progress'),
   ],
+  guidance: [
+    'Use a stepper for a task split across 3 to 5 screens, or for a short "How it works" explainer.',
+    'Don\'t use it for one-page forms or more than 5 steps. Group the steps or split the task.',
+    'Name the step, not the action: "Your organisation", not "Enter details".',
+    'Use the same words for the step label and the screen heading. Keep inline labels to 1 to 3 words.',
+    'Put it above the heading, in the same place on every step. Use compact on phones.',
+    'Don\'t make steps links. People move with Continue and Back.',
+    'Include the step in the page title, like "Your organisation – Step 2 of 3".',
+  ],
 );
 
 final accordionDoc = ComponentDoc(
@@ -809,9 +961,16 @@ final accordionDoc = ComponentDoc(
     PropDoc('content / child', 'String? / Widget?', 'The panel.'),
     PropDoc('initiallyOpen', 'bool', 'Start open.', defaultValue: 'false'),
     PropDoc('open / onChanged', 'bool? / ValueChanged<bool>?', 'Controlled mode.'),
+    PropDoc('semantics', '–', 'Each header is announced as a heading and a button, with its expanded state.'),
   ],
   guidance: [
-    'Do not hide information most people need. Keep panels short and link out for long content.',
+    'Use an accordion for short, parallel sections people scan, such as FAQs, or details most people can skip.',
+    'Don\'t hide content everyone needs, like terms or deadlines. Use headings instead.',
+    'Use tabs for views of equal weight, and headings for steps done in order.',
+    'Keep titles short and in sentence case, with the keywords first.',
+    'Keep panels short and link out for long content.',
+    'Leave out instructions like "Click to expand".',
+    'Don\'t close other panels when one opens.',
   ],
 );
 
@@ -846,6 +1005,15 @@ final cardDoc = ComponentDoc(
     PropDoc('padding', 'NdsCardPadding', 'padded or fullBleed.', defaultValue: 'padded'),
     PropDoc('actions', 'List<Widget>', 'Static cards only: one link, or one or two buttons.'),
   ],
+  guidance: [
+    'Use a card for one self-contained item with a title and a short summary, often in a set people scan.',
+    'Use a table for lists people compare or sort, an alert for urgent messages, and a person card for people.',
+    'Make the title say what the item is. Avoid "Learn more" or "Click here".',
+    'Keep the body to one or two sentences and the caption to one short line, like a date.',
+    'Don\'t put buttons or links inside a clickable card. The whole card is one link, named by its title.',
+    'Give images a description, or mark them as decorative.',
+    'Keep the parts and their order the same across a set.',
+  ],
 );
 
 final keyFiguresDoc = ComponentDoc(
@@ -870,6 +1038,14 @@ final keyFiguresDoc = ComponentDoc(
     PropDoc('divider', 'bool', 'Lines between figures.', defaultValue: 'true'),
     PropDoc('countUp', 'bool', 'Animate numbers.', defaultValue: 'true'),
   ],
+  guidance: [
+    'Use key figures for headline results with a clear source and date, usually three in a row.',
+    'Don\'t show more than four figures in a row, or figures without a source.',
+    'Use exact figures, like 1,748, not "over 1,700".',
+    'Show the unit in the number or the label, and say briefly what it counts.',
+    'Show results, not targets.',
+    'Give the source and date in `source`.',
+  ],
 );
 
 final dataTableDoc = ComponentDoc(
@@ -882,7 +1058,7 @@ final dataTableDoc = ComponentDoc(
     ComponentExample(
       id: 'data_table_sortable',
       title: 'Sortable',
-      description: 'Sortable headers are buttons. Narrow screens scroll sideways.',
+      description: 'Sortable headers are buttons. Units go in the header. Narrow screens scroll sideways.',
       minPreviewHeight: 360,
       builder: (_) => const DataTableSortableExample(),
     ),
@@ -892,8 +1068,15 @@ final dataTableDoc = ComponentDoc(
     PropDoc('columns', 'List<NdsTableColumn<T>>', 'Label, `cell`, optional `sortKey`, `numeric`, `flex`.'),
     PropDoc('rows', 'List<T>', 'Your data.'),
     PropDoc('initialSortColumn', 'int?', 'Start sorted on a useful column.'),
+    PropDoc('behaviour', '–', 'Sorting is stable and announced politely, like "Sorted by Wait, ascending". The first column is emphasised as the row header.'),
   ],
   guidance: [
+    'Use a table for figures people read and compare. Don\'t use it for layout or for one value per item.',
+    'Write a caption that says what the table shows, and when.',
+    'Put units in the header, like "Average wait (days)", not in every cell.',
+    'Never leave a cell blank or use a dash or 0 for a missing value. Write "Not available" and say why.',
+    'Name the row in link text, like "Form A for Lagos", not just "Download".',
+    'Give the source and date.',
     'Right-align numbers and use tabular figures so digits line up.',
   ],
 );
@@ -924,6 +1107,7 @@ final formFieldDoc = ComponentDoc(
     PropDoc('NdsFieldLabel', 'widget', 'The label, with a red asterisk for `required` or "(optional)".'),
     PropDoc('NdsFieldHint', 'widget', 'Help most people need: a format, where to find a number, or why we ask.'),
     PropDoc('NdsFieldError', 'widget', 'What went wrong and how to fix it, shown only after a submit fails.'),
+    PropDoc('semantics', '–', 'The hint and the error are part of the field\'s screen-reader description, and the field is marked invalid. The error replaces the hint on screen.'),
   ],
   guidance: [
     'Give every field a visible label. Never use placeholder text instead.',
@@ -962,10 +1146,15 @@ final cookieBannerDoc = ComponentDoc(
     PropDoc('messageLead / privacyLinkText / messageTail', 'String', 'The message around the privacy link.'),
     PropDoc('acceptLabel / rejectLabel', 'String', 'Button labels.', defaultValue: 'Accept / Reject'),
     PropDoc('NdsCookieBannerLayer', 'widget', '`child`, `banner` (null once people choose) and `placement`: bottomRight or bottomLeft.'),
+    PropDoc('onDecidedFocus', 'FocusNode?', 'On the layer: where focus goes after a choice. Defaults to the page.'),
+    PropDoc('focus order', '–', 'The banner comes before the page in the Tab order, though it is drawn on top.'),
   ],
   guidance: [
-    'Store nothing optional until people accept.',
-    'Make rejecting as easy as accepting.',
+    'Use it only when the service stores non-essential cookies, like analytics. Otherwise link the policy from the footer.',
+    'Store nothing optional until people accept. Using or scrolling the site is not consent.',
+    'Make rejecting as easy as accepting: both choices on the first layer, with equal weight.',
+    'Say what is stored and why, in plain words. Keep the title to one line and the message to two or three sentences.',
+    'Don\'t cover the task people are doing, and don\'t move focus when the banner appears.',
     'Let people change their mind with a Cookie settings link in the footer.',
   ],
 );
@@ -989,13 +1178,17 @@ final languageSwitcherDoc = ComponentDoc(
     PropDoc('languages', 'List<NdsLanguage>', '`code` (BCP 47) and `name`, written in that language.'),
     PropDoc('current', 'String', 'The code of the language on screen.'),
     PropDoc('onChanged', 'ValueChanged<NdsLanguage>?', 'Null disables the switcher.'),
-    PropDoc('menuHeader', 'String?', 'Optional header above the list.'),
+    PropDoc('menuHeader', 'String?', 'Optional header above the list. NDS shows none by default.'),
     PropDoc('mobile', 'bool?', '44px trigger for touch. Null follows the screen size.'),
   ],
   guidance: [
-    'Name each language in its own language: Hausa, Igbo, Yorùbá.',
-    'List English first, then the rest in alphabetical order of their own names.',
-    'Put it at the end of the header\'s navigation row with `NdsHeader.tools`.',
+    'Use it on every screen of a service offered in two or more languages. Leave it out otherwise.',
+    'Put it in `NdsHeader.tools`. NDS places it at the right of the masthead pre-header.',
+    'Use one switcher only. Don\'t add another in the page body or footer.',
+    'Name each language in its own language and spelling: Hausa, Igbo, Yorùbá.',
+    'List English first, then the rest in alphabetical order of their own names, the same on every screen.',
+    'Don\'t use flags or codes like EN or HA.',
+    'Don\'t use it to choose the language of form answers or downloads. Use a select or radios.',
   ],
 );
 
@@ -1009,7 +1202,7 @@ final contactBlockDoc = ComponentDoc(
     ComponentExample(
       id: 'contact_block_full',
       title: 'Full',
-      description: 'Row labels and large links. Several offices list one entry per region.',
+      description: 'Row labels and large links. Several offices list one entry per region, under "Visiting addresses".',
       minPreviewHeight: 420,
       builder: (_) => const ContactBlockFullExample(),
     ),
@@ -1027,8 +1220,13 @@ final contactBlockDoc = ComponentDoc(
     PropDoc('type', 'NdsContactBlockType', 'full or compact.', defaultValue: 'full'),
   ],
   guidance: [
-    'Give general enquiries, not a named person\'s details.',
-    'Make phone numbers and email addresses actions that open the dialler or mail app.',
+    'Use the full block on contact and service pages, and the compact one in sidebars and footers.',
+    'Give the office\'s general enquiry details, not a named person\'s.',
+    'List up to 3 numbers or offices under one label. Link to a page for more.',
+    'Label addresses by purpose, like "Visiting addresses".',
+    'Group phone digits, like 0800 123 4567, and say if a number is toll free.',
+    'Write hours in words: "Monday to Friday, 8am to 4pm". Put closed days on their own line.',
+    'Make phone numbers and email addresses the link text, opening the dialler or mail app.',
   ],
 );
 
@@ -1055,8 +1253,12 @@ final videoEmbedDoc = ComponentDoc(
     PropDoc('onTranscript', 'VoidCallback?', 'Shows a transcript link, for videos with speech.'),
   ],
   guidance: [
-    'Caption speech, and offer a transcript.',
-    'Don\'t autoplay.',
+    'Use video for processes people need to see, short public addresses, or showing a place.',
+    'Don\'t use it for simple instructions, decoration or live streams. Think of data costs on slow connections.',
+    'Title it with what the video shows, not "Video 1". The title also names the player.',
+    'Caption speech, and offer a transcript when captions don\'t cover everything.',
+    'Load the player only when people press play. Don\'t autoplay.',
+    'Keep the description to one line.',
   ],
 );
 
@@ -1089,10 +1291,14 @@ final lockupDoc = ComponentDoc(
     PropDoc('onPressed', 'VoidCallback?', 'Goes to the home page.'),
     PropDoc('prefix', 'String', 'Shown above ministry names.', defaultValue: 'Federal Ministry of'),
     PropDoc('mobile', 'bool?', 'Mobile sizes. Null follows the screen size.'),
+    PropDoc('onPressed null', '–', 'Without `onPressed` the lockup is plain labelled content, not a link.'),
   ],
   guidance: [
-    'Use the approved coat of arms only, never redrawn or recoloured. See Foundations, Coat of arms.',
-    'The arms and seal are decorative here: the name beside them is read out.',
+    'Use it in the header and at the top of the footer, as one link home. Not in page content, heroes or cards.',
+    'Use the approved coat of arms only, never redrawn, recoloured or animated. See Foundations, Coat of arms.',
+    'Write the full official name, not an acronym. Leave "Federal Ministry of" out for ministries.',
+    'Don\'t add taglines or slogans. They belong in page content.',
+    'The arms and seal are decorative here: the name beside them is read out. A logo is labelled with the full name.',
   ],
 );
 
@@ -1101,7 +1307,7 @@ final headerDoc = ComponentDoc(
   title: 'Header',
   specName: 'header',
   designUrl: 'https://www.design.gov.ng/components/header/',
-  description: 'The site masthead: lockup, optional search, primary navigation, an optional ReportGov button and the Naija Green brand rule.',
+  description: 'The site masthead: lockup, optional search, primary navigation and an optional ReportGov button.',
   examples: [
     ComponentExample(
       id: 'header_desktop',
@@ -1127,18 +1333,25 @@ final headerDoc = ComponentDoc(
   ],
   props: [
     PropDoc('lockup', 'Widget', 'Usually an `NdsLockup`.'),
-    PropDoc('navigation', 'List<NdsNavItem>', '`label`, `onPressed` or `links`, `current`, `subMenuType`, `subMenuHeading`.'),
+    PropDoc('navigation', 'List<NdsNavItem>', '`label`, `onPressed` or `links`, `current`, `subMenuType`, `subMenuHeading`. Descriptions on rich submenu links go beyond the NDS spec.'),
     PropDoc('onSearch', 'ValueChanged<String>?', 'Shows search: a field on desktop, a button on phones.'),
     PropDoc('onReportGov', 'VoidCallback?', 'Shows the red ReportGov button.'),
     PropDoc('tools', 'List<Widget>', 'Extra controls, such as `NdsLanguageSwitcher`.'),
     PropDoc('device', 'NdsDevice?', 'Desktop or mobile layout. Null uses mobile on phones.'),
     PropDoc('mobileMenu', 'NdsHeaderMobileMenu', 'drillDown or dropdown.', defaultValue: 'drillDown'),
     PropDoc('loading', 'bool', 'Shows placeholders.', defaultValue: 'false'),
+    PropDoc('brandRule', 'bool', 'A Naija Green rule under the header. The NDS 1.2.0 stylesheet hides it.', defaultValue: 'false'),
+    PropDoc('backSemanticLabel', 'String Function(String section)?', 'Names the mobile Back row for screen readers, like "Back from Services".'),
+    PropDoc('keyboard', '–', 'Escape closes menus and returns focus to their button. Drilling in focuses Back; going back focuses the section.'),
   ],
   guidance: [
-    'Use one header on every screen, under the official banner.',
-    'Keep top-level sections to about five or six, with short labels.',
+    'Use one header on every screen, under the official banner, the same everywhere.',
+    'Keep top-level sections to about five to seven, in the same order, with Home first and Contact last.',
+    'Use 1 to 3 everyday words per label, matching the page heading. Avoid "Other" and "Resources".',
     'Mark the section people are in with `current`.',
+    'Submenus open on tap or Enter, not hover, and can\'t have submenus of their own.',
+    'Pick one mobile menu style per site.',
+    'Don\'t change the header colours, or add images, adverts or a second menu to it.',
   ],
 );
 
@@ -1188,10 +1401,17 @@ final footerDoc = ComponentDoc(
     PropDoc('legal', 'List<NdsFooterLink>', 'Privacy policy, cookie settings, accessibility statement, terms of use, freedom of information.'),
     PropDoc('copyright', 'String', 'One line, like "© 2026 Organisation name". No "All rights reserved".'),
     PropDoc('maxWidth', 'double?', 'Caps the content width. Null uses the full width.'),
+    PropDoc('NdsFooterLink.isButton', 'bool', 'Announce the entry as a button, as for "Cookie settings".', defaultValue: 'false'),
+    PropDoc('semanticLabel', 'String', 'Names the footer.', defaultValue: 'Site footer'),
   ],
   guidance: [
-    'Always include the legal links and the copyright line.',
-    'Link only to the organisation\'s own social accounts.',
+    'Use one footer at the bottom of every screen, with one layout per site.',
+    'Always include the legal links, in the standard order, and the copyright line.',
+    'Use plain group names like "Services", "About us" or "News and media".',
+    'Give general enquiry details, not a person\'s, so they stay valid when staff change.',
+    'Link only to the organisation\'s own social accounts, each named in text.',
+    'Make Cookie settings reopen the cookie banner.',
+    'Don\'t copy the whole menu into the footer.',
   ],
 );
 
@@ -1222,11 +1442,15 @@ final faqDoc = ComponentDoc(
     PropDoc('body', 'String?', 'A short intro under the heading.'),
     PropDoc('topics', 'List<NdsFaqTopic>', 'Topic tabs, each with its questions.'),
     PropDoc('items', 'List<NdsFaqItem>', 'Questions without tabs. Each has a `question` and an `answer` or `child`.'),
+    PropDoc('NdsFaqItem.initiallyOpen', 'bool', 'Starts that answer open.', defaultValue: 'false'),
   ],
   guidance: [
-    'Write questions the way people ask them.',
-    'Keep answers short, and link to the full guidance.',
-    'Use tabs only when there are enough questions to need topics.',
+    'Use it for questions people really ask, near the end of a service page, after the main content.',
+    'Don\'t put what people need before they start in an FAQ. Put it on the page.',
+    'Write questions the way people ask them, not in internal jargon.',
+    'Answer in the first sentence, then add detail or a link to the full guidance.',
+    'Keep to about 4 to 8 questions. Use topic tabs for longer lists.',
+    'Don\'t open every answer by default.',
   ],
 );
 
@@ -1240,7 +1464,7 @@ final meetTheLeadershipDoc = ComponentDoc(
     ComponentExample(
       id: 'leadership_preview',
       title: 'Preview',
-      description: 'Up to four people and a View all button.',
+      description: 'Up to four people and a View all leadership button.',
       minPreviewHeight: 480,
       builder: (_) => const LeadershipPreviewExample(),
     ),
@@ -1258,11 +1482,17 @@ final meetTheLeadershipDoc = ComponentDoc(
     PropDoc('view', 'NdsLeadershipView', 'preview or all.', defaultValue: 'preview'),
     PropDoc('lead', 'String?', 'One sentence of about 80 characters.'),
     PropDoc('onViewAll', 'VoidCallback?', 'Opens the full list, in the preview.'),
+    PropDoc('viewAllLabel', 'String', 'The preview button.', defaultValue: 'View all leadership'),
+    PropDoc('NdsPersonCard semantics', '–', 'Each card is announced by name, with the role as its hint.'),
   ],
   guidance: [
+    'Show 3 or 4 senior leaders in the preview, with a button to everyone.',
     'List people in protocol order, never alphabetically.',
-    'Use square head-and-shoulders photos.',
-    'Write roles in plain words.',
+    'Title it "Meet the leadership" or the name of the group, like a board.',
+    'Write full names with titles, and roles in plain words: "Director, Public Health", not "DPH".',
+    'Use head-and-shoulders photos, cropped the same way for everyone.',
+    'Don\'t add carousels, pagination or "Show more". View all lists everyone.',
+    'When a search finds no one, repeat the search and suggest searching by role.',
   ],
 );
 
@@ -1294,10 +1524,16 @@ final officeLocationDoc = ComponentDoc(
     PropDoc('NdsMapEmbed.state', 'NdsMapEmbedState', 'interactive, static, loading or unavailable.', defaultValue: 'interactive'),
     PropDoc('NdsMapEmbed.map', 'Widget?', 'Your map widget or image, with one marker centred on the office.'),
     PropDoc('NdsMapEmbed.onDirections', 'VoidCallback?', 'Opens directions in a maps app.'),
+    PropDoc('NdsMapEmbed.directionsSemanticLabel', 'String', 'Read after the directions link.', defaultValue: ' (opens in your maps app)'),
+    PropDoc('map focus', '–', 'The interactive map is kept out of the Tab order.'),
   ],
   guidance: [
-    'Always show the written address.',
-    'Show the unavailable state when map cookies are declined.',
+    'Use it for places people visit, like an office or clinic. Always show the written address.',
+    'Don\'t use a map instead of the address, for many locations, or in the footer.',
+    'Name the place in the map title, like "Map showing the ministry, Abuja".',
+    'Name the directions link by where it goes, like "Get directions in Google Maps", and say if it opens another app.',
+    'Don\'t restyle the provider\'s map, controls or marker.',
+    'Show the unavailable state when map cookies are declined or the map fails to load.',
   ],
 );
 

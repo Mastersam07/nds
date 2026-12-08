@@ -9,23 +9,29 @@ Design guidance: https://www.design.gov.ng/components/link/
 ## Guidance
 
 - Use a link to go somewhere and a button to do something.
-- Avoid "click here". Name the destination.
+- Make link text say where it goes. Avoid "click here", "read more" and bare URLs.
+- When a link leaves the app or opens a new tab, say so in the text: "(opens in a new tab)".
+- Don't add icons to links. If an action needs an icon, use a tertiary button.
+- Keep the underline in every state, so links never rely on colour alone.
+- Don't put two links side by side without space or a separator.
+- Write link text in sentence case.
 
 ## Properties
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
-| `label` | `String` | – | Link text. Make it make sense out of context. |
+| `label` | `String` | – | Link text. Make it make sense out of context, and add "(opens in a new tab)" when it leaves the app. |
 | `onPressed` | `VoidCallback?` | – | Called on tap or Enter. |
 | `size` | `NdsLinkSize` | md | sm 12/16, md 14/20, lg 16/20. |
 | `standalone` | `bool` | false | Adds 4px or 8px of vertical padding. |
 | `visited` | `bool` | false | Shows the visited (muted) colour. |
-| `trailingIcon` | `NdsIconData?` | – | For example `NdsIcons.externalLink` for links that leave the app. |
+| `trailingIcon` | `NdsIconData?` | – | NDS links have no icons, so leave this out. If an action needs an icon, use a tertiary button. |
 | `color` | `Color?` | – | Overrides every state, for links on coloured fills. |
+| `ndsLinkSpan` | `function` | – | A link inside `Text.rich`. It can't take keyboard focus: use `NdsLink`, or a `WidgetSpan` holding one, when keyboard access matters. |
 
 ## Sizes and states
 
-`standalone` adds vertical padding for links on their own line.
+`standalone` adds vertical padding for links on their own line. A link that leaves the app says so in its text.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -43,13 +49,7 @@ class LinkSizesExample extends StatelessWidget {
       NdsLink(label: 'Medium link', standalone: true, onPressed: () {}),
       NdsLink(label: 'Large link', size: .lg, standalone: true, onPressed: () {}),
       NdsLink(label: 'Visited link', size: .lg, visited: true, standalone: true, onPressed: () {}),
-      NdsLink(
-        label: 'Open the NIPOST site',
-        size: .lg,
-        trailingIcon: NdsIcons.externalLink,
-        standalone: true,
-        onPressed: () {},
-      ),
+      NdsLink(label: 'NIPOST website (opens in a new tab)', size: .lg, standalone: true, onPressed: () {}),
     ],
   );
 }

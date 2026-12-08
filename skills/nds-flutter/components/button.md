@@ -8,9 +8,13 @@ Design guidance: https://www.design.gov.ng/components/button/
 
 ## Guidance
 
+- Use a button to do something: submit, save, continue or open a dialog. Use a link to go to another screen.
 - Use one primary button per screen, for the action most people should take.
-- Write labels as verbs: "Continue", "Save changes". Never "OK" or "Submit" on its own.
-- Explain why an action is unavailable instead of leaving a disabled button with no reason.
+- Write labels as verbs that say what happens: "Continue", "Save changes". Never "OK" or "Submit" on its own.
+- Put the primary action last. On phones, stack buttons full width with the primary on top, 12px apart.
+- Don't put two primary buttons side by side, or a ReportGov button next to a submit button.
+- Prefer an enabled button that shows errors on submit to a disabled one. If an action is unavailable, say why.
+- Use icon-only buttons only when the icon is unmistakable, and always give them a `semanticLabel`.
 
 ## Properties
 

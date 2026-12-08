@@ -6,6 +6,16 @@ NDS spec: `stepper`. Category: Navigation.
 
 Design guidance: https://www.design.gov.ng/components/stepper/
 
+## Guidance
+
+- Use a stepper for a task split across 3 to 5 screens, or for a short "How it works" explainer.
+- Don't use it for one-page forms or more than 5 steps. Group the steps or split the task.
+- Name the step, not the action: "Your organisation", not "Enter details".
+- Use the same words for the step label and the screen heading. Keep inline labels to 1 to 3 words.
+- Put it above the heading, in the same place on every step. Use compact on phones.
+- Don't make steps links. People move with Continue and Back.
+- Include the step in the page title, like "Your organisation – Step 2 of 3".
+
 ## Properties
 
 | Name | Type | Default | Description |

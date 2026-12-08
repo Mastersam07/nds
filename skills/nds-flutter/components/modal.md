@@ -8,7 +8,13 @@ Design guidance: https://www.design.gov.ng/components/modal/
 
 ## Guidance
 
-- Use a modal only when people must deal with something before going on.
+- Use a modal only when people must deal with something before going on: a decision or a notice.
+- Don't use it for feedback (use a toast), marketing, surveys or sign-ups.
+- Keep it short. Move long forms and content that scrolls to a screen of their own.
+- Don't open a modal from another modal.
+- Title it with the point, in sentence case: one message per modal.
+- Name the actions, like "Submit" and "Cancel". Never "OK".
+- Escape and Cancel never confirm. Dialogs don't close on a scrim tap.
 
 ## Properties
 
@@ -20,7 +26,8 @@ Design guidance: https://www.design.gov.ng/components/modal/
 | `message / content` | `String? / Widget?` | – | Body. |
 | `confirmLabel` | `String` | Agree | The main action, like "Submit". Never "OK". |
 | `cancelLabel / showCancel` | `String / bool` | Disagree / true | Secondary action on dialogs. |
-| `onConfirm / onCancel / onClose` | `VoidCallback?` | – | Actions. |
+| `onConfirm / onCancel / onClose` | `VoidCallback?` | – | Actions. Escape always closes the modal and calls `onClose`. |
+| `dismissible` | `bool` | false | On `showNdsModal`: whether a tap on the scrim closes it. |
 
 ## Dialog
 

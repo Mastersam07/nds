@@ -8,8 +8,11 @@ Design guidance: https://www.design.gov.ng/components/cookie/
 
 ## Guidance
 
-- Store nothing optional until people accept.
-- Make rejecting as easy as accepting.
+- Use it only when the service stores non-essential cookies, like analytics. Otherwise link the policy from the footer.
+- Store nothing optional until people accept. Using or scrolling the site is not consent.
+- Make rejecting as easy as accepting: both choices on the first layer, with equal weight.
+- Say what is stored and why, in plain words. Keep the title to one line and the message to two or three sentences.
+- Don't cover the task people are doing, and don't move focus when the banner appears.
 - Let people change their mind with a Cookie settings link in the footer.
 
 ## Properties
@@ -22,6 +25,8 @@ Design guidance: https://www.design.gov.ng/components/cookie/
 | `messageLead / privacyLinkText / messageTail` | `String` | – | The message around the privacy link. |
 | `acceptLabel / rejectLabel` | `String` | Accept / Reject | Button labels. |
 | `NdsCookieBannerLayer` | `widget` | – | `child`, `banner` (null once people choose) and `placement`: bottomRight or bottomLeft. |
+| `onDecidedFocus` | `FocusNode?` | – | On the layer: where focus goes after a choice. Defaults to the page. |
+| `focus order` | `–` | – | The banner comes before the page in the Tab order, though it is drawn on top. |
 
 ## Default
 

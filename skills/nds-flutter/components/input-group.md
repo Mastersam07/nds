@@ -8,7 +8,12 @@ Design guidance: https://www.design.gov.ng/components/input-group/
 
 ## Guidance
 
-- Keep names stacked on every screen size.
+- Use it for an answer in parts under one question, such as first, middle and last name.
+- Ask the question in the legend, like "What is your name?", and label each part.
+- Mark optional parts on their own label, like "Middle name (optional)". No asterisk on the legend.
+- Keep names stacked on every screen size: long names get cut off in a row.
+- Errors name the part to fix: "Enter your last name", not "Name is invalid".
+- Use the date input for dates, and separate fields for unrelated questions.
 
 ## Properties
 
@@ -16,7 +21,7 @@ Design guidance: https://www.design.gov.ng/components/input-group/
 | --- | --- | --- | --- |
 | `legend` | `String` | – | The question. No asterisk on the legend. |
 | `fields` | `List<Widget>` | – | Usually `NdsTextInput`s. |
-| `direction` | `Axis` | vertical | vertical, or horizontal for short related parts. |
+| `direction` | `Axis` | vertical | vertical, or horizontal for short related parts. Keep names vertical. |
 | `hint` | `String?` | – | Help under the legend. |
 
 ## Name

@@ -8,9 +8,12 @@ Design guidance: https://www.design.gov.ng/patterns/faq/
 
 ## Guidance
 
-- Write questions the way people ask them.
-- Keep answers short, and link to the full guidance.
-- Use tabs only when there are enough questions to need topics.
+- Use it for questions people really ask, near the end of a service page, after the main content.
+- Don't put what people need before they start in an FAQ. Put it on the page.
+- Write questions the way people ask them, not in internal jargon.
+- Answer in the first sentence, then add detail or a link to the full guidance.
+- Keep to about 4 to 8 questions. Use topic tabs for longer lists.
+- Don't open every answer by default.
 
 ## Properties
 
@@ -20,6 +23,7 @@ Design guidance: https://www.design.gov.ng/patterns/faq/
 | `body` | `String?` | – | A short intro under the heading. |
 | `topics` | `List<NdsFaqTopic>` | – | Topic tabs, each with its questions. |
 | `items` | `List<NdsFaqItem>` | – | Questions without tabs. Each has a `question` and an `answer` or `child`. |
+| `NdsFaqItem.initiallyOpen` | `bool` | false | Starts that answer open. |
 
 ## With topic tabs
 

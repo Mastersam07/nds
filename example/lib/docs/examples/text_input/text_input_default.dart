@@ -11,7 +11,7 @@ class TextInputDefaultExample extends StatelessWidget {
       mainAxisSize: .min,
       crossAxisAlignment: .stretch,
       children: [
-        NdsTextInput(label: 'Full name', required: true, autofillHints: [AutofillHints.name]),
+        NdsTextInput(label: 'First name', required: true, autofillHints: [AutofillHints.givenName]),
         SizedBox(height: NdsSpacing.s300),
         NdsTextInput(label: 'Email address', type: .email, hint: 'We will only use this to send your receipt.'),
         SizedBox(height: NdsSpacing.s300),

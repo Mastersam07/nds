@@ -8,9 +8,13 @@ Design guidance: https://www.design.gov.ng/patterns/meet-the-leadership/
 
 ## Guidance
 
+- Show 3 or 4 senior leaders in the preview, with a button to everyone.
 - List people in protocol order, never alphabetically.
-- Use square head-and-shoulders photos.
-- Write roles in plain words.
+- Title it "Meet the leadership" or the name of the group, like a board.
+- Write full names with titles, and roles in plain words: "Director, Public Health", not "DPH".
+- Use head-and-shoulders photos, cropped the same way for everyone.
+- Don't add carousels, pagination or "Show more". View all lists everyone.
+- When a search finds no one, repeat the search and suggest searching by role.
 
 ## Properties
 
@@ -21,10 +25,12 @@ Design guidance: https://www.design.gov.ng/patterns/meet-the-leadership/
 | `view` | `NdsLeadershipView` | preview | preview or all. |
 | `lead` | `String?` | – | One sentence of about 80 characters. |
 | `onViewAll` | `VoidCallback?` | – | Opens the full list, in the preview. |
+| `viewAllLabel` | `String` | View all leadership | The preview button. |
+| `NdsPersonCard semantics` | `–` | – | Each card is announced by name, with the role as its hint. |
 
 ## Preview
 
-Up to four people and a View all button.
+Up to four people and a View all leadership button.
 
 ```dart
 import 'package:example/docs/stand_ins.dart';

@@ -8,7 +8,13 @@ Design guidance: https://www.design.gov.ng/components/tabs/
 
 ## Guidance
 
-- Each panel starts with a heading repeating its label.
+- Use tabs for 2 to 5 related panels that people need one at a time.
+- Don't use tabs for content read in order, steps in a process, or moving between screens.
+- Keep labels to one or two words, of the same kind throughout.
+- Start each panel with a heading that repeats its label.
+- Keep tabs on one row. Don't wrap or nest them.
+- Put icons beside labels, never instead of them.
+- Say what the tabs are about in `semanticLabel`.
 
 ## Properties
 
@@ -18,6 +24,7 @@ Design guidance: https://www.design.gov.ng/components/tabs/
 | `initialIndex / index` | `int` | 0 | Uncontrolled or controlled selection. |
 | `onChanged` | `ValueChanged<int>?` | – | Called when a tab opens. |
 | `semanticLabel` | `String?` | – | Says what the tabs are about. |
+| `keyboard` | `–` | – | Only the open tab is a Tab stop. Arrow keys, Home and End move between tabs and open them. |
 
 ## Default
 

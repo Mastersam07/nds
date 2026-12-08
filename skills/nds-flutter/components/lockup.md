@@ -8,8 +8,11 @@ Design guidance: https://www.design.gov.ng/components/lockup/
 
 ## Guidance
 
-- Use the approved coat of arms only, never redrawn or recoloured. See Foundations, Coat of arms.
-- The arms and seal are decorative here: the name beside them is read out.
+- Use it in the header and at the top of the footer, as one link home. Not in page content, heroes or cards.
+- Use the approved coat of arms only, never redrawn, recoloured or animated. See Foundations, Coat of arms.
+- Write the full official name, not an acronym. Leave "Federal Ministry of" out for ministries.
+- Don't add taglines or slogans. They belong in page content.
+- The arms and seal are decorative here: the name beside them is read out. A logo is labelled with the full name.
 
 ## Properties
 
@@ -21,6 +24,7 @@ Design guidance: https://www.design.gov.ng/components/lockup/
 | `onPressed` | `VoidCallback?` | – | Goes to the home page. |
 | `prefix` | `String` | Federal Ministry of | Shown above ministry names. |
 | `mobile` | `bool?` | – | Mobile sizes. Null follows the screen size. |
+| `onPressed null` | `–` | – | Without `onPressed` the lockup is plain labelled content, not a link. |
 
 ## Types
 

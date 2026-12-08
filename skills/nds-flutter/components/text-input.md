@@ -8,9 +8,13 @@ Design guidance: https://www.design.gov.ng/components/text-input/
 
 ## Guidance
 
-- Labels are short and sentence case. Put extra help in the hint, not the label.
-- Never use the placeholder as the label. Only search uses a placeholder.
-- Error messages say what to do: "Enter your NIN as 11 digits".
+- Use a text input for short, one-line answers: email addresses, phone numbers, reference numbers.
+- Give every field a short, visible label in sentence case. Don't start it with "Please enter".
+- Never use a placeholder as the label or to show an example. Only search uses a placeholder.
+- Ask for names in parts (first, middle, last) with an input group, never in one "Full name" box.
+- Size the field to the answer with `width`, like a NIN or postcode. Set `type` and `autofillHints` too.
+- Add a hint only when people need help, like a format or where to find a number.
+- Error messages say how to fix the problem: "Enter your NIN as 11 digits", not "Invalid input".
 
 ## Properties
 
@@ -29,7 +33,7 @@ Design guidance: https://www.design.gov.ng/components/text-input/
 
 ## Default
 
-Mark the fewer of required or optional fields, not both.
+Labels are short noun phrases. Required fields show an asterisk; optional ones say "(optional)".
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -45,7 +49,7 @@ class TextInputDefaultExample extends StatelessWidget {
       mainAxisSize: .min,
       crossAxisAlignment: .stretch,
       children: [
-        NdsTextInput(label: 'Full name', required: true, autofillHints: [AutofillHints.name]),
+        NdsTextInput(label: 'First name', required: true, autofillHints: [AutofillHints.givenName]),
         SizedBox(height: NdsSpacing.s300),
         NdsTextInput(label: 'Email address', type: .email, hint: 'We will only use this to send your receipt.'),
         SizedBox(height: NdsSpacing.s300),
@@ -92,7 +96,7 @@ class TextInputStatesExample extends StatelessWidget {
 
 ## Phone
 
-`NdsTextInputType.phone` shows the fixed +234 prefix, which is not part of the value.
+`NdsTextInputType.phone` shows the fixed +234 prefix, which is not part of the value. The example number goes in the hint.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -107,8 +111,7 @@ class TextInputPhoneExample extends StatelessWidget {
     child: NdsTextInput(
       label: 'Phone number',
       type: .phone,
-      hint: 'We will text you a code. Leave out the first 0.',
-      placeholder: '803 123 4567',
+      hint: 'We will text you a code. Leave out the first 0, for example 803 123 4567.',
     ),
   );
 }

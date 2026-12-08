@@ -6,6 +6,15 @@ NDS spec: `key-figures`. Category: Content.
 
 Design guidance: https://www.design.gov.ng/components/key-figures/
 
+## Guidance
+
+- Use key figures for headline results with a clear source and date, usually three in a row.
+- Don't show more than four figures in a row, or figures without a source.
+- Use exact figures, like 1,748, not "over 1,700".
+- Show the unit in the number or the label, and say briefly what it counts.
+- Show results, not targets.
+- Give the source and date in `source`.
+
 ## Properties
 
 | Name | Type | Default | Description |

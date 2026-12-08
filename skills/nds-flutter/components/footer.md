@@ -8,8 +8,13 @@ Design guidance: https://www.design.gov.ng/components/footer/
 
 ## Guidance
 
-- Always include the legal links and the copyright line.
-- Link only to the organisation's own social accounts.
+- Use one footer at the bottom of every screen, with one layout per site.
+- Always include the legal links, in the standard order, and the copyright line.
+- Use plain group names like "Services", "About us" or "News and media".
+- Give general enquiry details, not a person's, so they stay valid when staff change.
+- Link only to the organisation's own social accounts, each named in text.
+- Make Cookie settings reopen the cookie banner.
+- Don't copy the whole menu into the footer.
 
 ## Properties
 
@@ -24,6 +29,8 @@ Design guidance: https://www.design.gov.ng/components/footer/
 | `legal` | `List<NdsFooterLink>` | – | Privacy policy, cookie settings, accessibility statement, terms of use, freedom of information. |
 | `copyright` | `String` | – | One line, like "© 2026 Organisation name". No "All rights reserved". |
 | `maxWidth` | `double?` | – | Caps the content width. Null uses the full width. |
+| `NdsFooterLink.isButton` | `bool` | false | Announce the entry as a button, as for "Cookie settings". |
+| `semanticLabel` | `String` | Site footer | Names the footer. |
 
 ## Columns
 
@@ -87,7 +94,8 @@ class FooterColumnsExample extends StatelessWidget {
     ],
     legal: [
       NdsFooterLink(label: 'Privacy policy', onPressed: () {}),
-      NdsFooterLink(label: 'Cookie settings', onPressed: () {}),
+      // Cookie settings reopens the banner, so it is a button.
+      NdsFooterLink(label: 'Cookie settings', isButton: true, onPressed: () {}),
       NdsFooterLink(label: 'Accessibility statement', onPressed: () {}),
       NdsFooterLink(label: 'Terms of use', onPressed: () {}),
     ],
@@ -158,7 +166,8 @@ class FooterSplitExample extends StatelessWidget {
     ],
     legal: [
       NdsFooterLink(label: 'Privacy policy', onPressed: () {}),
-      NdsFooterLink(label: 'Cookie settings', onPressed: () {}),
+      // Cookie settings reopens the banner, so it is a button.
+      NdsFooterLink(label: 'Cookie settings', isButton: true, onPressed: () {}),
       NdsFooterLink(label: 'Accessibility statement', onPressed: () {}),
       NdsFooterLink(label: 'Terms of use', onPressed: () {}),
     ],
@@ -195,7 +204,8 @@ class FooterCompactExample extends StatelessWidget {
     ],
     legal: [
       NdsFooterLink(label: 'Privacy policy', onPressed: () {}),
-      NdsFooterLink(label: 'Cookie settings', onPressed: () {}),
+      // Cookie settings reopens the banner, so it is a button.
+      NdsFooterLink(label: 'Cookie settings', isButton: true, onPressed: () {}),
       NdsFooterLink(label: 'Accessibility statement', onPressed: () {}),
       NdsFooterLink(label: 'Terms of use', onPressed: () {}),
     ],
@@ -265,7 +275,8 @@ class FooterTwoToneExample extends StatelessWidget {
     ],
     legal: [
       NdsFooterLink(label: 'Privacy policy', onPressed: () {}),
-      NdsFooterLink(label: 'Cookie settings', onPressed: () {}),
+      // Cookie settings reopens the banner, so it is a button.
+      NdsFooterLink(label: 'Cookie settings', isButton: true, onPressed: () {}),
       NdsFooterLink(label: 'Accessibility statement', onPressed: () {}),
       NdsFooterLink(label: 'Terms of use', onPressed: () {}),
     ],

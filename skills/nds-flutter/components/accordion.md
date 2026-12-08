@@ -8,7 +8,13 @@ Design guidance: https://www.design.gov.ng/components/accordion/
 
 ## Guidance
 
-- Do not hide information most people need. Keep panels short and link out for long content.
+- Use an accordion for short, parallel sections people scan, such as FAQs, or details most people can skip.
+- Don't hide content everyone needs, like terms or deadlines. Use headings instead.
+- Use tabs for views of equal weight, and headings for steps done in order.
+- Keep titles short and in sentence case, with the keywords first.
+- Keep panels short and link out for long content.
+- Leave out instructions like "Click to expand".
+- Don't close other panels when one opens.
 
 ## Properties
 
@@ -18,6 +24,7 @@ Design guidance: https://www.design.gov.ng/components/accordion/
 | `content / child` | `String? / Widget?` | – | The panel. |
 | `initiallyOpen` | `bool` | false | Start open. |
 | `open / onChanged` | `bool? / ValueChanged<bool>?` | – | Controlled mode. |
+| `semantics` | `–` | – | Each header is announced as a heading and a button, with its expanded state. |
 
 ## Group
 

@@ -8,8 +8,13 @@ Design guidance: https://www.design.gov.ng/components/alert/
 
 ## Guidance
 
+- Use an alert for a message about the screen people are on: a failed submit, a warning or a confirmation.
+- Use a toast for brief feedback like "Saved", and a banner for site-wide notices.
+- Say what happened and what to do next, in one or two plain sentences.
+- Keep reference numbers in a success alert on the page, so people can note them down.
+- Put one alert above the content it describes. Combine messages rather than stacking alerts.
+- Use the same status for the same meaning across a service. The title and message carry the meaning, not colour.
 - Error and warning alerts are announced as live regions.
-- Do not rely on colour: the title and message carry the meaning.
 
 ## Properties
 
@@ -21,6 +26,8 @@ Design guidance: https://www.design.gov.ng/components/alert/
 | `reference` | `String?` | – | A reference number, shown large. |
 | `links` | `List<NdsAlertLink>` | – | Links listed under the message. |
 | `action` | `Widget?` | – | A button or link at the end. |
+| `focusNode` | `FocusNode?` | – | Lets the app move focus to the alert, for example after a failed submit. |
+| `statusLabel` | `String?` | – | The hidden status word read before the message, like "Error:". Defaults by status. |
 
 ## Statuses
 

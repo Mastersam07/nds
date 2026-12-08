@@ -21,6 +21,7 @@ Design guidance: https://www.design.gov.ng/components/form-field/
 | `NdsFieldLabel` | `widget` | – | The label, with a red asterisk for `required` or "(optional)". |
 | `NdsFieldHint` | `widget` | – | Help most people need: a format, where to find a number, or why we ask. |
 | `NdsFieldError` | `widget` | – | What went wrong and how to fix it, shown only after a submit fails. |
+| `semantics` | `–` | – | The hint and the error are part of the field's screen-reader description, and the field is marked invalid. The error replaces the hint on screen. |
 
 ## Label, hint and error
 

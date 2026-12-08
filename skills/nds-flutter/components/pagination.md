@@ -6,6 +6,15 @@ NDS spec: `pagination`. Category: Navigation.
 
 Design guidance: https://www.design.gov.ng/components/pagination/
 
+## Guidance
+
+- Use pagination for lists of more than about 20 items, such as search results or publications.
+- Don't use it for form steps. Use Continue and Back.
+- Put it after the list, left-aligned, with one pager per list.
+- Show the range above the list, like "Showing 61–70 of 196 results".
+- Use "Previous" and "Next", not "Back", "Older" or bare arrows.
+- After a page change, move focus to the result count or list heading, and put the page number in the title.
+
 ## Properties
 
 | Name | Type | Default | Description |
@@ -14,6 +23,7 @@ Design guidance: https://www.design.gov.ng/components/pagination/
 | `totalPages` | `int` | – | Hide pagination when there is one page. |
 | `onPageChanged` | `ValueChanged<int>` | – | Called with the new page. |
 | `type` | `NdsPaginationType` | numbered | numbered or prevNext. |
+| `behaviour` | `–` | – | Every number shows up to 7 pages on wide screens; an ellipsis stands for two or more pages. Previous and Next are hidden, not disabled, at the ends, and can't be focused. |
 
 ## Numbered
 

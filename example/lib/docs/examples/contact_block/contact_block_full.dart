@@ -19,7 +19,7 @@ class ContactBlockFullExample extends StatelessWidget {
         ),
         NdsContactEntry(region: 'Lagos', text: 'Alausa Secretariat, Block 5\nIkeja'),
         NdsContactEntry(region: 'Kano', text: 'Audu Bako Secretariat\nKano'),
-      ], label: 'Offices'),
+      ], label: 'Visiting addresses'),
       NdsContactItem.hours('Monday to Friday, 8am to 4pm\nClosed on public holidays'),
     ],
   );

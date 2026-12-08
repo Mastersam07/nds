@@ -13,13 +13,7 @@ class LinkSizesExample extends StatelessWidget {
       NdsLink(label: 'Medium link', standalone: true, onPressed: () {}),
       NdsLink(label: 'Large link', size: .lg, standalone: true, onPressed: () {}),
       NdsLink(label: 'Visited link', size: .lg, visited: true, standalone: true, onPressed: () {}),
-      NdsLink(
-        label: 'Open the NIPOST site',
-        size: .lg,
-        trailingIcon: NdsIcons.externalLink,
-        standalone: true,
-        onPressed: () {},
-      ),
+      NdsLink(label: 'NIPOST website (opens in a new tab)', size: .lg, standalone: true, onPressed: () {}),
     ],
   );
 }

@@ -8,8 +8,12 @@ Design guidance: https://www.design.gov.ng/patterns/office-location/
 
 ## Guidance
 
-- Always show the written address.
-- Show the unavailable state when map cookies are declined.
+- Use it for places people visit, like an office or clinic. Always show the written address.
+- Don't use a map instead of the address, for many locations, or in the footer.
+- Name the place in the map title, like "Map showing the ministry, Abuja".
+- Name the directions link by where it goes, like "Get directions in Google Maps", and say if it opens another app.
+- Don't restyle the provider's map, controls or marker.
+- Show the unavailable state when map cookies are declined or the map fails to load.
 
 ## Properties
 
@@ -20,6 +24,8 @@ Design guidance: https://www.design.gov.ng/patterns/office-location/
 | `NdsMapEmbed.state` | `NdsMapEmbedState` | interactive | interactive, static, loading or unavailable. |
 | `NdsMapEmbed.map` | `Widget?` | – | Your map widget or image, with one marker centred on the office. |
 | `NdsMapEmbed.onDirections` | `VoidCallback?` | – | Opens directions in a maps app. |
+| `NdsMapEmbed.directionsSemanticLabel` | `String` |  (opens in your maps app) | Read after the directions link. |
+| `map focus` | `–` | – | The interactive map is kept out of the Tab order. |
 
 ## Default
 

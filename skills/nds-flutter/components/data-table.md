@@ -8,6 +8,12 @@ Design guidance: https://www.design.gov.ng/components/data-table/
 
 ## Guidance
 
+- Use a table for figures people read and compare. Don't use it for layout or for one value per item.
+- Write a caption that says what the table shows, and when.
+- Put units in the header, like "Average wait (days)", not in every cell.
+- Never leave a cell blank or use a dash or 0 for a missing value. Write "Not available" and say why.
+- Name the row in link text, like "Form A for Lagos", not just "Download".
+- Give the source and date.
 - Right-align numbers and use tabular figures so digits line up.
 
 ## Properties
@@ -18,10 +24,11 @@ Design guidance: https://www.design.gov.ng/components/data-table/
 | `columns` | `List<NdsTableColumn<T>>` | – | Label, `cell`, optional `sortKey`, `numeric`, `flex`. |
 | `rows` | `List<T>` | – | Your data. |
 | `initialSortColumn` | `int?` | – | Start sorted on a useful column. |
+| `behaviour` | `–` | – | Sorting is stable and announced politely, like "Sorted by Wait, ascending". The first column is emphasised as the row header. |
 
 ## Sortable
 
-Sortable headers are buttons. Narrow screens scroll sideways.
+Sortable headers are buttons. Units go in the header. Narrow screens scroll sideways.
 
 ```dart
 import 'package:flutter/widgets.dart';
@@ -45,8 +52,8 @@ class DataTableSortableExample extends StatelessWidget {
         flex: 2,
       ),
       NdsTableColumn(
-        label: 'Average wait',
-        cell: (o) => '${o.waitDays} days',
+        label: 'Average wait (days)',
+        cell: (o) => '${o.waitDays}',
         sortKey: (o) => o.waitDays,
         numeric: true,
         flex: 2,

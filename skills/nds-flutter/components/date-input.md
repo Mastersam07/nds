@@ -8,7 +8,13 @@ Design guidance: https://www.design.gov.ng/components/date-input/
 
 ## Guidance
 
-- Use typed boxes for dates people know, like a date of birth.
+- Use typed boxes for dates people know, like a date of birth. Don't use a calendar or dropdowns for those.
+- Give an example in the hint: "For example, 27 3 2007".
+- Validate on submit, not while people type, and don't move focus between the boxes for them.
+- Show one message for the date, and mark only the parts at fault with `errorParts`.
+- Say what to fix: "Enter your date of birth", "Date of birth must include a month".
+- Check the date makes sense: "Date of birth must be a real date", "Date of birth must be in the past".
+- For approximate dates, ask for the month and year only, or use a text input.
 
 ## Properties
 
@@ -16,9 +22,12 @@ Design guidance: https://www.design.gov.ng/components/date-input/
 | --- | --- | --- | --- |
 | `legend` | `String` | – | The question. |
 | `hint` | `String?` | – | An example date in the format you expect. |
-| `errorText` | `String?` | – | One message for the whole date; every part turns red. |
+| `errorText` | `String?` | – | One message for the whole date. |
+| `errorParts` | `Set<NdsDatePart>?` | – | Which parts are wrong; only those turn red. All parts when null. |
 | `onChanged` | `ValueChanged<NdsDateParts>?` | – | `parts.date` is null until all three make a real date. |
 | `initialValue` | `DateTime?` | – | Pre-fills the parts. |
+| `autofill` | `bool` | true | Adds the birthday day, month and year autofill hints. |
+| `month` | `–` | – | The month box also accepts names, like "Mar" or "March". |
 
 ## Typed date
 

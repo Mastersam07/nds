@@ -6,6 +6,16 @@ NDS spec: `badge`. Category: Feedback.
 
 Design guidance: https://www.design.gov.ng/components/badge/
 
+## Guidance
+
+- Use a badge to label a status or category, show a count, or show a filter people can remove.
+- Don't use a badge for sentences or messages. Use an alert, toast or banner.
+- Don't make a badge a button or link. Only dismissible badges, for filters, can be pressed.
+- Keep labels to one or two words in sentence case, and use one word per status everywhere.
+- Say the status in words. Never rely on colour alone.
+- Say what a numeric badge counts, in nearby text and in `countLabel`.
+- Name what the remove button removes: "Remove Lagos filter".
+
 ## Properties
 
 | Name | Type | Default | Description |

@@ -22,7 +22,8 @@ class FooterCompactExample extends StatelessWidget {
     ],
     legal: [
       NdsFooterLink(label: 'Privacy policy', onPressed: () {}),
-      NdsFooterLink(label: 'Cookie settings', onPressed: () {}),
+      // Cookie settings reopens the banner, so it is a button.
+      NdsFooterLink(label: 'Cookie settings', isButton: true, onPressed: () {}),
       NdsFooterLink(label: 'Accessibility statement', onPressed: () {}),
       NdsFooterLink(label: 'Terms of use', onPressed: () {}),
     ],

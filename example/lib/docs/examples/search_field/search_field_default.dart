@@ -23,8 +23,6 @@ class SearchFieldDefaultExample extends StatelessWidget {
           placeholder: 'Search publications',
           onSubmitted: (_) {},
         ),
-        const SizedBox(height: NdsSpacing.s300),
-        NdsSearchField(enabled: false, onSubmitted: (_) {}),
       ],
     ),
   );

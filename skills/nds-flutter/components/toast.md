@@ -8,16 +8,24 @@ Design guidance: https://www.design.gov.ng/components/toast/
 
 ## Guidance
 
-- Never put the only copy of important information in a toast: it disappears.
+- Use a toast to confirm something people just did, like "Changes saved", or a failed action they can retry.
+- Never put the only copy of important information in a toast. Keep reference numbers on the page, in an alert.
+- Don't use toasts for form errors. Use an error summary and field errors.
+- Say what happened in plain words: "Changes saved", not "Success!".
+- For errors, say what to do next. Don't show codes like "Error 500".
+- Show one toast at a time. Combine events that happen together into one message.
 
 ## Properties
 
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
-| `NdsToast.show` | `static` | – | `context`, `status`, `title`, `message`, `duration` (5 seconds). |
+| `NdsToast.show` | `static` | – | `context`, `status`, `title`, `message`, `duration`. One toast at a time, at the top right; full width at the top on phones. |
 | `status` | `NdsStatus` | info | Sets the icon and colour. |
 | `title` | `String?` | – | A few words. Leave it out for one line. |
 | `message` | `String` | – | One or two sentences. |
+| `duration` | `Duration` | 5 seconds | Info and success toasts close after it. Warnings and errors stay until dismissed. |
+| `closeLabel` | `String` | Close notification | Accessible name of the close button. |
+| `statusLabel` | `String?` | – | On `show`: the hidden status word read first, like "Error:". Defaults by status. |
 
 ## Showing a toast
 

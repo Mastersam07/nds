@@ -8,8 +8,12 @@ Design guidance: https://www.design.gov.ng/components/video-embed/
 
 ## Guidance
 
-- Caption speech, and offer a transcript.
-- Don't autoplay.
+- Use video for processes people need to see, short public addresses, or showing a place.
+- Don't use it for simple instructions, decoration or live streams. Think of data costs on slow connections.
+- Title it with what the video shows, not "Video 1". The title also names the player.
+- Caption speech, and offer a transcript when captions don't cover everything.
+- Load the player only when people press play. Don't autoplay.
+- Keep the description to one line.
 
 ## Properties
 
