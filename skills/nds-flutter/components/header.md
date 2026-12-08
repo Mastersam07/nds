@@ -1,0 +1,155 @@
+# Header
+
+The site masthead: lockup, optional search, primary navigation, an optional ReportGov button and the Naija Green brand rule.
+
+NDS spec: `header`. Category: Layout.
+
+Design guidance: https://www.design.gov.ng/components/header/
+
+## Guidance
+
+- Use one header on every screen, under the official banner.
+- Keep top-level sections to about five or six, with short labels.
+- Mark the section people are in with `current`.
+
+## Properties
+
+| Name | Type | Default | Description |
+| --- | --- | --- | --- |
+| `lockup` | `Widget` | – | Usually an `NdsLockup`. |
+| `navigation` | `List<NdsNavItem>` | – | `label`, `onPressed` or `links`, `current`, `subMenuType`, `subMenuHeading`. |
+| `onSearch` | `ValueChanged<String>?` | – | Shows search: a field on desktop, a button on phones. |
+| `onReportGov` | `VoidCallback?` | – | Shows the red ReportGov button. |
+| `tools` | `List<Widget>` | – | Extra controls, such as `NdsLanguageSwitcher`. |
+| `device` | `NdsDevice?` | – | Desktop or mobile layout. Null uses mobile on phones. |
+| `mobileMenu` | `NdsHeaderMobileMenu` | drillDown | drillDown or dropdown. |
+| `loading` | `bool` | false | Shows placeholders. |
+
+## Desktop
+
+Sections with links open a submenu: a list, or rich links with descriptions.
+
+```dart
+import 'package:example/docs/stand_ins.dart';
+import 'package:flutter/widgets.dart';
+import 'package:nds_flutter/nds_flutter.dart';
+
+class HeaderDesktopExample extends StatelessWidget {
+  const HeaderDesktopExample({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return NdsHeader(
+      device: .desktop,
+      lockup: NdsLockup(
+        type: .ministry,
+        name: 'Example Affairs',
+        coatOfArms: const ArmsStandIn(),
+        mobile: false,
+        onPressed: () {},
+      ),
+      onSearch: (query) {},
+      onReportGov: () {},
+      navigation: [
+        NdsNavItem(label: 'Home', onPressed: () {}),
+        NdsNavItem(
+          label: 'Services',
+          current: true,
+          links: [
+            NdsNavLink(label: 'Passports', onPressed: () {}),
+            NdsNavLink(label: 'Births and deaths', onPressed: () {}),
+            NdsNavLink(label: 'Fees and payments', onPressed: () {}),
+          ],
+        ),
+        NdsNavItem(
+          label: 'About us',
+          subMenuType: .rich,
+          subMenuHeading: 'Who we are',
+          links: [
+            NdsNavLink(label: 'Our mandate', description: 'What the law asks us to do.', onPressed: () {}),
+            NdsNavLink(label: 'Leadership', description: 'The people who run the ministry.', onPressed: () {}),
+          ],
+        ),
+        NdsNavItem(label: 'News', onPressed: () {}),
+        NdsNavItem(label: 'Contact', onPressed: () {}),
+      ],
+    );
+  }
+}
+```
+
+## Mobile
+
+Menu opens the navigation under the header; sections drill down to their links.
+
+```dart
+import 'package:example/docs/stand_ins.dart';
+import 'package:flutter/widgets.dart';
+import 'package:nds_flutter/nds_flutter.dart';
+
+class HeaderMobileExample extends StatelessWidget {
+  const HeaderMobileExample({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: 375,
+      child: NdsHeader(
+        device: .mobile,
+        mobileMenu: .drillDown,
+        lockup: NdsLockup(
+          type: .agency,
+          name: 'Example Records Agency',
+          coatOfArms: const ArmsStandIn(),
+          mobile: true,
+          onPressed: () {},
+        ),
+        onSearch: (query) {},
+        onReportGov: () {},
+        navigation: [
+          NdsNavItem(label: 'Home', current: true, onPressed: () {}),
+          NdsNavItem(
+            label: 'Services',
+            links: [
+              NdsNavLink(label: 'Register a business', onPressed: () {}),
+              NdsNavLink(label: 'File annual returns', onPressed: () {}),
+            ],
+          ),
+          NdsNavItem(label: 'Contact', onPressed: () {}),
+        ],
+      ),
+    );
+  }
+}
+```
+
+## Loading
+
+Grey placeholders while the identity and menu load.
+
+```dart
+import 'package:flutter/widgets.dart';
+import 'package:nds_flutter/nds_flutter.dart';
+
+class HeaderLoadingExample extends StatelessWidget {
+  const HeaderLoadingExample({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return NdsHeader(
+      device: .desktop,
+      loading: true,
+      lockup: const SizedBox.shrink(),
+      onSearch: (query) {},
+      onReportGov: () {},
+      navigation: const [
+        NdsNavItem(label: 'Home'),
+        NdsNavItem(label: 'Services'),
+        NdsNavItem(label: 'About us'),
+        NdsNavItem(label: 'News'),
+        NdsNavItem(label: 'Contact'),
+      ],
+    );
+  }
+}
+```
