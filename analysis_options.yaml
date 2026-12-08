@@ -1,0 +1,14 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  exclude:
+    - "**/*.g.dart"
+    - lib/src/foundation/nds_icons.dart
+    - build/**
+
+linter:
+  rules:
+    prefer_single_quotes: true
+    require_trailing_commas: false
+    always_declare_return_types: true
+    avoid_print: true

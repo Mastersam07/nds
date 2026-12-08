@@ -1,0 +1,25 @@
+name: nds_flutter
+description: >-
+  The Nigerian Design System (NDS) for Flutter. Tokens, theme and components
+  built on the widgets layer only, with no Material or Cupertino.
+version: 0.1.0
+homepage: https://mastersam07.github.io/nds/
+repository: https://github.com/mastersam07/nds
+issue_tracker: https://github.com/mastersam07/nds/issues
+publish_to: none
+
+environment:
+  sdk: ">=3.11.0 <4.0.0"
+  flutter: ">=3.27.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # Only for the opt-in package:nds_flutter/material.dart.
+  flutter_localizations:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
