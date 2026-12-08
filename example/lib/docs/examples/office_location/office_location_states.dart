@@ -9,16 +9,16 @@ class OfficeLocationStatesExample extends StatelessWidget {
   Widget build(BuildContext context) {
     const title = 'Map showing the Federal Secretariat, Abuja';
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: .stretch,
+      mainAxisSize: .min,
       children: [
         // Static: an image. The whole frame opens the directions.
-        NdsMapEmbed(title: title, state: NdsMapEmbedState.static, map: const MapStandIn(), onDirections: () {}),
+        NdsMapEmbed(title: title, state: .static, map: const MapStandIn(), onDirections: () {}),
         const SizedBox(height: NdsSpacing.s400),
-        NdsMapEmbed(title: title, state: NdsMapEmbedState.loading, onDirections: () {}),
+        NdsMapEmbed(title: title, state: .loading, onDirections: () {}),
         const SizedBox(height: NdsSpacing.s400),
         // The map failed or map cookies were declined.
-        NdsMapEmbed(title: title, state: NdsMapEmbedState.unavailable, onDirections: () {}),
+        NdsMapEmbed(title: title, state: .unavailable, onDirections: () {}),
       ],
     );
   }

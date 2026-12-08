@@ -12,13 +12,13 @@ class CardMediaExample extends StatelessWidget {
       decoration: const BoxDecoration(
         gradient: LinearGradient(
           colors: [NdsPalette.brand700, NdsPalette.brand300],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
+          begin: .topLeft,
+          end: .bottomRight,
         ),
       ),
     );
     return Column(
-      mainAxisSize: MainAxisSize.min,
+      mainAxisSize: .min,
       children: [
         NdsCard(
           media: photo,
@@ -34,7 +34,7 @@ class CardMediaExample extends StatelessWidget {
           child: NdsCard(
             media: photo,
             mediaAspectRatio: 16 / 9,
-            padding: NdsCardPadding.fullBleed,
+            padding: .fullBleed,
             title: 'Watch: applying online',
             body: 'A two-minute walkthrough of the form.',
             onPressed: () {},

@@ -8,7 +8,7 @@ class ModalDialogExample extends StatelessWidget {
   Widget build(BuildContext context) {
     return NdsButton(
       label: 'Withdraw application',
-      variant: NdsButtonVariant.secondary,
+      variant: .secondary,
       onPressed: () async {
         final withdraw = await showNdsModal<bool>(
           context: context,

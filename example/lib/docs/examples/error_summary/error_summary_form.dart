@@ -24,12 +24,7 @@ class _ErrorSummaryFormExampleState extends State<ErrorSummaryFormExample> {
     if (_nameError != null || _phoneError != null) {
       WidgetsBinding.instance.addPostFrameCallback((_) => _summaryFocus.requestFocus());
     } else {
-      NdsToast.show(
-        context,
-        status: NdsStatus.success,
-        title: 'Application sent',
-        message: 'Your reference is NDS-2026-0042.',
-      );
+      NdsToast.show(context, status: .success, title: 'Application sent', message: 'Your reference is NDS-2026-0042.');
     }
   }
 
@@ -52,8 +47,8 @@ class _ErrorSummaryFormExampleState extends State<ErrorSummaryFormExample> {
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 480),
       child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: .min,
+        crossAxisAlignment: .stretch,
         children: [
           if (errors.isNotEmpty) ...[
             NdsErrorSummary(errors: errors, focusNode: _summaryFocus),
@@ -71,7 +66,7 @@ class _ErrorSummaryFormExampleState extends State<ErrorSummaryFormExample> {
           const SizedBox(height: NdsSpacing.s300),
           NdsTextInput(
             label: 'Phone number',
-            type: NdsTextInputType.phone,
+            type: .phone,
             controller: _phone,
             focusNode: _phoneFocus,
             errorText: _phoneError,
@@ -81,7 +76,7 @@ class _ErrorSummaryFormExampleState extends State<ErrorSummaryFormExample> {
           ),
           const SizedBox(height: NdsSpacing.s300),
           Align(
-            alignment: AlignmentDirectional.centerStart,
+            alignment: .centerStart,
             child: NdsButton(label: 'Submit application', onPressed: _submit),
           ),
         ],

@@ -1,4 +1,3 @@
-
 import 'package:example/docs/docs.dart';
 import 'package:flutter/widgets.dart';
 import 'package:nds_flutter/nds_flutter.dart';
@@ -35,7 +34,7 @@ class _Playground extends StatelessWidget {
           lists[i % columns].add(cards[i]);
         }
         return Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: .start,
           children: [
             for (var col = 0; col < columns; col++) ...[
               if (col > 0) const SizedBox(width: NdsSpacing.s200),
@@ -66,15 +65,15 @@ class _Panel extends StatelessWidget {
     final theme = NdsTheme.of(context);
     final c = theme.colors;
     return Container(
-      width: double.infinity,
-      padding: EdgeInsets.all(theme.layout.cardPadding),
+      width: .infinity,
+      padding: .all(theme.layout.cardPadding),
       decoration: BoxDecoration(
         color: c.surfaceCanvas,
-        border: Border.all(color: c.borderSubtle),
-        borderRadius: const BorderRadius.all(Radius.circular(NdsRadius.r050)),
+        border: .all(color: c.borderSubtle),
+        borderRadius: const .all(.circular(NdsRadius.r050)),
       ),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+        crossAxisAlignment: .stretch,
         children: [
           if (caption != null) ...[
             Text(caption!.toUpperCase(), style: theme.typography.utilityOverline.copyWith(color: c.textSecondary)),
@@ -107,11 +106,11 @@ class _ApplyCardState extends State<_ApplyCard> {
       caption: 'Step 1 of 4',
       title: 'Apply for a passport',
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+        crossAxisAlignment: .stretch,
         children: [
           const NdsTextInput(label: 'Full name', required: true, initialValue: 'Adaeze Okafor'),
           const SizedBox(height: NdsSpacing.s300),
-          const NdsTextInput(label: 'Phone number', type: NdsTextInputType.phone, initialValue: '8031234567'),
+          const NdsTextInput(label: 'Phone number', type: .phone, initialValue: '8031234567'),
           const SizedBox(height: NdsSpacing.s300),
           NdsRadioGroup<String>(
             legend: 'Passport type',
@@ -147,9 +146,11 @@ class _ApplyCardState extends State<_ApplyCard> {
               NdsButton(
                 label: 'Continue',
                 trailingIcon: NdsIcons.arrowRight,
-                onPressed: _agree ? () => NdsToast.show(context, status: NdsStatus.success, message: 'Your details are saved.') : null,
+                onPressed: _agree
+                    ? () => NdsToast.show(context, status: .success, message: 'Your details are saved.')
+                    : null,
               ),
-              NdsButton(label: 'Save and come back later', variant: NdsButtonVariant.tertiary, onPressed: () {}),
+              NdsButton(label: 'Save and come back later', variant: .tertiary, onPressed: () {}),
             ],
           ),
         ],
@@ -168,15 +169,18 @@ class _StatusCard extends StatelessWidget {
       caption: 'Reference NDS-2026-0042',
       title: 'Your application',
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+        crossAxisAlignment: .stretch,
         children: [
-         Wrap(spacing: NdsSpacing.s100, children: [
-            NdsBadge(label: 'In review', variant: NdsBadgeVariant.info),
-            NdsBadge(label: 'Paid', variant: NdsBadgeVariant.success, icon: NdsIcons.success),
-          ]),
+          Wrap(
+            spacing: NdsSpacing.s100,
+            children: [
+              NdsBadge(label: 'In review', variant: .info),
+              NdsBadge(label: 'Paid', variant: .success, icon: NdsIcons.success),
+            ],
+          ),
           const SizedBox(height: NdsSpacing.s300),
           const NdsStepper(
-            layout: NdsStepperLayout.vertical,
+            layout: .vertical,
             currentStep: 2,
             steps: [
               NdsStep(label: 'Application received', description: '2 December'),
@@ -185,9 +189,12 @@ class _StatusCard extends StatelessWidget {
               NdsStep(label: 'Ready to collect'),
             ],
           ),
-          NdsLink(label: 'Change your appointment', size: NdsLinkSize.lg, onPressed: () {}),
+          NdsLink(label: 'Change your appointment', size: .lg, onPressed: () {}),
           const SizedBox(height: NdsSpacing.s100),
-          Text('We will text you when your passport is ready.', style: NdsTheme.of(context).typography.bodySmall.copyWith(color: c.textSecondary)),
+          Text(
+            'We will text you when your passport is ready.',
+            style: NdsTheme.of(context).typography.bodySmall.copyWith(color: c.textSecondary),
+          ),
         ],
       ),
     );
@@ -202,21 +209,21 @@ class _PaymentCard extends StatelessWidget {
     final theme = NdsTheme.of(context);
     final t = theme.typography;
     Widget row(String label, String value, {bool total = false}) => Padding(
-          padding: const EdgeInsets.symmetric(vertical: NdsSpacing.s100),
-          child: Row(
-            children: [
-              Expanded(child: Text(label, style: total ? t.bodyMediumEmphasized : t.bodyMedium)),
-              Text(
-                value,
-                style: (total ? t.titleMedium : t.bodyMedium).copyWith(fontFeatures: const [FontFeature.tabularFigures()]),
-              ),
-            ],
+      padding: const .symmetric(vertical: NdsSpacing.s100),
+      child: Row(
+        children: [
+          Expanded(child: Text(label, style: total ? t.bodyMediumEmphasized : t.bodyMedium)),
+          Text(
+            value,
+            style: (total ? t.titleMedium : t.bodyMedium).copyWith(fontFeatures: const [FontFeature.tabularFigures()]),
           ),
-        );
+        ],
+      ),
+    );
     return _Panel(
       title: 'Payment',
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+        crossAxisAlignment: .stretch,
         children: [
           row('Passport fee, 32 pages', '₦50,000'),
           row('Service charge', '₦1,500'),
@@ -224,14 +231,19 @@ class _PaymentCard extends StatelessWidget {
           row('Total', '₦51,500', total: true),
           const SizedBox(height: NdsSpacing.s200),
           const NdsAlert(
-            status: NdsStatus.success,
-            layout: NdsAlertLayout.compact,
+            status: .success,
+            layout: .compact,
             message: 'Paid by card on 2 December. We have emailed your receipt.',
           ),
           const SizedBox(height: NdsSpacing.s200),
           Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: NdsButton(label: 'Download receipt', leadingIcon: NdsIcons.download, variant: NdsButtonVariant.tertiary, onPressed: () {}),
+            alignment: .centerStart,
+            child: NdsButton(
+              label: 'Download receipt',
+              leadingIcon: NdsIcons.download,
+              variant: .tertiary,
+              onPressed: () {},
+            ),
           ),
         ],
       ),
@@ -247,12 +259,15 @@ class _NoticesCard extends StatelessWidget {
     return const _Panel(
       title: 'Notices',
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+        crossAxisAlignment: .stretch,
         children: [
-          NdsAlert(title: 'New offices in Kano and Enugu', message: 'Choose them when you book your capture appointment.'),
+          NdsAlert(
+            title: 'New offices in Kano and Enugu',
+            message: 'Choose them when you book your capture appointment.',
+          ),
           SizedBox(height: NdsSpacing.s200),
           NdsAlert(
-            status: NdsStatus.warning,
+            status: .warning,
             title: 'Bring your NIN slip',
             message: 'We cannot capture you without it. A photocopy is not enough.',
           ),
@@ -330,7 +345,7 @@ class _OfficesCardState extends State<_OfficesCard> {
     return _Panel(
       title: 'Find an office',
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+        crossAxisAlignment: .stretch,
         children: [
           NdsSearchField(placeholder: 'Search by state or town', onSubmitted: (_) {}),
           const SizedBox(height: NdsSpacing.s200),
@@ -346,7 +361,7 @@ class _OfficesCardState extends State<_OfficesCard> {
           ),
           const SizedBox(height: NdsSpacing.s200),
           NdsPagination(
-            type: NdsPaginationType.prevNext,
+            type: .prevNext,
             currentPage: _page,
             totalPages: 5,
             onPageChanged: (p) => setState(() => _page = p),
@@ -367,7 +382,10 @@ class _FaqCard extends StatelessWidget {
       child: NdsAccordionGroup(
         children: [
           NdsAccordion(title: 'Can someone collect it for me?', content: 'No. You must collect it in person.'),
-          NdsAccordion(title: 'What if I miss my appointment?', content: 'Book a new one online. There is no extra fee.'),
+          NdsAccordion(
+            title: 'What if I miss my appointment?',
+            content: 'Book a new one online. There is no extra fee.',
+          ),
         ],
       ),
     );

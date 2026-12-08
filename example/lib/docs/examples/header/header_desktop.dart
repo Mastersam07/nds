@@ -8,9 +8,9 @@ class HeaderDesktopExample extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return NdsHeader(
-      device: NdsDevice.desktop,
+      device: .desktop,
       lockup: NdsLockup(
-        type: NdsLockupType.ministry,
+        type: .ministry,
         name: 'Example Affairs',
         coatOfArms: const ArmsStandIn(),
         mobile: false,
@@ -31,7 +31,7 @@ class HeaderDesktopExample extends StatelessWidget {
         ),
         NdsNavItem(
           label: 'About us',
-          subMenuType: NdsSubMenuType.rich,
+          subMenuType: .rich,
           subMenuHeading: 'Who we are',
           links: [
             NdsNavLink(label: 'Our mandate', description: 'What the law asks us to do.', onPressed: () {}),

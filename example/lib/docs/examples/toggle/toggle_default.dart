@@ -17,7 +17,7 @@ class _ToggleDefaultExampleState extends State<ToggleDefaultExample> {
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 400),
       child: Column(
-        mainAxisSize: MainAxisSize.min,
+        mainAxisSize: .min,
         children: [
           NdsToggle(
             label: 'Email updates',

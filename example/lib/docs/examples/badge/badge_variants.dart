@@ -9,13 +9,13 @@ class BadgeVariantsExample extends StatelessWidget {
     return const Wrap(
       spacing: NdsSpacing.s100,
       runSpacing: NdsSpacing.s100,
-      alignment: WrapAlignment.center,
+      alignment: .center,
       children: [
         NdsBadge(label: 'Draft'),
-        NdsBadge(label: 'In review', variant: NdsBadgeVariant.info),
-        NdsBadge(label: 'Approved', variant: NdsBadgeVariant.success),
-        NdsBadge(label: 'Action needed', variant: NdsBadgeVariant.warning),
-        NdsBadge(label: 'Rejected', variant: NdsBadgeVariant.error),
+        NdsBadge(label: 'In review', variant: .info),
+        NdsBadge(label: 'Approved', variant: .success),
+        NdsBadge(label: 'Action needed', variant: .warning),
+        NdsBadge(label: 'Rejected', variant: .error),
       ],
     );
   }

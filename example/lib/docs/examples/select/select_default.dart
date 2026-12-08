@@ -32,8 +32,8 @@ class _SelectDefaultExampleState extends State<SelectDefaultExample> {
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 400),
       child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: .min,
+        crossAxisAlignment: .stretch,
         children: [
           NdsSelect<String>(
             label: 'State of residence',

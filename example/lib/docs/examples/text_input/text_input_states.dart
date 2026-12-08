@@ -9,13 +9,13 @@ class TextInputStatesExample extends StatelessWidget {
     return ConstrainedBox(
       constraints: BoxConstraints(maxWidth: 400),
       child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: .min,
+        crossAxisAlignment: .stretch,
         children: [
           NdsTextInput(
             label: 'National Identification Number (NIN)',
             initialValue: '1234',
-            type: NdsTextInputType.number,
+            type: .number,
             errorText: 'Enter your NIN as 11 digits',
           ),
           SizedBox(height: NdsSpacing.s300),

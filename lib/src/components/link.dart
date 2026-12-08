@@ -29,7 +29,7 @@ class NdsLink extends StatelessWidget {
     super.key,
     required this.label,
     required this.onPressed,
-    this.size = NdsLinkSize.md,
+    this.size = .md,
     this.standalone = false,
     this.visited = false,
     this.trailingIcon,
@@ -49,14 +49,11 @@ class NdsLink extends StatelessWidget {
   static TextStyle styleFor(NdsThemeData theme, NdsLinkSize size) {
     final t = theme.typography;
     final base = switch (size) {
-      NdsLinkSize.sm => t.utilityCaption,
-      NdsLinkSize.md => t.bodySmall,
-      NdsLinkSize.lg => t.bodyMedium,
+      .sm => t.utilityCaption,
+      .md => t.bodySmall,
+      .lg => t.bodyMedium,
     };
-    return theme.font(base.copyWith(fontWeight: FontWeight.w500)).copyWith(
-      decoration: TextDecoration.underline,
-      decorationThickness: 1,
-    );
+    return theme.font(base.copyWith(fontWeight: .w500)).copyWith(decoration: .underline, decorationThickness: 1);
   }
 
   @override
@@ -65,28 +62,29 @@ class NdsLink extends StatelessWidget {
     final c = theme.colors;
     final padding = !standalone
         ? EdgeInsets.zero
-        : EdgeInsets.symmetric(vertical: size == NdsLinkSize.sm ? NdsSpacing.s100 : NdsSpacing.s050);
+        : EdgeInsets.symmetric(vertical: size == .sm ? NdsSpacing.s100 : NdsSpacing.s050);
     return NdsPressable(
       onPressed: onPressed,
       isLink: true,
-      behavior: HitTestBehavior.translucent,
+      behavior: .translucent,
       builder: (context, s) {
-        final fg = color ??
+        final fg =
+            color ??
             (s.pressed
                 ? c.primary.pressed
                 : s.hovered
-                    ? c.primary.hover
-                    : visited
-                        ? c.textMuted
-                        : c.textLink);
+                ? c.primary.hover
+                : visited
+                ? c.textMuted
+                : c.textLink);
         final style = styleFor(theme, size).copyWith(color: fg, decorationColor: fg);
         return Padding(
           padding: padding,
           child: NdsFocusRing(
             visible: s.focusVisible,
-            borderRadius: const BorderRadius.all(Radius.circular(NdsRadius.r025)),
+            borderRadius: const .all(.circular(NdsRadius.r025)),
             child: Row(
-              mainAxisSize: MainAxisSize.min,
+              mainAxisSize: .min,
               children: [
                 Flexible(child: Text(label, style: style)),
                 if (trailingIcon != null) ...[
@@ -109,7 +107,7 @@ TextSpan ndsLinkSpan(
   BuildContext context, {
   required String text,
   required TapGestureRecognizer recognizer,
-  NdsLinkSize size = NdsLinkSize.lg,
+  NdsLinkSize size = .lg,
   Color? color,
 }) {
   final theme = NdsTheme.of(context);

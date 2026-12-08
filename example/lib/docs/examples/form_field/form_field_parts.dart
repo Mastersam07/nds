@@ -9,8 +9,8 @@ class FormFieldPartsExample extends StatelessWidget {
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 480),
       child: const Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: .stretch,
+        mainAxisSize: .min,
         children: [
           // Label, then hint, then the control. Every field component builds these for you.
           NdsTextInput(label: 'First name', hint: 'As it appears on your ID', initialValue: 'Ada'),

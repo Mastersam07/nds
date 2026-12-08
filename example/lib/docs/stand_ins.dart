@@ -17,10 +17,10 @@ class ArmsStandIn extends StatelessWidget {
       height: 56,
       decoration: BoxDecoration(
         color: c.surfaceMuted,
-        border: Border.all(color: c.borderStrong),
-        borderRadius: const BorderRadius.all(Radius.circular(NdsRadius.r050)),
+        border: .all(color: c.borderStrong),
+        borderRadius: const .all(.circular(NdsRadius.r050)),
       ),
-      alignment: Alignment.center,
+      alignment: .center,
       child: Text('Arms', style: NdsTheme.of(context).typography.labelSmall.copyWith(color: c.textSecondary)),
     );
   }
@@ -43,11 +43,11 @@ class LogoStandIn extends StatelessWidget {
       height: height,
       decoration: BoxDecoration(
         color: c.primary.subtle,
-        border: Border.all(color: c.primary.border),
-        shape: round ? BoxShape.circle : BoxShape.rectangle,
-        borderRadius: round ? null : const BorderRadius.all(Radius.circular(NdsRadius.r050)),
+        border: .all(color: c.primary.border),
+        shape: round ? .circle : .rectangle,
+        borderRadius: round ? null : const .all(.circular(NdsRadius.r050)),
       ),
-      alignment: Alignment.center,
+      alignment: .center,
       child: Text(label, style: NdsTheme.of(context).typography.labelSmall.copyWith(color: c.textLink)),
     );
   }
@@ -68,11 +68,11 @@ class PhotoStandIn extends StatelessWidget {
       decoration: const BoxDecoration(
         gradient: LinearGradient(
           colors: [NdsPalette.brand100, NdsPalette.brand300],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
+          begin: .topLeft,
+          end: .bottomRight,
         ),
       ),
-      alignment: Alignment.center,
+      alignment: .center,
       child: Text(initials, style: theme.typography.displaySmall.copyWith(color: NdsPalette.brand800)),
     );
   }
@@ -128,8 +128,8 @@ class PosterStandIn extends StatelessWidget {
       decoration: const BoxDecoration(
         gradient: LinearGradient(
           colors: [NdsPalette.brand800, NdsPalette.brand400],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
+          begin: .topLeft,
+          end: .bottomRight,
         ),
       ),
     );

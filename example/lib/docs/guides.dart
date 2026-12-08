@@ -4,7 +4,7 @@ import 'package:flutter/widgets.dart';
 
 const _theme = '''NdsApp(
   theme: NdsThemeData(
-    colors: NdsColors.naijaGreen,
+    colors: .naijaGreen,
     fontFamily: 'Inter',
   ),
   home: const HomePage(),
@@ -14,8 +14,8 @@ const _brand = '''// Published NDS scale: the default.
 NdsColors.naijaGreen
 
 // Derived scales for the Naija Red and Naija Yellow brand modes.
-NdsColors.naijaGreen.withBrand(NdsBrandScale.naijaRed)
-NdsColors.naijaGreen.withBrand(NdsBrandScale.fromSeed(const Color(0xFF0B5CAD)))''';
+NdsColors.naijaGreen.withBrand(.naijaRed)
+NdsColors.naijaGreen.withBrand(.fromSeed(const Color(0xFF0B5CAD)))''';
 
 const _fonts = '''// Bundled Inter with real weights, declared in pubspec.yaml:
 NdsThemeData(fontFamily: 'Inter')
@@ -27,11 +27,11 @@ const _device = '''// Follow the window (default): mobile below 768, tablet belo
 NdsApp(home: const HomePage())
 
 // Pin a device, for a kiosk or a fixed-size frame.
-NdsApp(device: NdsDevice.tablet, home: const HomePage())
+NdsApp(device: .tablet, home: const HomePage())
 
 // Read the current values anywhere.
 final layout = NdsTheme.of(context).layout;
-Padding(padding: EdgeInsets.symmetric(horizontal: layout.gridMargin));''';
+Padding(padding: .symmetric(horizontal: layout.gridMargin));''';
 
 const _material = '''import 'package:nds_flutter/material.dart';
 import 'package:nds_flutter/nds_flutter.dart';
@@ -56,36 +56,57 @@ final themingDoc = ComponentDoc(
   description:
       'One `NdsThemeData` holds the colour roles, type scale and layout. '
       'Components read it from `NdsTheme.of(context)`, so a change in one place restyles every screen.',
-  body: (context) => const DocProse(children: [
-    DocSection(title: 'The theme', children: [
-      DocParagraph('`NdsApp` installs the theme. Leave it out for the NDS defaults.'),
-      CodeBlock(code: _theme),
-    ]),
-    DocSection(title: 'Brand modes', children: [
-      DocParagraph(
-        'NDS names three brand modes: Naija Green, Naija Red and Naija Yellow. Only the green scale is published, '
-        'so the other two are derived on its ladder of lightness. `withBrand` moves the main action, links, '
-        'the focus ring and selected states onto a scale. It puts dark text on fills where white text would fail '
-        'contrast, as on Naija Yellow, and darkens links until they reach 4.5:1.',
+  body: (context) => const DocProse(
+    children: [
+      DocSection(
+        title: 'The theme',
+        children: [
+          DocParagraph('`NdsApp` installs the theme. Leave it out for the NDS defaults.'),
+          CodeBlock(code: _theme),
+        ],
       ),
-      CodeBlock(code: _brand),
-      DocParagraph('Status colours and the static Naija colours never change with the brand.'),
-    ]),
-    DocSection(title: 'Fonts', children: [
-      DocParagraph('NDS uses Inter when it is available and the system font otherwise. The package bundles no fonts.'),
-      CodeBlock(code: _fonts),
-    ]),
-    DocSection(title: 'Device and layout', children: [
-      DocParagraph(
-        'Display, headline and the larger title styles, grid columns, margins and gaps change at 768px and 1280px, '
-        'as the NDS CSS does.',
+      DocSection(
+        title: 'Brand modes',
+        children: [
+          DocParagraph(
+            'NDS names three brand modes: Naija Green, Naija Red and Naija Yellow. Only the green scale is published, '
+            'so the other two are derived on its ladder of lightness. `withBrand` moves the main action, links, '
+            'the focus ring and selected states onto a scale. It puts dark text on fills where white text would fail '
+            'contrast, as on Naija Yellow, and darkens links until they reach 4.5:1.',
+          ),
+          CodeBlock(code: _brand),
+          DocParagraph('Status colours and the static Naija colours never change with the brand.'),
+        ],
       ),
-      CodeBlock(code: _device),
-    ]),
-    DocSection(title: 'Try it', children: [
-      DocParagraph('Open Customise in the header. The editor restyles this whole site and exports the Dart for your app.'),
-    ]),
-  ]),
+      DocSection(
+        title: 'Fonts',
+        children: [
+          DocParagraph(
+            'NDS uses Inter when it is available and the system font otherwise. The package bundles no fonts.',
+          ),
+          CodeBlock(code: _fonts),
+        ],
+      ),
+      DocSection(
+        title: 'Device and layout',
+        children: [
+          DocParagraph(
+            'Display, headline and the larger title styles, grid columns, margins and gaps change at 768px and 1280px, '
+            'as the NDS CSS does.',
+          ),
+          CodeBlock(code: _device),
+        ],
+      ),
+      DocSection(
+        title: 'Try it',
+        children: [
+          DocParagraph(
+            'Open Customise in the header. The editor restyles this whole site and exports the Dart for your app.',
+          ),
+        ],
+      ),
+    ],
+  ),
 );
 
 final materialDoc = ComponentDoc(
@@ -98,28 +119,41 @@ final materialDoc = ComponentDoc(
     ComponentExample(
       id: 'material_interop',
       title: 'Material widgets on the NDS theme',
-      description: 'A Material `TextField`, `Switch`, `Slider` and `FilledButton` beside an `NdsButton`, all inside `NdsMaterial`.',
+      description:
+          'A Material `TextField`, `Switch`, `Slider` and `FilledButton` beside an `NdsButton`, all inside `NdsMaterial`.',
       minPreviewHeight: 320,
       builder: (_) => const MaterialInteropExample(),
     ),
   ],
-  body: (context) => const DocProse(children: [
-    DocSection(title: 'Opt in', children: [
-      DocParagraph('Also import `package:nds_flutter/material.dart` and wrap the app in `NdsMaterial`:'),
-      CodeBlock(code: _material),
-      DocParagraph(
-        '`NdsMaterial` derives a Material theme from the NDS theme: the colour scheme, the 29 text styles mapped to '
-        'Material\'s slots, fields with the NDS borders, 40px buttons with 4px corners, checkboxes, radios and switches '
-        'in the action colour, and no ink splash. It also adds the Material and Cupertino localizations and a '
-        'transparent `Material`, which widgets such as `TextField` and `Slider` need.',
+  body: (context) => const DocProse(
+    children: [
+      DocSection(
+        title: 'Opt in',
+        children: [
+          DocParagraph('Also import `package:nds_flutter/material.dart` and wrap the app in `NdsMaterial`:'),
+          CodeBlock(code: _material),
+          DocParagraph(
+            '`NdsMaterial` derives a Material theme from the NDS theme: the colour scheme, the 29 text styles mapped to '
+            'Material\'s slots, fields with the NDS borders, 40px buttons with 4px corners, checkboxes, radios and switches '
+            'in the action colour, and no ink splash. It also adds the Material and Cupertino localizations and a '
+            'transparent `Material`, which widgets such as `TextField` and `Slider` need.',
+          ),
+        ],
       ),
-    ]),
-    DocSection(title: 'Inside your own MaterialApp', children: [
-      DocParagraph('Keep your `MaterialApp`, theme it from NDS, and put an `NdsTheme` under it for the NDS widgets:'),
-      CodeBlock(code: _materialApp),
-      DocParagraph('`package:nds_flutter/material.dart` uses the Material and Cupertino libraries that ship in the Flutter SDK.'),
-    ]),
-  ]),
+      DocSection(
+        title: 'Inside your own MaterialApp',
+        children: [
+          DocParagraph(
+            'Keep your `MaterialApp`, theme it from NDS, and put an `NdsTheme` under it for the NDS widgets:',
+          ),
+          CodeBlock(code: _materialApp),
+          DocParagraph(
+            '`package:nds_flutter/material.dart` uses the Material and Cupertino libraries that ship in the Flutter SDK.',
+          ),
+        ],
+      ),
+    ],
+  ),
 );
 
 class DocProse extends StatelessWidget {
@@ -130,12 +164,9 @@ class DocProse extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+      crossAxisAlignment: .stretch,
       children: [
-        for (var i = 0; i < children.length; i++) ...[
-          if (i > 0) const SizedBox(height: 40),
-          children[i],
-        ],
+        for (var i = 0; i < children.length; i++) ...[if (i > 0) const SizedBox(height: 40), children[i]],
       ],
     );
   }

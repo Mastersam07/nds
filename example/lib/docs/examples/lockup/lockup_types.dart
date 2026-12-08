@@ -10,15 +10,15 @@ class LockupTypesExample extends StatelessWidget {
     // Pass the approved coat of arms and logos, for example Image.asset(...).
     const arms = ArmsStandIn();
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: .start,
+      mainAxisSize: .min,
       children: [
-        NdsLockup(type: NdsLockupType.ministry, name: 'Example Affairs', coatOfArms: arms, onPressed: () {}),
+        NdsLockup(type: .ministry, name: 'Example Affairs', coatOfArms: arms, onPressed: () {}),
         const SizedBox(height: NdsSpacing.s400),
-        NdsLockup(type: NdsLockupType.agency, name: 'Example Records Agency', coatOfArms: arms, onPressed: () {}),
+        NdsLockup(type: .agency, name: 'Example Records Agency', coatOfArms: arms, onPressed: () {}),
         const SizedBox(height: NdsSpacing.s400),
         NdsLockup(
-          type: NdsLockupType.logoWithName,
+          type: .logoWithName,
           name: 'Example Records Agency',
           coatOfArms: arms,
           logo: const LogoStandIn(label: 'Agency logo'),
@@ -26,14 +26,14 @@ class LockupTypesExample extends StatelessWidget {
         ),
         const SizedBox(height: NdsSpacing.s400),
         NdsLockup(
-          type: NdsLockupType.sealName,
+          type: .sealName,
           name: 'Example Standards Commission',
           seal: const LogoStandIn(label: 'Seal', width: 72, height: 72, round: true),
           onPressed: () {},
         ),
         const SizedBox(height: NdsSpacing.s400),
         NdsLockup(
-          type: NdsLockupType.governmentService,
+          type: .governmentService,
           name: 'Example Postal Service',
           logo: const LogoStandIn(label: 'Service logo', width: 90, height: 56),
           onPressed: () {},

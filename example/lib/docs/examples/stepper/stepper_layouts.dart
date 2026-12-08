@@ -13,14 +13,14 @@ class StepperLayoutsExample extends StatelessWidget {
       NdsStep(label: 'Review', description: 'Check your answers and submit.'),
     ];
     return const Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: .min,
+      crossAxisAlignment: .stretch,
       children: [
         NdsStepper(steps: steps, currentStep: 2),
         SizedBox(height: NdsSpacing.s600),
-        NdsStepper(steps: steps, currentStep: 1, layout: NdsStepperLayout.stacked),
+        NdsStepper(steps: steps, currentStep: 1, layout: .stacked),
         SizedBox(height: NdsSpacing.s600),
-        NdsStepper(steps: steps, currentStep: 2, layout: NdsStepperLayout.compact),
+        NdsStepper(steps: steps, currentStep: 2, layout: .compact),
       ],
     );
   }

@@ -17,7 +17,7 @@ class _CookieBannerLayerExampleState extends State<CookieBannerLayerExample> {
     return SizedBox(
       height: 400,
       child: NdsCookieBannerLayer(
-        placement: NdsCookieBannerPlacement.bottomLeft,
+        placement: .bottomLeft,
         banner: _decided
             ? null
             : NdsCookieBanner(
@@ -31,7 +31,7 @@ class _CookieBannerLayerExampleState extends State<CookieBannerLayerExample> {
             child: _decided
                 ? NdsButton(
                     label: 'Cookie settings',
-                    variant: NdsButtonVariant.tertiary,
+                    variant: .tertiary,
                     onPressed: () => setState(() => _decided = false),
                   )
                 : Text('The page', style: theme.typography.bodyMedium),

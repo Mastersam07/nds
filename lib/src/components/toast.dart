@@ -16,7 +16,7 @@ import '../foundation/tokens.dart';
 class NdsToast extends StatelessWidget {
   const NdsToast({
     super.key,
-    this.status = NdsStatus.info,
+    this.status = .info,
     this.title,
     required this.message,
     this.onClose,
@@ -32,7 +32,7 @@ class NdsToast extends StatelessWidget {
   /// Shows a toast from the nearest [NdsToastHost] (provided by [NdsApp]).
   static void show(
     BuildContext context, {
-    NdsStatus status = NdsStatus.info,
+    NdsStatus status = .info,
     String? title,
     required String message,
     Duration duration = const Duration(seconds: 5),
@@ -46,13 +46,13 @@ class NdsToast extends StatelessWidget {
     final c = theme.colors;
     final t = theme.typography;
     final Widget leading = switch (status) {
-      NdsStatus.error => const Padding(
-          padding: EdgeInsets.only(top: NdsSpacing.s050),
-          child: NdsErrorDisc(size: NdsIconSize.sm),
-        ),
-      NdsStatus.info => NdsIcon(NdsIcons.info, color: c.info.surface),
-      NdsStatus.success => NdsIcon(NdsIcons.success, color: c.success.surface),
-      NdsStatus.warning => NdsIcon(NdsIcons.warning, color: c.warning.surface),
+      .error => const Padding(
+        padding: .only(top: NdsSpacing.s050),
+        child: NdsErrorDisc(size: NdsIconSize.sm),
+      ),
+      .info => NdsIcon(NdsIcons.info, color: c.info.surface),
+      .success => NdsIcon(NdsIcons.success, color: c.success.surface),
+      .warning => NdsIcon(NdsIcons.warning, color: c.warning.surface),
     };
     return Semantics(
       container: true,
@@ -60,31 +60,41 @@ class NdsToast extends StatelessWidget {
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 400),
         child: Container(
-          padding: const EdgeInsets.symmetric(vertical: NdsSpacing.s300, horizontal: NdsSpacing.s150),
+          padding: const .symmetric(vertical: NdsSpacing.s300, horizontal: NdsSpacing.s150),
           decoration: BoxDecoration(
             color: c.surfaceCanvas,
-            borderRadius: const BorderRadius.all(Radius.circular(NdsRadius.r050)),
-            border: Border.all(color: c.borderSubtle),
+            borderRadius: const .all(.circular(NdsRadius.r050)),
+            border: .all(color: c.borderSubtle),
             boxShadow: [
-              BoxShadow(color: c.staticBlack.withValues(alpha: 0.02), offset: const Offset(0, 2), blurRadius: 4, spreadRadius: -1),
-              BoxShadow(color: c.staticBlack.withValues(alpha: 0.05), offset: const Offset(0, 5), blurRadius: 13, spreadRadius: -5),
+              BoxShadow(
+                color: c.staticBlack.withValues(alpha: 0.02),
+                offset: const Offset(0, 2),
+                blurRadius: 4,
+                spreadRadius: -1,
+              ),
+              BoxShadow(
+                color: c.staticBlack.withValues(alpha: 0.05),
+                offset: const Offset(0, 5),
+                blurRadius: 13,
+                spreadRadius: -5,
+              ),
             ],
           ),
           child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: .start,
             children: [
               SizedBox(
                 width: NdsSpacing.s300,
                 child: Padding(
                   padding: const EdgeInsetsDirectional.only(start: NdsSpacing.s025, top: NdsSpacing.s025),
-                  child: Align(alignment: AlignmentDirectional.topStart, child: leading),
+                  child: Align(alignment: .topStart, child: leading),
                 ),
               ),
               const SizedBox(width: NdsSpacing.s150),
               Expanded(
                 child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: .start,
+                  mainAxisSize: .min,
                   children: [
                     if (title != null) ...[
                       Text(title!, style: t.labelMedium.copyWith(color: c.textPrimary)),
@@ -102,15 +112,15 @@ class NdsToast extends StatelessWidget {
                   excludeChildSemantics: true,
                   builder: (context, s) => NdsFocusRing(
                     visible: s.focusVisible,
-                    borderRadius: const BorderRadius.all(Radius.circular(NdsRadius.r025)),
+                    borderRadius: const .all(.circular(NdsRadius.r025)),
                     child: Container(
                       width: NdsSpacing.s300,
                       height: NdsSpacing.s300,
                       decoration: BoxDecoration(
                         color: s.hovered ? c.surfaceMuted : null,
-                        borderRadius: const BorderRadius.all(Radius.circular(NdsRadius.r025)),
+                        borderRadius: const .all(.circular(NdsRadius.r025)),
                       ),
-                      alignment: Alignment.center,
+                      alignment: .center,
                       child: NdsIcon(NdsIcons.close, color: c.textPrimary),
                     ),
                   ),
@@ -156,7 +166,7 @@ class NdsToastHostState extends State<NdsToastHost> {
   int _next = 0;
 
   void show({
-    NdsStatus status = NdsStatus.info,
+    NdsStatus status = .info,
     String? title,
     required String message,
     Duration duration = const Duration(seconds: 5),
@@ -205,15 +215,15 @@ class NdsToastHostState extends State<NdsToastHost> {
           child: SafeArea(
             top: false,
             child: Padding(
-              padding: const EdgeInsets.all(NdsSpacing.s200),
+              padding: const .all(NdsSpacing.s200),
               child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: wide ? CrossAxisAlignment.end : CrossAxisAlignment.center,
+                mainAxisSize: .min,
+                crossAxisAlignment: wide ? .end : .center,
                 children: [
                   for (final e in _toasts)
                     Padding(
                       key: ValueKey(e.id),
-                      padding: const EdgeInsets.only(top: NdsSpacing.s100),
+                      padding: const .only(top: NdsSpacing.s100),
                       child: TweenAnimationBuilder<double>(
                         tween: Tween(begin: 0, end: 1),
                         duration: duration,

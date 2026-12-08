@@ -7,7 +7,7 @@ class ContactBlockCompactExample extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return NdsContactBlock(
-      type: NdsContactBlockType.compact,
+      type: .compact,
       items: [
         NdsContactItem.email('info@example.gov.ng', onPressed: () {}),
         NdsContactItem.phone([NdsContactLink(label: '0800 000 0000', onPressed: () {})]),

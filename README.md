@@ -46,7 +46,7 @@ class StartPage extends StatelessWidget {
     return SafeArea(
       child: NdsContainer(
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: .start,
           children: [
             Text('Renew your passport', style: theme.typography.headlineLarge),
             const SizedBox(height: NdsSpacing.s300),
@@ -100,10 +100,10 @@ NdsApp(
 ```dart
 NdsApp(
   theme: NdsThemeData(
-    colors: NdsColors.naijaGreen.withBrand(NdsBrandScale.naijaRed),
+    colors: NdsColors.naijaGreen.withBrand(.naijaRed),
     fontBuilder: (style) => GoogleFonts.inter(textStyle: style),
   ),
-  device: NdsDevice.tablet,
+  device: .tablet,
   home: const HomePage(),
 )
 ```

@@ -1,6 +1,5 @@
 import 'package:example/common/editor/editor_config.dart';
 import 'package:example/docs/docs.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:nds_flutter/nds_flutter.dart';
 
@@ -18,12 +17,8 @@ class CustomizerPanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MediaQuery(
-      data: MediaQuery.of(context).copyWith(textScaler: TextScaler.noScaling),
-      child: NdsTheme(
-        data: _chrome,
-        responsive: false,
-        child: const _Panel(),
-      ),
+      data: MediaQuery.of(context).copyWith(textScaler: .noScaling),
+      child: NdsTheme(data: _chrome, responsive: false, child: const _Panel()),
     );
   }
 }
@@ -53,7 +48,7 @@ class _PanelState extends State<_Panel> {
       return;
     }
     setState(() => _hexError = null);
-    editor.update(editor.config.copyWith(brand: BrandPreset.custom, customSeed: Color(0xFF000000 | value)));
+    editor.update(editor.config.copyWith(brand: .custom, customSeed: Color(0xFF000000 | value)));
   }
 
   @override
@@ -66,16 +61,16 @@ class _PanelState extends State<_Panel> {
     final edited = config.colors;
 
     Widget section(String title, List<Widget> children) => Padding(
-          padding: const EdgeInsets.only(bottom: NdsSpacing.s400),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(title.toUpperCase(), style: t.utilityOverline.copyWith(color: c.textSecondary)),
-              const SizedBox(height: NdsSpacing.s150),
-              ...children,
-            ],
-          ),
-        );
+      padding: const .only(bottom: NdsSpacing.s400),
+      child: Column(
+        crossAxisAlignment: .stretch,
+        children: [
+          Text(title.toUpperCase(), style: t.utilityOverline.copyWith(color: c.textSecondary)),
+          const SizedBox(height: NdsSpacing.s150),
+          ...children,
+        ],
+      ),
+    );
 
     return Container(
       decoration: BoxDecoration(
@@ -83,20 +78,22 @@ class _PanelState extends State<_Panel> {
         border: BorderDirectional(start: BorderSide(color: c.borderDefault)),
       ),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+        crossAxisAlignment: .stretch,
         children: [
           Container(
             height: 56,
             padding: const EdgeInsetsDirectional.only(start: NdsSpacing.s200, end: NdsSpacing.s100),
-            decoration: BoxDecoration(border: Border(bottom: BorderSide(color: c.borderDefault))),
+            decoration: BoxDecoration(
+              border: Border(bottom: BorderSide(color: c.borderDefault)),
+            ),
             child: Row(
               children: [
                 Expanded(child: Text('Customise', style: t.titleSmall)),
                 if (!config.isDefault)
                   NdsButton(
                     label: 'Reset',
-                    size: NdsButtonSize.sm,
-                    variant: NdsButtonVariant.tertiary,
+                    size: .sm,
+                    variant: .tertiary,
                     onPressed: () {
                       _hex.clear();
                       editor.update(const EditorConfig());
@@ -106,8 +103,8 @@ class _PanelState extends State<_Panel> {
                 NdsButton.icon(
                   icon: NdsIcons.close,
                   semanticLabel: 'Close the theme editor',
-                  variant: NdsButtonVariant.tertiary,
-                  size: NdsButtonSize.sm,
+                  variant: .tertiary,
+                  size: .sm,
                   onPressed: editor.close,
                 ),
               ],
@@ -115,7 +112,7 @@ class _PanelState extends State<_Panel> {
           ),
           Expanded(
             child: ListView(
-              padding: const EdgeInsets.all(NdsSpacing.s200),
+              padding: const .all(NdsSpacing.s200),
               children: [
                 section('Brand', [
                   NdsRadioGroup<BrandPreset>(
@@ -127,7 +124,7 @@ class _PanelState extends State<_Panel> {
                     value: config.brand,
                     onChanged: (b) => editor.update(config.copyWith(brand: b)),
                   ),
-                  if (config.brand == BrandPreset.custom) ...[
+                  if (config.brand == .custom) ...[
                     const SizedBox(height: NdsSpacing.s200),
                     NdsTextInput(
                       label: 'Hex colour',
@@ -137,7 +134,7 @@ class _PanelState extends State<_Panel> {
                       maxLength: 6,
                       placeholder: '0B5CAD',
                       errorText: _hexError,
-                      textInputAction: TextInputAction.done,
+                      textInputAction: .done,
                       onSubmitted: (v) => _applyHex(editor, v),
                       onChanged: (v) {
                         if (v.length == 6) _applyHex(editor, v);
@@ -159,7 +156,7 @@ class _PanelState extends State<_Panel> {
                   NdsRadioGroup<double>(
                     legend: 'Text size',
                     hint: 'Check every screen at 200% before release.',
-                    direction: Axis.horizontal,
+                    direction: .horizontal,
                     options: const [
                       NdsRadioOption(value: 1, label: '100%'),
                       NdsRadioOption(value: 1.3, label: '130%'),
@@ -174,12 +171,12 @@ class _PanelState extends State<_Panel> {
                   NdsRadioGroup<NdsDevice?>(
                     legend: 'Device',
                     hint: 'Pins the type scale and grid, and frames the page at that width.',
-                    direction: Axis.horizontal,
+                    direction: .horizontal,
                     options: const [
                       NdsRadioOption(value: null, label: 'Auto'),
-                      NdsRadioOption(value: NdsDevice.mobile, label: 'Mobile'),
-                      NdsRadioOption(value: NdsDevice.tablet, label: 'Tablet'),
-                      NdsRadioOption(value: NdsDevice.desktop, label: 'Desktop'),
+                      NdsRadioOption(value: .mobile, label: 'Mobile'),
+                      NdsRadioOption(value: .tablet, label: 'Tablet'),
+                      NdsRadioOption(value: .desktop, label: 'Desktop'),
                     ],
                     value: config.device,
                     onChanged: (d) => editor.update(config.copyWith(device: () => d)),
@@ -193,10 +190,25 @@ class _PanelState extends State<_Panel> {
                   ),
                 ]),
                 section('Contrast', [
-                  _ContrastRow(label: 'Label on the main action', fg: edited.primary.text, bg: edited.primary.base, min: 4.5),
-                  _ContrastRow(label: 'Main action on the page', fg: edited.primary.base, bg: edited.surfaceCanvas, min: 3),
+                  _ContrastRow(
+                    label: 'Label on the main action',
+                    fg: edited.primary.text,
+                    bg: edited.primary.base,
+                    min: 4.5,
+                  ),
+                  _ContrastRow(
+                    label: 'Main action on the page',
+                    fg: edited.primary.base,
+                    bg: edited.surfaceCanvas,
+                    min: 3,
+                  ),
                   _ContrastRow(label: 'Link on the page', fg: edited.textLink, bg: edited.surfaceCanvas, min: 4.5),
-                  _ContrastRow(label: 'Focus ring on the page', fg: edited.borderFocus, bg: edited.surfaceCanvas, min: 3),
+                  _ContrastRow(
+                    label: 'Focus ring on the page',
+                    fg: edited.borderFocus,
+                    bg: edited.surfaceCanvas,
+                    min: 3,
+                  ),
                   _ContrastRow(label: 'Current page number', fg: edited.brand900, bg: edited.primary.subtle, min: 4.5),
                 ]),
                 section('Export', [
@@ -227,13 +239,15 @@ class _ScaleStrip extends StatelessWidget {
     final theme = NdsTheme.of(context);
     const labels = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900', '950'];
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+      crossAxisAlignment: .stretch,
       children: [
         ClipRRect(
-          borderRadius: const BorderRadius.all(Radius.circular(NdsRadius.r050)),
+          borderRadius: const .all(.circular(NdsRadius.r050)),
           child: SizedBox(
             height: 32,
-            child: Row(children: [for (final c in scale.steps) Expanded(child: ColoredBox(color: c))]),
+            child: Row(
+              children: [for (final c in scale.steps) Expanded(child: ColoredBox(color: c))],
+            ),
           ),
         ),
         const SizedBox(height: NdsSpacing.s050),
@@ -243,7 +257,7 @@ class _ScaleStrip extends StatelessWidget {
               Expanded(
                 child: Text(
                   l,
-                  textAlign: TextAlign.center,
+                  textAlign: .center,
                   style: theme.typography.utilityCaption.copyWith(color: theme.colors.textSecondary, fontSize: 9),
                 ),
               ),
@@ -268,7 +282,7 @@ class _ContrastRow extends StatelessWidget {
     final ratio = ndsContrast(fg, bg);
     final pass = ratio >= min;
     return Padding(
-      padding: const EdgeInsets.only(bottom: NdsSpacing.s100),
+      padding: const .only(bottom: NdsSpacing.s100),
       child: Row(
         children: [
           Container(
@@ -276,20 +290,17 @@ class _ContrastRow extends StatelessWidget {
             height: 24,
             decoration: BoxDecoration(
               color: bg,
-              borderRadius: const BorderRadius.all(Radius.circular(NdsRadius.r050)),
-              border: Border.all(color: theme.colors.borderSubtle),
+              borderRadius: const .all(.circular(NdsRadius.r050)),
+              border: .all(color: theme.colors.borderSubtle),
             ),
-            alignment: Alignment.center,
+            alignment: .center,
             child: Text('Aa', style: theme.typography.labelSmall.copyWith(color: fg)),
           ),
           const SizedBox(width: NdsSpacing.s100),
           Expanded(child: Text(label, style: theme.typography.bodySmall)),
           Text('${ratio.toStringAsFixed(1)}:1', style: theme.typography.labelSmall),
           const SizedBox(width: NdsSpacing.s100),
-          NdsBadge(
-            label: pass ? 'Pass' : 'Fail',
-            variant: pass ? NdsBadgeVariant.success : NdsBadgeVariant.error,
-          ),
+          NdsBadge(label: pass ? 'Pass' : 'Fail', variant: pass ? .success : .error),
         ],
       ),
     );

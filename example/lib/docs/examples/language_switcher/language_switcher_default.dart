@@ -14,7 +14,7 @@ class _LanguageSwitcherDefaultExampleState extends State<LanguageSwitcherDefault
   @override
   Widget build(BuildContext context) {
     return Align(
-      alignment: Alignment.topRight,
+      alignment: .topRight,
       child: NdsLanguageSwitcher(
         current: _current,
         // English first, then the rest by their own names.

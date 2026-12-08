@@ -6,7 +6,11 @@ import 'package:example/docs/foundations.dart';
 import 'package:flutter/widgets.dart';
 import 'package:nds_flutter/nds_flutter.dart';
 
-final List<DocGroup> allGroups = [...foundationGroups, DocGroup(title: 'Components', pages: const []), ...componentGroups];
+final List<DocGroup> allGroups = [
+  ...foundationGroups,
+  DocGroup(title: 'Components', pages: const []),
+  ...componentGroups,
+];
 
 ComponentDoc? docForRoute(String? name) {
   final slug = (name == null || name == '/' || name.isEmpty) ? 'introduction' : name.replaceFirst('/', '');
@@ -23,8 +27,8 @@ Route<void> docsRoute(RouteSettings settings) {
   final doc = docForRoute(settings.name) ?? introductionDoc;
   return PageRouteBuilder<void>(
     settings: settings,
-    transitionDuration: Duration.zero,
-    reverseTransitionDuration: Duration.zero,
+    transitionDuration: .zero,
+    reverseTransitionDuration: .zero,
     maintainState: false,
     pageBuilder: (context, _, _) => AppShell(doc: doc),
   );
@@ -53,7 +57,7 @@ class _AppShellState extends State<AppShell> {
     final theme = NdsTheme.of(context);
     final c = theme.colors;
     final editor = EditorScope.of(context);
-    final wide = theme.layout.device == NdsDevice.desktop;
+    final wide = theme.layout.device == .desktop;
     final windowWidth = MediaQuery.sizeOf(context).width;
     final page = ComponentDocPage(key: ValueKey(widget.doc.slug), doc: widget.doc);
     final sidebar = _Sidebar(current: widget.doc.slug, onSelect: _go);
@@ -63,7 +67,8 @@ class _AppShellState extends State<AppShell> {
       child: Column(
         children: [
           const NdsBanner.siteWide(
-            message: 'An unofficial Flutter port of the Nigerian Design System. '
+            message:
+                'An unofficial Flutter port of the Nigerian Design System. '
                 'Not affiliated with the Federal Government of Nigeria.',
           ),
           _Header(
@@ -76,7 +81,7 @@ class _AppShellState extends State<AppShell> {
           Expanded(
             child: wide
                 ? Row(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    crossAxisAlignment: .stretch,
                     children: [
                       SizedBox(width: 272, child: sidebar),
                       Container(width: NdsBorderWidth.thin, color: c.borderDivider),
@@ -85,8 +90,13 @@ class _AppShellState extends State<AppShell> {
                   )
                 : Stack(
                     children: [
-                      Positioned.fill(child: ExcludeFocus(excluding: _menuOpen, child: page)),
-                      if (_menuOpen) Positioned.fill(child: ColoredBox(color: c.surfaceCanvas, child: sidebar)),
+                      Positioned.fill(
+                        child: ExcludeFocus(excluding: _menuOpen, child: page),
+                      ),
+                      if (_menuOpen)
+                        Positioned.fill(
+                          child: ColoredBox(color: c.surfaceCanvas, child: sidebar),
+                        ),
                     ],
                   ),
           ),
@@ -95,8 +105,8 @@ class _AppShellState extends State<AppShell> {
     );
 
     final frame = switch (editor.config.device) {
-      NdsDevice.mobile => 390.0,
-      NdsDevice.tablet => 834.0,
+      .mobile => 390.0,
+      .tablet => 834.0,
       _ => null,
     };
     if (frame != null) {
@@ -105,7 +115,12 @@ class _AppShellState extends State<AppShell> {
         child: Center(
           child: Container(
             width: frame,
-            decoration: BoxDecoration(border: BorderDirectional(start: BorderSide(color: c.borderDefault), end: BorderSide(color: c.borderDefault))),
+            decoration: BoxDecoration(
+              border: BorderDirectional(
+                start: BorderSide(color: c.borderDefault),
+                end: BorderSide(color: c.borderDefault),
+              ),
+            ),
             child: MediaQuery(
               data: MediaQuery.of(context).copyWith(size: Size(frame, MediaQuery.sizeOf(context).height)),
               child: site,
@@ -117,12 +132,14 @@ class _AppShellState extends State<AppShell> {
 
     final docked = windowWidth >= 700;
     return Row(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+      crossAxisAlignment: .stretch,
       children: [
         Expanded(
           child: Stack(
             children: [
-              Positioned.fill(child: ExcludeFocus(excluding: editor.open && !docked, child: site)),
+              Positioned.fill(
+                child: ExcludeFocus(excluding: editor.open && !docked, child: site),
+              ),
               if (editor.open && !docked) const Positioned.fill(child: CustomizerPanel()),
             ],
           ),
@@ -155,18 +172,20 @@ class _Header extends StatelessWidget {
     final t = theme.typography;
     return Container(
       height: theme.layout.navHeight,
-      padding: EdgeInsets.symmetric(horizontal: theme.layout.isMobile ? NdsSpacing.s200 : NdsSpacing.s400),
+      padding: .symmetric(horizontal: theme.layout.isMobile ? NdsSpacing.s200 : NdsSpacing.s400),
       decoration: BoxDecoration(
         color: c.surfaceCanvas,
-        border: Border(bottom: BorderSide(color: c.staticNaijaGreen, width: NdsSpacing.s050)),
+        border: Border(
+          bottom: BorderSide(color: c.staticNaijaGreen, width: NdsSpacing.s050),
+        ),
       ),
       child: Row(
         children: [
           Container(
             width: 32,
             height: 32,
-            decoration: BoxDecoration(color: c.staticNaijaGreen, borderRadius: const BorderRadius.all(Radius.circular(NdsRadius.r050))),
-            alignment: Alignment.center,
+            decoration: BoxDecoration(color: c.staticNaijaGreen, borderRadius: const .all(.circular(NdsRadius.r050))),
+            alignment: .center,
             child: NdsIcon(NdsIcons.shieldCheck, size: 20, color: c.textWhite),
           ),
           const SizedBox(width: NdsSpacing.s150),
@@ -174,25 +193,20 @@ class _Header extends StatelessWidget {
             child: Text(
               'Nigerian Design System',
               maxLines: 1,
-              overflow: TextOverflow.ellipsis,
+              overflow: .ellipsis,
               style: t.titleSmall.copyWith(color: c.textPrimary),
             ),
           ),
           const SizedBox(width: NdsSpacing.s100),
-          const NdsBadge(label: 'Flutter', variant: NdsBadgeVariant.success),
+          const NdsBadge(label: 'Flutter', variant: .success),
           const Spacer(),
-          NdsButton(
-            label: 'Customise',
-            size: NdsButtonSize.sm,
-            variant: editorOpen ? NdsButtonVariant.secondary : NdsButtonVariant.tertiary,
-            onPressed: onEditor,
-          ),
+          NdsButton(label: 'Customise', size: .sm, variant: editorOpen ? .secondary : .tertiary, onPressed: onEditor),
           const SizedBox(width: NdsSpacing.s100),
           if (showMenu)
             NdsButton(
               label: menuOpen ? 'Close' : 'Menu',
-              size: NdsButtonSize.sm,
-              variant: NdsButtonVariant.tertiary,
+              size: .sm,
+              variant: .tertiary,
               leadingIcon: menuOpen ? NdsIcons.close : NdsIcons.menu,
               onPressed: onMenu,
             ),
@@ -233,11 +247,11 @@ class _SidebarState extends State<_Sidebar> {
       label: 'Documentation',
       child: ListView(
         controller: _scroll,
-        padding: const EdgeInsets.symmetric(vertical: NdsSpacing.s300, horizontal: NdsSpacing.s200),
+        padding: const .symmetric(vertical: NdsSpacing.s300, horizontal: NdsSpacing.s200),
         children: [
           for (final group in allGroups) ...[
             Padding(
-              padding: const EdgeInsets.fromLTRB(NdsSpacing.s150, NdsSpacing.s200, NdsSpacing.s150, NdsSpacing.s100),
+              padding: const .fromLTRB(NdsSpacing.s150, NdsSpacing.s200, NdsSpacing.s150, NdsSpacing.s100),
               child: Text(
                 group.title.toUpperCase(),
                 style: (group.pages.isEmpty ? t.labelMediumEmphasized : t.utilityOverline).copyWith(
@@ -259,20 +273,21 @@ class _SidebarState extends State<_Sidebar> {
                     inset: true,
                     child: Container(
                       height: NdsSpacing.s500,
-                      padding: const EdgeInsets.symmetric(horizontal: NdsSpacing.s150),
-                      alignment: AlignmentDirectional.centerStart,
+                      padding: const .symmetric(horizontal: NdsSpacing.s150),
+                      alignment: .centerStart,
                       decoration: BoxDecoration(
                         color: selected
                             ? c.primary.subtle
                             : s.hovered
-                                ? c.surfaceMuted
-                                : null,
-                        borderRadius: const BorderRadius.all(Radius.circular(NdsRadius.r050)),
+                            ? c.surfaceMuted
+                            : null,
+                        borderRadius: const .all(.circular(NdsRadius.r050)),
                       ),
                       child: Text(
                         page.title,
-                        style: (selected ? t.labelMediumEmphasized : t.labelMediumRegular)
-                            .copyWith(color: selected ? c.brand900 : c.textPrimary),
+                        style: (selected ? t.labelMediumEmphasized : t.labelMediumRegular).copyWith(
+                          color: selected ? c.brand900 : c.textPrimary,
+                        ),
                       ),
                     ),
                   );

@@ -8,21 +8,22 @@ import 'typography.dart';
 class NdsThemeData {
   NdsThemeData({
     NdsColors? colors,
-    this.device = NdsDevice.mobile,
+    this.device = .mobile,
     this.fontFamily,
     this.fontFamilyFallback,
     this.fontBuilder,
     NdsTypography? typography,
     NdsLayout? layout,
-  })  : colors = colors ?? NdsColors.naijaGreen,
-        typography = typography ??
-            NdsTypography.forDevice(
-              device,
-              fontFamily: fontFamily,
-              fontFamilyFallback: fontFamilyFallback,
-              fontBuilder: fontBuilder,
-            ),
-        layout = layout ?? NdsLayout.forDevice(device);
+  }) : colors = colors ?? NdsColors.naijaGreen,
+       typography =
+           typography ??
+           NdsTypography.forDevice(
+             device,
+             fontFamily: fontFamily,
+             fontFamilyFallback: fontFamilyFallback,
+             fontBuilder: fontBuilder,
+           ),
+       layout = layout ?? NdsLayout.forDevice(device);
 
   final NdsColors colors;
   final NdsDevice device;
@@ -73,11 +74,11 @@ class NdsThemeData {
   }
 
   TextStyle get baseTextStyle => font(typography.bodyMedium).copyWith(
-        color: colors.textPrimary,
-        fontFamily: fontFamily,
-        fontFamilyFallback: fontFamilyFallback,
-        decoration: TextDecoration.none,
-      );
+    color: colors.textPrimary,
+    fontFamily: fontFamily,
+    fontFamilyFallback: fontFamilyFallback,
+    decoration: .none,
+  );
 }
 
 /// Provides [NdsThemeData] to descendants.
@@ -85,12 +86,7 @@ class NdsThemeData {
 /// With [responsive] on (the default) the device-dependent type scale and
 /// layout follow the width of the nearest [MediaQuery].
 class NdsTheme extends StatelessWidget {
-  const NdsTheme({
-    super.key,
-    required this.data,
-    this.responsive = true,
-    required this.child,
-  });
+  const NdsTheme({super.key, required this.data, this.responsive = true, required this.child});
 
   final NdsThemeData data;
   final bool responsive;
@@ -111,7 +107,7 @@ class NdsTheme extends StatelessWidget {
     var resolved = data;
     if (responsive) {
       final width = MediaQuery.maybeSizeOf(context)?.width;
-      if (width != null) resolved = data.forDevice(NdsDevice.fromWidth(width));
+      if (width != null) resolved = data.forDevice(.fromWidth(width));
     }
     return _NdsThemeScope(
       data: resolved,

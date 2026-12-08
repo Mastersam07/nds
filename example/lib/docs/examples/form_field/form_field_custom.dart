@@ -10,8 +10,8 @@ class FormFieldCustomExample extends StatelessWidget {
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 480),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: .stretch,
+        mainAxisSize: .min,
         children: [
           // NdsFieldLayout puts the parts around a control of your own.
           NdsFieldLayout(
@@ -21,10 +21,10 @@ class FormFieldCustomExample extends StatelessWidget {
               height: 120,
               decoration: BoxDecoration(
                 color: theme.colors.surfaceSubtle,
-                border: Border.all(color: theme.colors.borderStrong),
-                borderRadius: const BorderRadius.all(Radius.circular(NdsRadius.r050)),
+                border: .all(color: theme.colors.borderStrong),
+                borderRadius: const .all(.circular(NdsRadius.r050)),
               ),
-              alignment: Alignment.center,
+              alignment: .center,
               child: Text('Your control', style: theme.typography.bodySmall),
             ),
           ),

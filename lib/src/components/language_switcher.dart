@@ -1,4 +1,3 @@
-import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import '../foundation/icon.dart';
@@ -92,16 +91,13 @@ class _NdsLanguageSwitcherState extends State<NdsLanguageSwitcher> {
         visible: s.focusVisible,
         child: NdsAnimatedBox(
           constraints: BoxConstraints(minHeight: mobile ? 44 : NdsSpacing.s250 + NdsSpacing.s100),
-          padding: EdgeInsets.symmetric(
-            horizontal: mobile ? NdsSpacing.s150 : NdsSpacing.s100,
-            vertical: NdsSpacing.s050,
-          ),
+          padding: .symmetric(horizontal: mobile ? NdsSpacing.s150 : NdsSpacing.s100, vertical: NdsSpacing.s050),
           decoration: BoxDecoration(
             color: _open || s.hovered || s.focusVisible ? c.surfaceContainer : c.surfaceContainer.withValues(alpha: 0),
-            borderRadius: const BorderRadius.all(Radius.circular(NdsRadius.r050)),
+            borderRadius: const .all(.circular(NdsRadius.r050)),
           ),
           child: Row(
-            mainAxisSize: MainAxisSize.min,
+            mainAxisSize: .min,
             children: [
               NdsIcon(NdsIcons.globe, size: NdsIconSize.sm, color: enabled ? c.textPrimary : c.textDisabled),
               const SizedBox(width: NdsSpacing.s075),
@@ -110,7 +106,7 @@ class _NdsLanguageSwitcherState extends State<NdsLanguageSwitcher> {
                 locale: Locale(current.code),
                 style: t.labelMedium.copyWith(
                   color: enabled ? c.textPrimary : c.textDisabled,
-                  decoration: s.hovered ? TextDecoration.underline : null,
+                  decoration: s.hovered ? .underline : null,
                   decorationColor: c.textPrimary,
                 ),
               ),
@@ -160,27 +156,27 @@ class _LanguageMenu extends StatelessWidget {
     return FocusTraversalGroup(
       child: Shortcuts(
         shortcuts: const {
-          SingleActivator(LogicalKeyboardKey.arrowDown): NextFocusIntent(),
-          SingleActivator(LogicalKeyboardKey.arrowUp): PreviousFocusIntent(),
+          SingleActivator(.arrowDown): NextFocusIntent(),
+          SingleActivator(.arrowUp): PreviousFocusIntent(),
         },
         child: Container(
           width: NdsSpacing.s100 * 30,
           decoration: BoxDecoration(
             color: c.surfaceCanvas,
-            border: Border.all(color: c.borderDefault),
-            borderRadius: const BorderRadius.all(Radius.circular(NdsRadius.r050)),
+            border: .all(color: c.borderDefault),
+            borderRadius: const .all(.circular(NdsRadius.r050)),
           ),
-          clipBehavior: Clip.antiAlias,
+          clipBehavior: .antiAlias,
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: .stretch,
+            mainAxisSize: .min,
             children: [
               if (header != null)
                 Container(
                   height: NdsSpacing.s500,
                   color: c.surfaceMuted,
-                  padding: const EdgeInsets.symmetric(horizontal: NdsSpacing.s150),
-                  alignment: AlignmentDirectional.centerStart,
+                  padding: const .symmetric(horizontal: NdsSpacing.s150),
+                  alignment: .centerStart,
                   child: Text(header!, style: t.bodyMedium.copyWith(color: c.textPrimary)),
                 ),
               for (var i = 0; i < languages.length; i++)
@@ -196,11 +192,11 @@ class _LanguageMenu extends StatelessWidget {
                     return NdsFocusRing(
                       visible: s.focusVisible,
                       inset: true,
-                      borderRadius: BorderRadius.zero,
+                      borderRadius: .zero,
                       child: Container(
                         height: NdsSpacing.s500,
                         color: s.hovered && !chosen ? c.surfaceMuted : null,
-                        padding: const EdgeInsets.symmetric(horizontal: NdsSpacing.s150),
+                        padding: const .symmetric(horizontal: NdsSpacing.s150),
                         child: Row(
                           children: [
                             Expanded(
@@ -208,7 +204,7 @@ class _LanguageMenu extends StatelessWidget {
                                 languages[i].name,
                                 locale: Locale(languages[i].code),
                                 maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
+                                overflow: .ellipsis,
                                 style: (chosen ? t.bodyMediumEmphasized : t.bodyMedium).copyWith(color: c.textPrimary),
                               ),
                             ),

@@ -18,10 +18,10 @@ class CardDefaultExample extends StatelessWidget {
           NdsCard(
             title: 'Renew your passport',
             body: 'Apply online if your passport expires within a year.',
-            actions: [NdsButton(label: 'Start now', size: NdsButtonSize.sm, onPressed: () {})],
+            actions: [NdsButton(label: 'Start now', size: .sm, onPressed: () {})],
           ),
           NdsCard(
-            size: NdsCardSize.large,
+            size: .large,
             title: 'Annual report 2025',
             body: 'How we spent our budget and what we delivered.',
             onPressed: () {},

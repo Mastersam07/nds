@@ -8,18 +8,18 @@ class FooterCompactExample extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return NdsFooter(
-      layout: NdsFooterLayout.compact,
+      layout: .compact,
       prefix: 'Federal Ministry of',
       name: 'Example Affairs',
       copyright: '© 2026 Federal Ministry of Example Affairs',
       logo: const ArmsStandIn(),
       onHome: () {},
       social: [
-        NdsSocialLink(platform: NdsSocialPlatform.facebook, onPressed: () {}),
-        NdsSocialLink(platform: NdsSocialPlatform.x, onPressed: () {}),
-        NdsSocialLink(platform: NdsSocialPlatform.instagram, onPressed: () {}),
-        NdsSocialLink(platform: NdsSocialPlatform.linkedin, onPressed: () {}),
-        NdsSocialLink(platform: NdsSocialPlatform.youtube, onPressed: () {}),
+        NdsSocialLink(platform: .facebook, onPressed: () {}),
+        NdsSocialLink(platform: .x, onPressed: () {}),
+        NdsSocialLink(platform: .instagram, onPressed: () {}),
+        NdsSocialLink(platform: .linkedin, onPressed: () {}),
+        NdsSocialLink(platform: .youtube, onPressed: () {}),
       ],
       legal: [
         NdsFooterLink(label: 'Privacy policy', onPressed: () {}),

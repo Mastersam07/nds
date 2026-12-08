@@ -23,8 +23,8 @@ enum NdsAlertLayout {
 class NdsAlert extends StatelessWidget {
   const NdsAlert({
     super.key,
-    this.status = NdsStatus.info,
-    this.layout = NdsAlertLayout.standard,
+    this.status = .info,
+    this.layout = .standard,
     this.title,
     this.message,
     this.reference,
@@ -50,16 +50,19 @@ class NdsAlert extends StatelessWidget {
     final c = theme.colors;
     final t = theme.typography;
     final sc = c.status(status);
-    final compact = layout == NdsAlertLayout.compact;
+    final compact = layout == .compact;
     final gap = compact ? NdsSpacing.s050 : NdsSpacing.s100;
     final children = <Widget>[
       if (title != null)
-        Semantics(header: true, child: Text(title!, style: t.bodyMediumEmphasized.copyWith(color: c.textPrimary))),
+        Semantics(
+          header: true,
+          child: Text(title!, style: t.bodyMediumEmphasized.copyWith(color: c.textPrimary)),
+        ),
       if (message != null) Text(message!, style: t.bodySmall.copyWith(color: c.textPrimary)),
       if (reference != null) Text(reference!, style: t.titleMedium.copyWith(color: c.textPrimary)),
       if (links.isNotEmpty)
         Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: .start,
           children: [
             for (var i = 0; i < links.length; i++) ...[
               if (i > 0) const SizedBox(height: NdsSpacing.s050),
@@ -69,20 +72,23 @@ class NdsAlert extends StatelessWidget {
         ),
       if (action != null) action!,
     ];
-    final urgent = status == NdsStatus.error || status == NdsStatus.warning;
+    final urgent = status == .error || status == .warning;
     return Semantics(
       container: true,
       liveRegion: urgent,
       child: ClipRRect(
-        borderRadius: const BorderRadius.all(Radius.circular(NdsRadius.r050)),
+        borderRadius: const .all(.circular(NdsRadius.r050)),
         child: IntrinsicHeight(
           child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
+            crossAxisAlignment: .stretch,
             children: [
-              SizedBox(width: NdsSpacing.s100, child: ColoredBox(color: sc.surface)),
+              SizedBox(
+                width: NdsSpacing.s100,
+                child: ColoredBox(color: sc.surface),
+              ),
               Expanded(
                 child: Container(
-                  padding: EdgeInsets.all(compact ? NdsSpacing.s100 : NdsSpacing.s200),
+                  padding: .all(compact ? NdsSpacing.s100 : NdsSpacing.s200),
                   decoration: BoxDecoration(
                     color: sc.background,
                     border: BorderDirectional(
@@ -92,13 +98,10 @@ class NdsAlert extends StatelessWidget {
                     ),
                   ),
                   child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: .start,
+                    mainAxisSize: .min,
                     children: [
-                      for (var i = 0; i < children.length; i++) ...[
-                        if (i > 0) SizedBox(height: gap),
-                        children[i],
-                      ],
+                      for (var i = 0; i < children.length; i++) ...[if (i > 0) SizedBox(height: gap), children[i]],
                     ],
                   ),
                 ),
@@ -124,15 +127,11 @@ enum NdsBadgeVariant { neutral, info, success, warning, error }
 ///
 /// Design guidance: https://www.design.gov.ng/components/badge/
 class NdsBadge extends StatelessWidget {
-  const NdsBadge({
-    super.key,
-    required String this.label,
-    this.variant = NdsBadgeVariant.neutral,
-    this.icon,
-  })  : count = null,
-        countLabel = null,
-        onRemove = null,
-        removeLabel = null;
+  const NdsBadge({super.key, required String this.label, this.variant = .neutral, this.icon})
+    : count = null,
+      countLabel = null,
+      onRemove = null,
+      removeLabel = null;
 
   /// Removes a filter. [removeLabel] names the action, such as
   /// "Remove Lagos filter".
@@ -141,21 +140,17 @@ class NdsBadge extends StatelessWidget {
     required String this.label,
     required VoidCallback this.onRemove,
     required String this.removeLabel,
-    this.variant = NdsBadgeVariant.neutral,
-  })  : icon = null,
-        count = null,
-        countLabel = null;
+    this.variant = .neutral,
+  }) : icon = null,
+       count = null,
+       countLabel = null;
 
   /// A number. [countLabel] says what it counts, for screen readers.
-  const NdsBadge.numeric({
-    super.key,
-    required int this.count,
-    required String this.countLabel,
-    this.variant = NdsBadgeVariant.neutral,
-  })  : label = null,
-        icon = null,
-        onRemove = null,
-        removeLabel = null;
+  const NdsBadge.numeric({super.key, required int this.count, required String this.countLabel, this.variant = .neutral})
+    : label = null,
+      icon = null,
+      onRemove = null,
+      removeLabel = null;
 
   final String? label;
   final NdsBadgeVariant variant;
@@ -170,31 +165,37 @@ class NdsBadge extends StatelessWidget {
     final theme = NdsTheme.of(context);
     final c = theme.colors;
     final (Color bg, Color border, Color fg) = switch (variant) {
-      NdsBadgeVariant.neutral => (c.tertiary.base, c.tertiary.border, c.textSecondary),
-      NdsBadgeVariant.info => (c.info.background, c.info.border, c.info.surface),
-      NdsBadgeVariant.success => (c.success.background, c.success.border, c.success.surface),
-      NdsBadgeVariant.warning => (c.warning.background, c.warning.border, c.warning.surface),
-      NdsBadgeVariant.error => (c.error.background, c.error.border, c.error.surface),
+      .neutral => (c.tertiary.base, c.tertiary.border, c.textSecondary),
+      .info => (c.info.background, c.info.border, c.info.surface),
+      .success => (c.success.background, c.success.border, c.success.surface),
+      .warning => (c.warning.background, c.warning.border, c.warning.surface),
+      .error => (c.error.background, c.error.border, c.error.surface),
     };
     final style = theme.typography.labelSmall.copyWith(color: fg);
     final EdgeInsetsGeometry padding;
     if (count != null) {
-      padding = const EdgeInsets.all(NdsSpacing.s050);
+      padding = const .all(NdsSpacing.s050);
     } else if (onRemove != null) {
       padding = const EdgeInsetsDirectional.only(start: NdsSpacing.s100, end: NdsSpacing.s050);
     } else if (icon != null) {
-      padding = const EdgeInsetsDirectional.fromSTEB(NdsSpacing.s050, NdsSpacing.s050, NdsSpacing.s100, NdsSpacing.s050);
+      padding = const .fromSTEB(NdsSpacing.s050, NdsSpacing.s050, NdsSpacing.s100, NdsSpacing.s050);
     } else {
-      padding = const EdgeInsets.symmetric(horizontal: NdsSpacing.s100, vertical: NdsSpacing.s050);
+      padding = const .symmetric(horizontal: NdsSpacing.s100, vertical: NdsSpacing.s050);
     }
     final content = Row(
-      mainAxisSize: MainAxisSize.min,
+      mainAxisSize: .min,
       children: [
         if (icon != null) ...[NdsIcon(icon!, size: NdsIconSize.sm, color: fg), const SizedBox(width: NdsSpacing.s025)],
         if (count != null)
-          Semantics(label: '$count $countLabel', excludeSemantics: true, child: Text('$count', style: style))
+          Semantics(
+            label: '$count $countLabel',
+            excludeSemantics: true,
+            child: Text('$count', style: style),
+          )
         else
-          Flexible(child: Text(label!, style: style, maxLines: 1, overflow: TextOverflow.ellipsis)),
+          Flexible(
+            child: Text(label!, style: style, maxLines: 1, overflow: .ellipsis),
+          ),
         if (onRemove != null) ...[
           const SizedBox(width: NdsSpacing.s050),
           NdsPressable(
@@ -203,10 +204,12 @@ class NdsBadge extends StatelessWidget {
             excludeChildSemantics: true,
             builder: (context, s) => NdsFocusRing(
               visible: s.focusVisible,
-              borderRadius: const BorderRadius.all(Radius.circular(NdsRadius.r025)),
+              borderRadius: const .all(.circular(NdsRadius.r025)),
               child: SizedBox.square(
                 dimension: NdsSpacing.s300,
-                child: Center(child: NdsIcon(NdsIcons.close, size: NdsIconSize.sm, color: fg)),
+                child: Center(
+                  child: NdsIcon(NdsIcons.close, size: NdsIconSize.sm, color: fg),
+                ),
               ),
             ),
           ),
@@ -218,8 +221,8 @@ class NdsBadge extends StatelessWidget {
       padding: onRemove != null ? (padding as EdgeInsetsDirectional).copyWith(top: 0, bottom: 0) : padding,
       decoration: BoxDecoration(
         color: bg,
-        borderRadius: const BorderRadius.all(Radius.circular(NdsRadius.r050)),
-        border: Border.all(color: border),
+        borderRadius: const .all(.circular(NdsRadius.r050)),
+        border: .all(color: border),
       ),
       child: content,
     );
@@ -239,22 +242,22 @@ class NdsBanner extends StatelessWidget {
     this.onLink,
     this.onDismiss,
     this.dismissLabel = 'Dismiss announcement',
-  })  : type = NdsBannerType.siteWide,
-        knowText = 'How you know',
-        onKnow = null,
-        officialText = '';
+  }) : type = NdsBannerType.siteWide,
+       knowText = 'How you know',
+       onKnow = null,
+       officialText = '';
 
   const NdsBanner.official({
     super.key,
     this.officialText = 'An official website of the Federal Republic of Nigeria',
     this.knowText = 'How you know',
     this.onKnow,
-  })  : type = NdsBannerType.official,
-        message = null,
-        linkText = null,
-        onLink = null,
-        onDismiss = null,
-        dismissLabel = '';
+  }) : type = NdsBannerType.official,
+       message = null,
+       linkText = null,
+       onLink = null,
+       onDismiss = null,
+       dismissLabel = '';
 
   final NdsBannerType type;
   final String? message;
@@ -273,17 +276,14 @@ class NdsBanner extends StatelessWidget {
     final t = theme.typography;
     final wide = theme.layout.isWide;
 
-    if (type == NdsBannerType.official) {
+    if (type == .official) {
       final style = (wide ? t.labelMedium : t.labelSmall).copyWith(color: c.textPrimary);
       return Container(
-        width: double.infinity,
+        width: .infinity,
         color: c.surfaceContainer,
-        padding: EdgeInsets.symmetric(
-          vertical: NdsSpacing.s100,
-          horizontal: wide ? NdsSpacing.s500 : NdsSpacing.s200,
-        ),
+        padding: .symmetric(vertical: NdsSpacing.s100, horizontal: wide ? NdsSpacing.s500 : NdsSpacing.s200),
         child: Wrap(
-          crossAxisAlignment: WrapCrossAlignment.center,
+          crossAxisAlignment: .center,
           spacing: NdsSpacing.s100,
           runSpacing: NdsSpacing.s050,
           children: [
@@ -295,12 +295,12 @@ class NdsBanner extends StatelessWidget {
                 isLink: true,
                 builder: (context, s) => NdsFocusRing(
                   visible: s.focusVisible,
-                  borderRadius: const BorderRadius.all(Radius.circular(NdsRadius.r025)),
+                  borderRadius: const .all(.circular(NdsRadius.r025)),
                   child: Text(
                     knowText,
                     style: style.copyWith(
                       color: c.primary.base,
-                      decoration: TextDecoration.underline,
+                      decoration: .underline,
                       decorationColor: c.primary.base,
                     ),
                   ),
@@ -316,17 +316,17 @@ class NdsBanner extends StatelessWidget {
     return Semantics(
       container: true,
       child: Container(
-        width: double.infinity,
+        width: .infinity,
         color: c.staticNaijaGreen,
         padding: wide
-            ? const EdgeInsets.symmetric(vertical: NdsSpacing.s075, horizontal: NdsSpacing.s200)
-            : const EdgeInsetsDirectional.fromSTEB(NdsSpacing.s200, NdsSpacing.s150, NdsSpacing.s100, NdsSpacing.s150),
+            ? const .symmetric(vertical: NdsSpacing.s075, horizontal: NdsSpacing.s200)
+            : const .fromSTEB(NdsSpacing.s200, NdsSpacing.s150, NdsSpacing.s100, NdsSpacing.s150),
         child: Row(
-          crossAxisAlignment: CrossAxisAlignment.center,
+          crossAxisAlignment: .center,
           children: [
             Expanded(
               child: Wrap(
-                crossAxisAlignment: WrapCrossAlignment.center,
+                crossAxisAlignment: .center,
                 spacing: NdsSpacing.s100,
                 runSpacing: NdsSpacing.s025,
                 children: [
@@ -339,11 +339,11 @@ class NdsBanner extends StatelessWidget {
                         visible: s.focusVisible,
                         color: white,
                         gapColor: c.staticNaijaGreen,
-                        borderRadius: const BorderRadius.all(Radius.circular(NdsRadius.r025)),
+                        borderRadius: const .all(.circular(NdsRadius.r025)),
                         child: Text(
                           linkText!,
                           style: messageStyle.copyWith(
-                            decoration: TextDecoration.underline,
+                            decoration: .underline,
                             decorationColor: white,
                             decorationThickness: s.hovered ? 2 : 1,
                           ),
@@ -363,15 +363,15 @@ class NdsBanner extends StatelessWidget {
                   visible: s.focusVisible,
                   color: white,
                   gapColor: c.staticNaijaGreen,
-                  borderRadius: const BorderRadius.all(Radius.circular(NdsRadius.r025)),
+                  borderRadius: const .all(.circular(NdsRadius.r025)),
                   child: Container(
                     width: NdsSpacing.s400,
                     height: NdsSpacing.s400,
                     decoration: BoxDecoration(
                       color: s.hovered ? white.withValues(alpha: 0.12) : null,
-                      borderRadius: const BorderRadius.all(Radius.circular(NdsRadius.r025)),
+                      borderRadius: const .all(.circular(NdsRadius.r025)),
                     ),
-                    alignment: Alignment.center,
+                    alignment: .center,
                     child: NdsIcon(NdsIcons.close, size: NdsSpacing.s300, color: white),
                   ),
                 ),

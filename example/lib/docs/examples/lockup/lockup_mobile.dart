@@ -8,7 +8,7 @@ class LockupMobileExample extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return NdsLockup(
-      type: NdsLockupType.ministry,
+      type: .ministry,
       name: 'Example Affairs and Long Names',
       coatOfArms: const ArmsStandIn(),
       mobile: true,

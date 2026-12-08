@@ -16,11 +16,11 @@ class _BadgeTypesExampleState extends State<BadgeTypesExample> {
     return Wrap(
       spacing: NdsSpacing.s100,
       runSpacing: NdsSpacing.s100,
-      crossAxisAlignment: WrapCrossAlignment.center,
-      alignment: WrapAlignment.center,
+      crossAxisAlignment: .center,
+      alignment: .center,
       children: [
-        NdsBadge(label: 'Verified', variant: NdsBadgeVariant.success, icon: NdsIcons.success),
-        const NdsBadge.numeric(count: 12, countLabel: 'unread messages', variant: NdsBadgeVariant.info),
+        NdsBadge(label: 'Verified', variant: .success, icon: NdsIcons.success),
+        const NdsBadge.numeric(count: 12, countLabel: 'unread messages', variant: .info),
         for (final f in _filters)
           NdsBadge.dismissible(
             label: f,

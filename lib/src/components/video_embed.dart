@@ -58,9 +58,9 @@ class NdsVideoEmbed extends StatelessWidget {
     final media =
         player ??
         Stack(
-          fit: StackFit.expand,
+          fit: .expand,
           children: [
-            if (poster != null) FittedBox(fit: BoxFit.cover, clipBehavior: Clip.hardEdge, child: poster),
+            if (poster != null) FittedBox(fit: .cover, clipBehavior: .hardEdge, child: poster),
             if (onPlay != null)
               Center(
                 child: Semantics(
@@ -68,7 +68,7 @@ class NdsVideoEmbed extends StatelessWidget {
                   excludeSemantics: true,
                   button: true,
                   onTap: onPlay,
-                  child: NdsButton(label: playLabel, variant: NdsButtonVariant.secondary, onPressed: onPlay),
+                  child: NdsButton(label: playLabel, variant: .secondary, onPressed: onPlay),
                 ),
               ),
           ],
@@ -78,13 +78,13 @@ class NdsVideoEmbed extends StatelessWidget {
       child: Container(
         decoration: BoxDecoration(
           color: c.surfaceCanvas,
-          border: Border.all(color: c.borderSubtle),
-          borderRadius: const BorderRadius.all(Radius.circular(NdsRadius.r050)),
+          border: .all(color: c.borderSubtle),
+          borderRadius: const .all(.circular(NdsRadius.r050)),
         ),
-        clipBehavior: Clip.antiAlias,
+        clipBehavior: .antiAlias,
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: .stretch,
+          mainAxisSize: .min,
           children: [
             AspectRatio(
               aspectRatio: 16 / 9,
@@ -94,10 +94,10 @@ class NdsVideoEmbed extends StatelessWidget {
               ),
             ),
             Padding(
-              padding: const EdgeInsets.all(NdsSpacing.s200),
+              padding: const .all(NdsSpacing.s200),
               child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: .start,
+                mainAxisSize: .min,
                 children: [
                   Text(title, style: t.titleSmall.copyWith(color: c.textPrimary)),
                   if (description != null) ...[

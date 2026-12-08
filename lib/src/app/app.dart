@@ -41,13 +41,13 @@ class NdsApp extends StatelessWidget {
     this.builder,
     this.device,
     this.debugShowCheckedModeBanner = true,
-  })  : home = null,
-        routes = const {},
-        initialRoute = null,
-        onGenerateRoute = null,
-        onUnknownRoute = null,
-        navigatorKey = null,
-        navigatorObservers = const [];
+  }) : home = null,
+       routes = const {},
+       initialRoute = null,
+       onGenerateRoute = null,
+       onUnknownRoute = null,
+       navigatorKey = null,
+       navigatorObservers = const [];
 
   static final NdsThemeData _defaultTheme = NdsThemeData();
 
@@ -79,9 +79,7 @@ class NdsApp extends StatelessWidget {
       responsive: pinned == null,
       child: ScrollConfiguration(
         behavior: const NdsScrollBehavior(),
-        child: NdsToastHost(
-          child: builder?.call(context, child) ?? child ?? const SizedBox.shrink(),
-        ),
+        child: NdsToastHost(child: builder?.call(context, child) ?? child ?? const SizedBox.shrink()),
       ),
     );
   }
@@ -132,7 +130,7 @@ class NdsScrollBehavior extends ScrollBehavior {
 
   @override
   Widget buildOverscrollIndicator(BuildContext context, Widget child, ScrollableDetails details) {
-    if (getPlatform(context) == TargetPlatform.android) {
+    if (getPlatform(context) == .android) {
       return StretchingOverscrollIndicator(axisDirection: details.direction, child: child);
     }
     return child;
@@ -140,22 +138,15 @@ class NdsScrollBehavior extends ScrollBehavior {
 
   @override
   Widget buildScrollbar(BuildContext context, Widget child, ScrollableDetails details) {
-    switch (getPlatform(context)) {
-      case TargetPlatform.linux:
-      case TargetPlatform.macOS:
-      case TargetPlatform.windows:
-        final colors = NdsTheme.of(context).colors;
-        return RawScrollbar(
-          controller: details.controller,
-          thumbColor: colors.textMuted,
-          radius: const Radius.circular(NdsRadius.r050),
-          thickness: NdsSpacing.s075,
-          child: child,
-        );
-      case TargetPlatform.android:
-      case TargetPlatform.fuchsia:
-      case TargetPlatform.iOS:
-        return child;
-    }
+    return switch (getPlatform(context)) {
+      .linux || .macOS || .windows => RawScrollbar(
+        controller: details.controller,
+        thumbColor: NdsTheme.of(context).colors.textMuted,
+        radius: const .circular(NdsRadius.r050),
+        thickness: NdsSpacing.s075,
+        child: child,
+      ),
+      .android || .fuchsia || .iOS => child,
+    };
   }
 }

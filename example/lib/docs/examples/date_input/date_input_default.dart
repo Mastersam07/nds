@@ -16,8 +16,8 @@ class _DateInputDefaultExampleState extends State<DateInputDefaultExample> {
   Widget build(BuildContext context) {
     final invalid = _touched && _parts.date == null;
     return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: .min,
+      crossAxisAlignment: .start,
       children: [
         NdsDateInput(
           legend: 'What is your date of birth?',

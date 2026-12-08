@@ -9,13 +9,13 @@ class ButtonVariantsExample extends StatelessWidget {
     return Wrap(
       spacing: NdsSpacing.s200,
       runSpacing: NdsSpacing.s200,
-      alignment: WrapAlignment.center,
+      alignment: .center,
       children: [
         NdsButton(label: 'Continue', onPressed: () {}),
-        NdsButton(label: 'Learn more', variant: NdsButtonVariant.secondary, onPressed: () {}),
-        NdsButton(label: 'Save draft', variant: NdsButtonVariant.tertiary, onPressed: () {}),
-        NdsButton(label: 'Cancel', variant: NdsButtonVariant.outline, onPressed: () {}),
-        NdsButton(label: 'Report to ReportGov', variant: NdsButtonVariant.special, onPressed: () {}),
+        NdsButton(label: 'Learn more', variant: .secondary, onPressed: () {}),
+        NdsButton(label: 'Save draft', variant: .tertiary, onPressed: () {}),
+        NdsButton(label: 'Cancel', variant: .outline, onPressed: () {}),
+        NdsButton(label: 'Report to ReportGov', variant: .special, onPressed: () {}),
       ],
     );
   }

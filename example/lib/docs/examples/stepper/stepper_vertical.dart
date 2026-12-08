@@ -7,7 +7,7 @@ class StepperVerticalExample extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const NdsStepper(
-      layout: NdsStepperLayout.vertical,
+      layout: .vertical,
       semanticLabel: 'How it works',
       steps: [
         NdsStep(label: 'Apply online', description: 'Fill in the form and pay the fee.'),

@@ -9,9 +9,9 @@ class ButtonSizesExample extends StatelessWidget {
     return Wrap(
       spacing: NdsSpacing.s200,
       runSpacing: NdsSpacing.s200,
-      crossAxisAlignment: WrapCrossAlignment.center,
+      crossAxisAlignment: .center,
       children: [
-        NdsButton(label: 'Small', size: NdsButtonSize.sm, onPressed: () {}),
+        NdsButton(label: 'Small', size: .sm, onPressed: () {}),
         NdsButton(label: 'Medium', onPressed: () {}),
       ],
     );

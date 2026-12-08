@@ -2,7 +2,6 @@ import 'package:flutter/widgets.dart';
 
 import '../forms/search_field.dart';
 import '../foundation/interaction.dart';
-import '../foundation/layout.dart';
 import '../foundation/nds_icons.dart';
 import '../foundation/theme.dart';
 import '../foundation/tokens.dart';
@@ -50,7 +49,7 @@ class NdsPersonCard extends StatelessWidget {
     final c = theme.colors;
     final t = theme.typography;
     final m = mobile ?? theme.layout.isMobile;
-    const radius = BorderRadius.all(Radius.circular(NdsRadius.r050));
+    const radius = BorderRadius.all(.circular(NdsRadius.r050));
 
     return NdsPressable(
       onPressed: onPressed,
@@ -61,18 +60,18 @@ class NdsPersonCard extends StatelessWidget {
         final nameText = Text(
           name,
           maxLines: 2,
-          overflow: TextOverflow.ellipsis,
+          overflow: .ellipsis,
           style: theme
-              .font((m ? t.titleMedium : t.titleSmall).copyWith(fontWeight: FontWeight.w600))
+              .font((m ? t.titleMedium : t.titleSmall).copyWith(fontWeight: .w600))
               .copyWith(
                 color: c.textPrimary,
-                decoration: s.hovered ? TextDecoration.underline : null,
+                decoration: s.hovered ? .underline : null,
                 decorationColor: c.textPrimary,
               ),
         );
         final header = Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: .start,
+          mainAxisSize: .min,
           children: [
             if (badgeLabel != null) ...[NdsBadge(label: badgeLabel!), const SizedBox(height: NdsSpacing.s100)],
             nameText,
@@ -81,16 +80,16 @@ class NdsPersonCard extends StatelessWidget {
         final roleText = Text(
           role,
           maxLines: 3,
-          overflow: TextOverflow.ellipsis,
+          overflow: .ellipsis,
           style: t.bodySmall.copyWith(color: c.textSecondary),
         );
         final picture = AspectRatio(
           aspectRatio: 1,
           child: ClipRRect(
-            borderRadius: m ? BorderRadius.zero : radius,
+            borderRadius: m ? .zero : radius,
             child: ColoredBox(
               color: c.surfaceMuted,
-              child: photo == null ? null : FittedBox(fit: BoxFit.cover, clipBehavior: Clip.hardEdge, child: photo),
+              child: photo == null ? null : FittedBox(fit: .cover, clipBehavior: .hardEdge, child: photo),
             ),
           ),
         );
@@ -100,15 +99,15 @@ class NdsPersonCard extends StatelessWidget {
             borderRadius: radius,
             child: IntrinsicHeight(
               child: Row(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
+                crossAxisAlignment: .stretch,
                 children: [
                   Expanded(child: picture),
                   Expanded(
                     child: Padding(
-                      padding: const EdgeInsets.all(NdsSpacing.s200),
+                      padding: const .all(NdsSpacing.s200),
                       child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        crossAxisAlignment: .start,
+                        mainAxisAlignment: .spaceBetween,
                         children: [
                           header,
                           const SizedBox(height: NdsSpacing.s100),
@@ -123,8 +122,8 @@ class NdsPersonCard extends StatelessWidget {
           );
         } else {
           body = Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: .stretch,
+            mainAxisSize: .min,
             children: [
               picture,
               const SizedBox(height: NdsSpacing.s200),
@@ -159,7 +158,7 @@ class NdsMeetTheLeadership extends StatefulWidget {
     super.key,
     required this.title,
     required this.people,
-    this.view = NdsLeadershipView.preview,
+    this.view = .preview,
     this.lead,
     this.onViewAll,
     this.viewAllLabel = 'View all',
@@ -192,7 +191,7 @@ class _NdsMeetTheLeadershipState extends State<NdsMeetTheLeadership> {
   String _query = '';
 
   List<NdsPersonCard> get _visible {
-    if (widget.view == NdsLeadershipView.preview) return widget.people.take(4).toList();
+    if (widget.view == .preview) return widget.people.take(4).toList();
     final q = _query.trim().toLowerCase();
     if (q.isEmpty) return widget.people;
     return widget.people.where((p) => p.name.toLowerCase().contains(q) || p.role.toLowerCase().contains(q)).toList();
@@ -205,17 +204,17 @@ class _NdsMeetTheLeadershipState extends State<NdsMeetTheLeadership> {
     final t = theme.typography;
     final layout = theme.layout;
     final wide = layout.isWide;
-    final preview = widget.view == NdsLeadershipView.preview;
+    final preview = widget.view == .preview;
     final columns = switch (layout.device) {
-      NdsDevice.mobile => 1,
-      NdsDevice.tablet => preview ? 2 : 3,
-      NdsDevice.desktop => preview ? 4 : 5,
+      .mobile => 1,
+      .tablet => preview ? 2 : 3,
+      .desktop => preview ? 4 : 5,
     };
     final people = _visible;
 
     final intro = Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: .start,
+      mainAxisSize: .min,
       children: [
         Semantics(
           header: true,
@@ -238,7 +237,7 @@ class _NdsMeetTheLeadershipState extends State<NdsMeetTheLeadership> {
             onPressed: widget.onViewAll,
           )
         : SizedBox(
-            width: wide ? 360 : double.infinity,
+            width: wide ? 360 : .infinity,
             child: NdsSearchField(
               label: widget.searchLabel,
               placeholder: widget.searchLabel,
@@ -247,10 +246,10 @@ class _NdsMeetTheLeadershipState extends State<NdsMeetTheLeadership> {
             ),
           );
     final header = Padding(
-      padding: const EdgeInsets.symmetric(vertical: NdsSpacing.s200),
+      padding: const .symmetric(vertical: NdsSpacing.s200),
       child: wide
           ? Row(
-              crossAxisAlignment: CrossAxisAlignment.end,
+              crossAxisAlignment: .end,
               children: [
                 Expanded(child: intro),
                 const SizedBox(width: NdsSpacing.s300),
@@ -258,8 +257,8 @@ class _NdsMeetTheLeadershipState extends State<NdsMeetTheLeadership> {
               ],
             )
           : Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: .stretch,
+              mainAxisSize: .min,
               children: [
                 intro,
                 const SizedBox(height: NdsSpacing.s300),
@@ -274,7 +273,7 @@ class _NdsMeetTheLeadershipState extends State<NdsMeetTheLeadership> {
       if (i > 0) rows.add(SizedBox(height: gap));
       rows.add(
         Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: .start,
           children: [
             for (var j = 0; j < columns; j++) ...[
               if (j > 0) SizedBox(width: gap),
@@ -290,8 +289,8 @@ class _NdsMeetTheLeadershipState extends State<NdsMeetTheLeadership> {
         : null;
 
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: .stretch,
+      mainAxisSize: .min,
       children: [
         header,
         SizedBox(height: wide ? NdsSpacing.s400 - NdsSpacing.s200 : NdsSpacing.s300 - NdsSpacing.s200),
@@ -299,14 +298,14 @@ class _NdsMeetTheLeadershipState extends State<NdsMeetTheLeadership> {
           Semantics(liveRegion: true, label: status, child: const SizedBox.shrink()),
         if (people.isEmpty)
           Padding(
-            padding: const EdgeInsets.symmetric(vertical: NdsSpacing.s400),
+            padding: const .symmetric(vertical: NdsSpacing.s400),
             child: Semantics(
               liveRegion: true,
               child: Column(
                 children: [
                   Text(
                     status ?? '',
-                    textAlign: TextAlign.center,
+                    textAlign: .center,
                     style: t.titleLarge.copyWith(color: c.textPrimary),
                   ),
                   const SizedBox(height: NdsSpacing.s100),
@@ -314,7 +313,7 @@ class _NdsMeetTheLeadershipState extends State<NdsMeetTheLeadership> {
                     constraints: const BoxConstraints(maxWidth: 384),
                     child: Text(
                       widget.emptyHint,
-                      textAlign: TextAlign.center,
+                      textAlign: .center,
                       style: t.bodyMedium.copyWith(color: c.textSecondary),
                     ),
                   ),

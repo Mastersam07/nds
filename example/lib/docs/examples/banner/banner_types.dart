@@ -14,7 +14,7 @@ class _BannerTypesExampleState extends State<BannerTypesExample> {
   @override
   Widget build(BuildContext context) {
     return Column(
-      mainAxisSize: MainAxisSize.min,
+      mainAxisSize: .min,
       children: [
         NdsBanner.official(onKnow: () {}),
         const SizedBox(height: NdsSpacing.s200),
@@ -28,7 +28,7 @@ class _BannerTypesExampleState extends State<BannerTypesExample> {
         else
           NdsButton(
             label: 'Show announcement again',
-            variant: NdsButtonVariant.tertiary,
+            variant: .tertiary,
             onPressed: () => setState(() => _showAnnouncement = true),
           ),
       ],

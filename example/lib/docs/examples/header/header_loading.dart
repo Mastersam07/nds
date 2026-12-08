@@ -7,7 +7,7 @@ class HeaderLoadingExample extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return NdsHeader(
-      device: NdsDevice.desktop,
+      device: .desktop,
       loading: true,
       lockup: const SizedBox.shrink(),
       onSearch: (query) {},

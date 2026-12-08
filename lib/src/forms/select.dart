@@ -81,28 +81,28 @@ class _NdsOptionMenuState<T> extends State<NdsOptionMenu<T>> {
     final listHeight = math.min(options.length * _row, 6 * _row + _row / 2);
 
     return Container(
-      margin: const EdgeInsets.only(top: NdsSpacing.s100),
+      margin: const .only(top: NdsSpacing.s100),
       decoration: BoxDecoration(
         color: c.surfaceCanvas,
-        borderRadius: const BorderRadius.all(Radius.circular(NdsRadius.r050)),
-        border: Border.all(color: c.borderStrong),
+        borderRadius: const .all(.circular(NdsRadius.r050)),
+        border: .all(color: c.borderStrong),
       ),
-      clipBehavior: Clip.antiAlias,
+      clipBehavior: .antiAlias,
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: .stretch,
+        mainAxisSize: .min,
         children: [
           if (widget.header != null)
             Container(
               height: _row,
               color: c.surfaceMuted,
-              padding: const EdgeInsets.symmetric(horizontal: NdsSpacing.s150),
-              alignment: AlignmentDirectional.centerStart,
+              padding: const .symmetric(horizontal: NdsSpacing.s150),
+              alignment: .centerStart,
               child: Text(widget.header!, style: t.bodyMedium.copyWith(color: c.textPrimary)),
             ),
           if (options.isEmpty && widget.emptyText != null)
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: NdsSpacing.s150, vertical: NdsSpacing.s150),
+              padding: const .symmetric(horizontal: NdsSpacing.s150, vertical: NdsSpacing.s150),
               child: Semantics(
                 liveRegion: true,
                 child: Text(widget.emptyText!, style: t.bodyMedium.copyWith(color: c.textSecondary)),
@@ -113,7 +113,7 @@ class _NdsOptionMenuState<T> extends State<NdsOptionMenu<T>> {
               height: listHeight,
               child: ListView.builder(
                 controller: _scroll,
-                padding: EdgeInsets.zero,
+                padding: .zero,
                 itemExtent: _row,
                 itemCount: options.length,
                 itemBuilder: (context, i) {
@@ -127,19 +127,22 @@ class _NdsOptionMenuState<T> extends State<NdsOptionMenu<T>> {
                     excludeChildSemantics: true,
                     builder: (context, s) => Container(
                       color: focused || (s.hovered && !chosen) ? c.surfaceContainer : null,
-                      padding: const EdgeInsets.symmetric(horizontal: NdsSpacing.s150),
+                      padding: const .symmetric(horizontal: NdsSpacing.s150),
                       child: Row(
                         children: [
                           Expanded(
                             child: Text(
                               o.label,
                               maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
+                              overflow: .ellipsis,
                               style: (chosen ? t.bodyMediumEmphasized : t.bodyMedium).copyWith(color: c.textPrimary),
                             ),
                           ),
                           const SizedBox(width: NdsSpacing.s150),
-                          if (chosen) NdsIcon(NdsIcons.check, color: c.primary.base) else const SizedBox(width: NdsIconSize.md),
+                          if (chosen)
+                            NdsIcon(NdsIcons.check, color: c.primary.base)
+                          else
+                            const SizedBox(width: NdsIconSize.md),
                         ],
                       ),
                     ),
@@ -213,38 +216,35 @@ class _NdsSelectState<T> extends State<NdsSelect<T>> {
   }
 
   KeyEventResult _onKey(FocusNode node, KeyEvent event) {
-    if (event is! KeyDownEvent && event is! KeyRepeatEvent) return KeyEventResult.ignored;
+    if (event is! KeyDownEvent && event is! KeyRepeatEvent) return .ignored;
     final key = event.logicalKey;
     final count = widget.options.length;
     if (!_open) {
-      if (key == LogicalKeyboardKey.arrowDown ||
-          key == LogicalKeyboardKey.arrowUp ||
-          key == LogicalKeyboardKey.enter ||
-          key == LogicalKeyboardKey.space) {
+      if (key == .arrowDown || key == .arrowUp || key == .enter || key == .space) {
         _setOpen(true);
-        return KeyEventResult.handled;
+        return .handled;
       }
-      return KeyEventResult.ignored;
+      return .ignored;
     }
-    if (key == LogicalKeyboardKey.escape || key == LogicalKeyboardKey.tab) {
+    if (key == .escape || key == .tab) {
       _setOpen(false);
-      return key == LogicalKeyboardKey.tab ? KeyEventResult.ignored : KeyEventResult.handled;
+      return key == .tab ? .ignored : .handled;
     }
-    if (count == 0) return KeyEventResult.handled;
-    if (key == LogicalKeyboardKey.arrowDown) {
+    if (count == 0) return .handled;
+    if (key == .arrowDown) {
       setState(() => _highlight = (_highlight + 1).clamp(0, count - 1).toInt());
-    } else if (key == LogicalKeyboardKey.arrowUp) {
+    } else if (key == .arrowUp) {
       setState(() => _highlight = (_highlight - 1).clamp(0, count - 1).toInt());
-    } else if (key == LogicalKeyboardKey.home) {
+    } else if (key == .home) {
       setState(() => _highlight = 0);
-    } else if (key == LogicalKeyboardKey.end) {
+    } else if (key == .end) {
       setState(() => _highlight = count - 1);
-    } else if (key == LogicalKeyboardKey.enter || key == LogicalKeyboardKey.space) {
+    } else if (key == .enter || key == .space) {
       if (_highlight >= 0) _choose(widget.options[_highlight]);
     } else {
-      return KeyEventResult.ignored;
+      return .ignored;
     }
-    return KeyEventResult.handled;
+    return .handled;
   }
 
   @override
@@ -284,20 +284,20 @@ class _NdsSelectState<T> extends State<NdsSelect<T>> {
           return Container(
             height: NdsSpacing.s500,
             decoration: ndsFieldDecoration(theme, state),
-            padding: const EdgeInsets.symmetric(horizontal: NdsSpacing.s150),
+            padding: const .symmetric(horizontal: NdsSpacing.s150),
             child: Row(
               children: [
                 Expanded(
                   child: Text(
                     selected?.label ?? widget.placeholder,
                     maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
+                    overflow: .ellipsis,
                     style: theme.typography.bodyMedium.copyWith(
                       color: !_enabled
                           ? c.textDisabled
                           : selected == null
-                              ? c.textSecondary
-                              : c.textPrimary,
+                          ? c.textSecondary
+                          : c.textPrimary,
                     ),
                   ),
                 ),
@@ -326,13 +326,13 @@ class _NdsSelectState<T> extends State<NdsSelect<T>> {
           if (_open) _setOpen(false);
         },
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: .stretch,
+          mainAxisSize: .min,
           children: [
             trigger,
             AnimatedSize(
               duration: ndsDuration(context, NdsMotion.fast),
-              alignment: Alignment.topCenter,
+              alignment: .topCenter,
               child: _open
                   ? NdsOptionMenu<T>(
                       options: widget.options,
@@ -341,7 +341,7 @@ class _NdsSelectState<T> extends State<NdsSelect<T>> {
                       header: widget.placeholder,
                       onSelect: _choose,
                     )
-                  : const SizedBox(width: double.infinity),
+                  : const SizedBox(width: .infinity),
             ),
           ],
         ),
@@ -440,7 +440,7 @@ class _NdsComboBoxState<T> extends State<NdsComboBox<T>> {
   void _choose(NdsOption<T> o) {
     widget.onChanged?.call(o.value);
     _controller.text = o.label;
-    _controller.selection = TextSelection.collapsed(offset: o.label.length);
+    _controller.selection = .collapsed(offset: o.label.length);
     setState(() {
       _open = false;
       _query = '';
@@ -448,29 +448,29 @@ class _NdsComboBoxState<T> extends State<NdsComboBox<T>> {
   }
 
   KeyEventResult _onKey(FocusNode node, KeyEvent event) {
-    if (event is! KeyDownEvent && event is! KeyRepeatEvent) return KeyEventResult.ignored;
+    if (event is! KeyDownEvent && event is! KeyRepeatEvent) return .ignored;
     final items = _filtered;
     final key = event.logicalKey;
-    if (key == LogicalKeyboardKey.arrowDown) {
+    if (key == .arrowDown) {
       setState(() {
         _open = true;
         _highlight = items.isEmpty ? -1 : (_highlight + 1).clamp(0, items.length - 1).toInt();
       });
-      return KeyEventResult.handled;
+      return .handled;
     }
-    if (key == LogicalKeyboardKey.arrowUp && _open) {
+    if (key == .arrowUp && _open) {
       setState(() => _highlight = items.isEmpty ? -1 : (_highlight - 1).clamp(0, items.length - 1).toInt());
-      return KeyEventResult.handled;
+      return .handled;
     }
-    if (key == LogicalKeyboardKey.enter && _open && _highlight >= 0 && _highlight < items.length) {
+    if (key == .enter && _open && _highlight >= 0 && _highlight < items.length) {
       _choose(items[_highlight]);
-      return KeyEventResult.handled;
+      return .handled;
     }
-    if (key == LogicalKeyboardKey.escape && _open) {
+    if (key == .escape && _open) {
       setState(() => _open = false);
-      return KeyEventResult.handled;
+      return .handled;
     }
-    return KeyEventResult.ignored;
+    return .ignored;
   }
 
   @override
@@ -498,7 +498,7 @@ class _NdsComboBoxState<T> extends State<NdsComboBox<T>> {
         return Container(
           height: NdsSpacing.s500,
           decoration: ndsFieldDecoration(theme, state),
-          padding: const EdgeInsets.symmetric(horizontal: NdsSpacing.s150),
+          padding: const .symmetric(horizontal: NdsSpacing.s150),
           child: Row(
             children: [
               Expanded(
@@ -553,8 +553,8 @@ class _NdsComboBoxState<T> extends State<NdsComboBox<T>> {
         hint: _open ? null : widget.hint,
         error: widget.errorText,
         control: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: .stretch,
+          mainAxisSize: .min,
           children: [
             control,
             if (_open)

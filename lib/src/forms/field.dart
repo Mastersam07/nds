@@ -82,18 +82,15 @@ class NdsFieldError extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = NdsTheme.of(context);
     final color = theme.colors.error.surface;
-    final message = Text(
-      text,
-      style: theme.typography.bodySmallEmphasized.copyWith(color: color),
-    );
+    final message = Text(text, style: theme.typography.bodySmallEmphasized.copyWith(color: color));
     return Semantics(
       liveRegion: true,
       child: showIcon
           ? Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: .start,
               children: [
                 Padding(
-                  padding: const EdgeInsets.only(top: NdsSpacing.s025),
+                  padding: const .only(top: NdsSpacing.s025),
                   child: NdsIcon(NdsIcons.error, size: NdsIconSize.sm, color: color),
                 ),
                 const SizedBox(width: NdsSpacing.s100),
@@ -109,24 +106,20 @@ enum NdsFieldState { idle, hover, active, error, errorActive, disabled }
 
 /// Border and fill for NDS form controls: 1px strong border at rest, 1px dark
 /// on hover, 2px dark when active, red for errors, muted when disabled.
-BoxDecoration ndsFieldDecoration(
-  NdsThemeData theme,
-  NdsFieldState state, {
-  double radius = NdsRadius.r050,
-}) {
+BoxDecoration ndsFieldDecoration(NdsThemeData theme, NdsFieldState state, {double radius = NdsRadius.r050}) {
   final c = theme.colors;
   final (Color stroke, double width) = switch (state) {
-    NdsFieldState.idle => (c.borderStrong, NdsBorderWidth.thin),
-    NdsFieldState.hover => (c.borderDark, NdsBorderWidth.thin),
-    NdsFieldState.active => (c.borderDark, NdsBorderWidth.thick),
-    NdsFieldState.error => (c.error.surface, NdsBorderWidth.thin),
-    NdsFieldState.errorActive => (c.error.surface, NdsBorderWidth.thick),
-    NdsFieldState.disabled => (c.borderSubtle, NdsBorderWidth.thin),
+    .idle => (c.borderStrong, NdsBorderWidth.thin),
+    .hover => (c.borderDark, NdsBorderWidth.thin),
+    .active => (c.borderDark, NdsBorderWidth.thick),
+    .error => (c.error.surface, NdsBorderWidth.thin),
+    .errorActive => (c.error.surface, NdsBorderWidth.thick),
+    .disabled => (c.borderSubtle, NdsBorderWidth.thin),
   };
   return BoxDecoration(
-    color: state == NdsFieldState.disabled ? c.surfaceMuted : c.surfaceCanvas,
-    borderRadius: BorderRadius.all(Radius.circular(radius)),
-    border: Border.all(color: stroke, width: width),
+    color: state == .disabled ? c.surfaceMuted : c.surfaceCanvas,
+    borderRadius: .all(.circular(radius)),
+    border: .all(color: stroke, width: width),
   );
 }
 
@@ -136,11 +129,11 @@ NdsFieldState ndsResolveFieldState({
   required bool active,
   required bool hovered,
 }) {
-  if (!enabled) return NdsFieldState.disabled;
-  if (hasError) return active ? NdsFieldState.errorActive : NdsFieldState.error;
-  if (active) return NdsFieldState.active;
-  if (hovered) return NdsFieldState.hover;
-  return NdsFieldState.idle;
+  if (!enabled) return .disabled;
+  if (hasError) return active ? .errorActive : .error;
+  if (active) return .active;
+  if (hovered) return .hover;
+  return .idle;
 }
 
 /// Label, hint, control and error stacked with the NDS 8px rhythm.
@@ -169,21 +162,16 @@ class NdsFieldLayout extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final children = <Widget>[
-      if (label != null)
-        NdsFieldLabel(label: label!, required: required, optional: optional, enabled: enabled),
+      if (label != null) NdsFieldLabel(label: label!, required: required, optional: optional, enabled: enabled),
       control,
-      if (hint != null)
-        error == null ? NdsFieldHint(hint!) : ExcludeSemantics(child: NdsFieldHint(hint!)),
+      if (hint != null) error == null ? NdsFieldHint(hint!) : ExcludeSemantics(child: NdsFieldHint(hint!)),
       if (error != null) NdsFieldError(error!),
     ];
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: .stretch,
+      mainAxisSize: .min,
       children: [
-        for (var i = 0; i < children.length; i++) ...[
-          if (i > 0) const SizedBox(height: NdsSpacing.s100),
-          children[i],
-        ],
+        for (var i = 0; i < children.length; i++) ...[if (i > 0) const SizedBox(height: NdsSpacing.s100), children[i]],
       ],
     );
   }
@@ -191,7 +179,7 @@ class NdsFieldLayout extends StatelessWidget {
 
 /// Tracks hover for a field box without making it a button.
 class NdsHoverRegion extends StatefulWidget {
-  const NdsHoverRegion({super.key, required this.builder, this.cursor = MouseCursor.defer});
+  const NdsHoverRegion({super.key, required this.builder, this.cursor = .defer});
 
   final Widget Function(BuildContext context, bool hovered) builder;
   final MouseCursor cursor;

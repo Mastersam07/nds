@@ -7,16 +7,16 @@ class LinkSizesExample extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: .min,
+      crossAxisAlignment: .start,
       children: [
-        NdsLink(label: 'Small link', size: NdsLinkSize.sm, standalone: true, onPressed: () {}),
+        NdsLink(label: 'Small link', size: .sm, standalone: true, onPressed: () {}),
         NdsLink(label: 'Medium link', standalone: true, onPressed: () {}),
-        NdsLink(label: 'Large link', size: NdsLinkSize.lg, standalone: true, onPressed: () {}),
-        NdsLink(label: 'Visited link', size: NdsLinkSize.lg, visited: true, standalone: true, onPressed: () {}),
+        NdsLink(label: 'Large link', size: .lg, standalone: true, onPressed: () {}),
+        NdsLink(label: 'Visited link', size: .lg, visited: true, standalone: true, onPressed: () {}),
         NdsLink(
           label: 'Open the NIPOST site',
-          size: NdsLinkSize.lg,
+          size: .lg,
           trailingIcon: NdsIcons.externalLink,
           standalone: true,
           onPressed: () {},

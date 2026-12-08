@@ -8,7 +8,7 @@ class FooterTwoToneExample extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return NdsFooter(
-      layout: NdsFooterLayout.twoTone,
+      layout: .twoTone,
       prefix: 'Federal Ministry of',
       name: 'Example Affairs',
       copyright: '© 2026 Federal Ministry of Example Affairs',
@@ -48,11 +48,11 @@ class FooterTwoToneExample extends StatelessWidget {
         address: 'Federal Secretariat, Phase 1\nShehu Shagari Way, Abuja',
       ),
       social: [
-        NdsSocialLink(platform: NdsSocialPlatform.facebook, onPressed: () {}),
-        NdsSocialLink(platform: NdsSocialPlatform.x, onPressed: () {}),
-        NdsSocialLink(platform: NdsSocialPlatform.instagram, onPressed: () {}),
-        NdsSocialLink(platform: NdsSocialPlatform.linkedin, onPressed: () {}),
-        NdsSocialLink(platform: NdsSocialPlatform.youtube, onPressed: () {}),
+        NdsSocialLink(platform: .facebook, onPressed: () {}),
+        NdsSocialLink(platform: .x, onPressed: () {}),
+        NdsSocialLink(platform: .instagram, onPressed: () {}),
+        NdsSocialLink(platform: .linkedin, onPressed: () {}),
+        NdsSocialLink(platform: .youtube, onPressed: () {}),
       ],
       legal: [
         NdsFooterLink(label: 'Privacy policy', onPressed: () {}),

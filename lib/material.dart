@@ -48,12 +48,12 @@ import 'src/foundation/tokens.dart';
 m.ThemeData ndsMaterialThemeFrom(NdsThemeData nds) {
   final c = nds.colors;
   final t = nds.typography;
-  const radius = BorderRadius.all(Radius.circular(NdsRadius.r050));
+  const radius = BorderRadius.all(.circular(NdsRadius.r050));
   const shape = RoundedRectangleBorder(borderRadius: radius);
   OutlineInputBorder field(Color color, double width) => OutlineInputBorder(
-        borderRadius: radius,
-        borderSide: BorderSide(color: color, width: width),
-      );
+    borderRadius: radius,
+    borderSide: BorderSide(color: color, width: width),
+  );
   Color? state(Set<WidgetState> s, {required Color base, required Color hover, required Color pressed}) {
     if (s.contains(WidgetState.disabled)) return c.primary.disabled;
     if (s.contains(WidgetState.pressed)) return pressed;
@@ -62,7 +62,7 @@ m.ThemeData ndsMaterialThemeFrom(NdsThemeData nds) {
   }
 
   final scheme = m.ColorScheme(
-    brightness: Brightness.light,
+    brightness: .light,
     primary: c.primary.base,
     onPrimary: c.primary.text,
     primaryContainer: c.primary.subtle,
@@ -113,8 +113,8 @@ m.ThemeData ndsMaterialThemeFrom(NdsThemeData nds) {
 
   final buttonText = WidgetStatePropertyAll(t.labelMedium);
   const buttonSize = WidgetStatePropertyAll(Size(0, NdsSpacing.s500));
-  const buttonPadding = WidgetStatePropertyAll(
-    EdgeInsets.symmetric(horizontal: NdsSpacing.s200, vertical: NdsSpacing.s100),
+  const buttonPadding = WidgetStatePropertyAll<EdgeInsets>(
+    .symmetric(horizontal: NdsSpacing.s200, vertical: NdsSpacing.s100),
   );
   const buttonShape = WidgetStatePropertyAll<OutlinedBorder>(shape);
   final primaryButton = ButtonStyle(
@@ -123,12 +123,10 @@ m.ThemeData ndsMaterialThemeFrom(NdsThemeData nds) {
     padding: buttonPadding,
     shape: buttonShape,
     elevation: const WidgetStatePropertyAll(0),
-    backgroundColor: WidgetStateProperty.resolveWith(
+    backgroundColor: .resolveWith(
       (s) => state(s, base: c.primary.base, hover: c.primary.hover, pressed: c.primary.pressed),
     ),
-    foregroundColor: WidgetStateProperty.resolveWith(
-      (s) => s.contains(WidgetState.disabled) ? c.textDisabled : c.primary.text,
-    ),
+    foregroundColor: .resolveWith((s) => s.contains(WidgetState.disabled) ? c.textDisabled : c.primary.text),
     overlayColor: const WidgetStatePropertyAll(Colors.transparent),
   );
   final tertiaryButton = ButtonStyle(
@@ -136,12 +134,10 @@ m.ThemeData ndsMaterialThemeFrom(NdsThemeData nds) {
     minimumSize: buttonSize,
     padding: buttonPadding,
     shape: buttonShape,
-    backgroundColor: WidgetStateProperty.resolveWith(
+    backgroundColor: .resolveWith(
       (s) => state(s, base: c.tertiary.base, hover: c.tertiary.hover, pressed: c.tertiary.pressed),
     ),
-    foregroundColor: WidgetStateProperty.resolveWith(
-      (s) => s.contains(WidgetState.disabled) ? c.textDisabled : c.tertiary.text,
-    ),
+    foregroundColor: .resolveWith((s) => s.contains(WidgetState.disabled) ? c.textDisabled : c.tertiary.text),
     side: WidgetStatePropertyAll(BorderSide(color: c.tertiary.border)),
     overlayColor: const WidgetStatePropertyAll(Colors.transparent),
   );
@@ -158,7 +154,7 @@ m.ThemeData ndsMaterialThemeFrom(NdsThemeData nds) {
     focusColor: c.borderFocus.withValues(alpha: 0.12),
     hoverColor: c.surfaceMuted,
     splashFactory: NoSplash.splashFactory,
-    visualDensity: VisualDensity.standard,
+    visualDensity: .standard,
     dividerTheme: DividerThemeData(color: c.borderDivider, thickness: NdsBorderWidth.thin, space: NdsBorderWidth.thin),
     iconTheme: IconThemeData(color: c.textPrimary, size: NdsIconSize.md),
     textSelectionTheme: TextSelectionThemeData(
@@ -170,9 +166,9 @@ m.ThemeData ndsMaterialThemeFrom(NdsThemeData nds) {
       isDense: true,
       filled: true,
       fillColor: c.surfaceCanvas,
-      contentPadding: const EdgeInsets.symmetric(horizontal: NdsSpacing.s150, vertical: 10),
+      contentPadding: const .symmetric(horizontal: NdsSpacing.s150, vertical: 10),
       labelStyle: t.bodyMediumEmphasized.copyWith(color: c.textSecondary),
-      floatingLabelBehavior: FloatingLabelBehavior.never,
+      floatingLabelBehavior: .never,
       hintStyle: t.bodyMedium.copyWith(color: c.textSecondary),
       helperStyle: t.bodySmall.copyWith(color: c.textSecondary),
       errorStyle: t.bodySmallEmphasized.copyWith(color: c.error.surface),
@@ -188,13 +184,13 @@ m.ThemeData ndsMaterialThemeFrom(NdsThemeData nds) {
     outlinedButtonTheme: OutlinedButtonThemeData(style: tertiaryButton),
     textButtonTheme: TextButtonThemeData(
       style: ButtonStyle(
-        textStyle: WidgetStatePropertyAll(t.labelMedium.copyWith(decoration: TextDecoration.underline)),
-        foregroundColor: WidgetStateProperty.resolveWith(
+        textStyle: WidgetStatePropertyAll(t.labelMedium.copyWith(decoration: .underline)),
+        foregroundColor: .resolveWith(
           (s) => s.contains(WidgetState.pressed)
               ? c.primary.pressed
               : s.contains(WidgetState.hovered)
-                  ? c.primary.hover
-                  : c.textLink,
+              ? c.primary.hover
+              : c.textLink,
         ),
         overlayColor: const WidgetStatePropertyAll(Colors.transparent),
         shape: buttonShape,
@@ -205,7 +201,7 @@ m.ThemeData ndsMaterialThemeFrom(NdsThemeData nds) {
       side: WidgetStateBorderSide.resolveWith(
         (s) => BorderSide(color: s.contains(WidgetState.disabled) ? c.borderSubtle : c.borderStrong),
       ),
-      fillColor: WidgetStateProperty.resolveWith(
+      fillColor: .resolveWith(
         (s) => s.contains(WidgetState.selected)
             ? (s.contains(WidgetState.disabled) ? c.borderSubtle : c.primary.base)
             : c.surfaceCanvas,
@@ -213,18 +209,16 @@ m.ThemeData ndsMaterialThemeFrom(NdsThemeData nds) {
       checkColor: WidgetStatePropertyAll(c.primary.text),
     ),
     radioTheme: RadioThemeData(
-      fillColor: WidgetStateProperty.resolveWith(
-        (s) => s.contains(WidgetState.selected) ? c.primary.base : c.borderStrong,
-      ),
+      fillColor: .resolveWith((s) => s.contains(WidgetState.selected) ? c.primary.base : c.borderStrong),
     ),
     switchTheme: SwitchThemeData(
       thumbColor: WidgetStatePropertyAll(c.surfaceCanvas),
-      trackColor: WidgetStateProperty.resolveWith(
+      trackColor: .resolveWith(
         (s) => s.contains(WidgetState.disabled)
             ? c.surfaceContainer
             : s.contains(WidgetState.selected)
-                ? c.primary.base
-                : c.textMuted,
+            ? c.primary.base
+            : c.textMuted,
       ),
       trackOutlineColor: const WidgetStatePropertyAll(Colors.transparent),
     ),
@@ -235,19 +229,24 @@ m.ThemeData ndsMaterialThemeFrom(NdsThemeData nds) {
       elevation: 0,
       scrolledUnderElevation: 0,
       titleTextStyle: t.titleMedium.copyWith(color: c.textPrimary),
-      shape: Border(bottom: BorderSide(color: c.staticNaijaGreen, width: NdsSpacing.s050)),
+      shape: Border(
+        bottom: BorderSide(color: c.staticNaijaGreen, width: NdsSpacing.s050),
+      ),
     ),
     cardTheme: CardThemeData(
       color: c.surfaceCanvas,
       elevation: 0,
-      margin: EdgeInsets.zero,
-      shape: RoundedRectangleBorder(borderRadius: radius, side: BorderSide(color: c.borderSubtle)),
+      margin: .zero,
+      shape: RoundedRectangleBorder(
+        borderRadius: radius,
+        side: BorderSide(color: c.borderSubtle),
+      ),
     ),
     dialogTheme: DialogThemeData(
       backgroundColor: c.surfaceCanvas,
       elevation: 0,
       shape: RoundedRectangleBorder(
-        borderRadius: const BorderRadius.all(Radius.circular(NdsRadius.r100)),
+        borderRadius: const .all(.circular(NdsRadius.r100)),
         side: BorderSide(color: c.borderSubtle),
       ),
       titleTextStyle: t.titleMedium.copyWith(color: c.textPrimary),
@@ -256,12 +255,12 @@ m.ThemeData ndsMaterialThemeFrom(NdsThemeData nds) {
     snackBarTheme: SnackBarThemeData(
       backgroundColor: c.secondary.base,
       contentTextStyle: t.bodySmall.copyWith(color: c.secondary.text),
-      behavior: SnackBarBehavior.floating,
+      behavior: .floating,
       shape: shape,
     ),
     scrollbarTheme: ScrollbarThemeData(
       thumbColor: WidgetStatePropertyAll(c.textMuted),
-      radius: const Radius.circular(NdsRadius.r050),
+      radius: const .circular(NdsRadius.r050),
       thickness: const WidgetStatePropertyAll(NdsSpacing.s075),
     ),
   );
@@ -294,9 +293,9 @@ class NdsMaterial extends StatelessWidget {
     Widget result = m.Theme(
       data: theme,
       child: Material(
-        type: MaterialType.transparency,
+        type: .transparency,
         textStyle: DefaultTextStyle.of(context).style,
-        animationDuration: Duration.zero,
+        animationDuration: .zero,
         child: child,
       ),
     );

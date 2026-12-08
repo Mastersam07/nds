@@ -9,7 +9,7 @@ class ButtonFullWidthExample extends StatelessWidget {
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 375),
       child: Column(
-        mainAxisSize: MainAxisSize.min,
+        mainAxisSize: .min,
         children: [
           NdsButton(label: 'Submit application', fullWidth: true, onPressed: () {}),
           const SizedBox(height: NdsSpacing.s200),

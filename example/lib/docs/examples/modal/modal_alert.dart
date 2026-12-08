@@ -9,15 +9,15 @@ class ModalAlertExample extends StatelessWidget {
     return Wrap(
       spacing: NdsSpacing.s200,
       runSpacing: NdsSpacing.s200,
-      alignment: WrapAlignment.center,
+      alignment: .center,
       children: [
         NdsButton(
           label: 'Show notice',
-          variant: NdsButtonVariant.tertiary,
+          variant: .tertiary,
           onPressed: () => showNdsModal<void>(
             context: context,
             builder: (context) => NdsModal(
-              type: NdsModalType.alert,
+              type: .alert,
               title: 'Service unavailable tonight',
               message: 'Online renewals will be down from 10pm to 2am for maintenance.',
               onClose: () => Navigator.of(context).pop(),

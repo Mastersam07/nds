@@ -10,13 +10,15 @@ Future<void> _pump(WidgetTester tester, Size size, WidgetBuilder builder) async 
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   final editor = EditorController();
-  await tester.pumpWidget(EditorScope(
-    controller: editor,
-    child: NdsApp(
-      theme: editor.theme,
-      home: Builder(builder: (context) => SingleChildScrollView(child: builder(context))),
+  await tester.pumpWidget(
+    EditorScope(
+      controller: editor,
+      child: NdsApp(
+        theme: editor.theme,
+        home: Builder(builder: (context) => SingleChildScrollView(child: builder(context))),
+      ),
     ),
-  ));
+  );
   await tester.pump();
 }
 

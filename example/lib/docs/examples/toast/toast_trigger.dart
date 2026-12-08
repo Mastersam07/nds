@@ -9,18 +9,18 @@ class ToastTriggerExample extends StatelessWidget {
     return Wrap(
       spacing: NdsSpacing.s200,
       runSpacing: NdsSpacing.s200,
-      alignment: WrapAlignment.center,
+      alignment: .center,
       children: [
         NdsButton(
           label: 'Save changes',
-          onPressed: () => NdsToast.show(context, status: NdsStatus.success, message: 'Your changes have been saved.'),
+          onPressed: () => NdsToast.show(context, status: .success, message: 'Your changes have been saved.'),
         ),
         NdsButton(
           label: 'Trigger an error',
-          variant: NdsButtonVariant.tertiary,
+          variant: .tertiary,
           onPressed: () => NdsToast.show(
             context,
-            status: NdsStatus.error,
+            status: .error,
             title: 'Upload failed',
             message: 'The file is larger than 2 MB. Choose a smaller file.',
           ),

@@ -14,7 +14,7 @@ class _PaginationPrevNextExampleState extends State<PaginationPrevNextExample> {
   @override
   Widget build(BuildContext context) {
     return NdsPagination(
-      type: NdsPaginationType.prevNext,
+      type: .prevNext,
       currentPage: _page,
       totalPages: 4,
       onPageChanged: (p) => setState(() => _page = p),

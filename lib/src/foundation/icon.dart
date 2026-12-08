@@ -10,13 +10,7 @@ import 'tokens.dart';
 ///
 /// Design guidance: https://www.design.gov.ng/foundations/icons/
 class NdsIcon extends StatelessWidget {
-  const NdsIcon(
-    this.icon, {
-    super.key,
-    this.size = NdsIconSize.md,
-    this.color,
-    this.semanticLabel,
-  });
+  const NdsIcon(this.icon, {super.key, this.size = NdsIconSize.md, this.color, this.semanticLabel});
 
   final NdsIconData icon;
   final double size;
@@ -31,7 +25,11 @@ class NdsIcon extends StatelessWidget {
       child: CustomPaint(painter: _NdsIconPainter(icon, resolved)),
     );
     if (semanticLabel == null) return ExcludeSemantics(child: painted);
-    return Semantics(label: semanticLabel, image: true, child: ExcludeSemantics(child: painted));
+    return Semantics(
+      label: semanticLabel,
+      image: true,
+      child: ExcludeSemantics(child: painted),
+    );
   }
 }
 
@@ -54,9 +52,9 @@ class _NdsIconPainter extends CustomPainter {
       final stroke = shape.strokeWidth;
       if (stroke != null) {
         paint
-          ..style = PaintingStyle.stroke
+          ..style = .stroke
           ..strokeWidth = stroke
-          ..strokeCap = StrokeCap.round;
+          ..strokeCap = .round;
       }
       canvas.drawPath(shape.path, paint);
     }
@@ -64,6 +62,5 @@ class _NdsIconPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_NdsIconPainter oldDelegate) =>
-      oldDelegate.icon != icon || oldDelegate.color != color;
+  bool shouldRepaint(_NdsIconPainter oldDelegate) => oldDelegate.icon != icon || oldDelegate.color != color;
 }

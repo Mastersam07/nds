@@ -84,12 +84,7 @@ enum NdsContactBlockType {
 ///
 /// Design guidance: https://www.design.gov.ng/components/contact-block/
 class NdsContactBlock extends StatelessWidget {
-  const NdsContactBlock({
-    super.key,
-    required this.items,
-    this.heading = 'Contact us',
-    this.type = NdsContactBlockType.full,
-  });
+  const NdsContactBlock({super.key, required this.items, this.heading = 'Contact us', this.type = .full});
 
   final List<NdsContactItem> items;
 
@@ -102,7 +97,7 @@ class NdsContactBlock extends StatelessWidget {
     final theme = NdsTheme.of(context);
     final c = theme.colors;
     final t = theme.typography;
-    final compact = type == NdsContactBlockType.compact;
+    final compact = type == .compact;
     final textStyle = (compact ? t.bodySmall : t.bodyMedium).copyWith(color: c.textPrimary);
     final linkSize = compact ? NdsLinkSize.md : NdsLinkSize.lg;
 
@@ -112,7 +107,7 @@ class NdsContactBlock extends StatelessWidget {
         value = Text(item.text!, style: textStyle);
       } else if (item.links.isNotEmpty) {
         value = Wrap(
-          crossAxisAlignment: WrapCrossAlignment.end,
+          crossAxisAlignment: .end,
           children: [
             for (var i = 0; i < item.links.length; i++) ...[
               Semantics(
@@ -125,12 +120,12 @@ class NdsContactBlock extends StatelessWidget {
         );
       } else {
         value = Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: .stretch,
+          mainAxisSize: .min,
           children: [
             for (var i = 0; i < item.entries.length; i++)
               Container(
-                padding: EdgeInsets.only(
+                padding: .only(
                   top: i == 0 ? 0 : NdsSpacing.s150,
                   bottom: i == item.entries.length - 1 ? 0 : NdsSpacing.s150,
                 ),
@@ -140,8 +135,8 @@ class NdsContactBlock extends StatelessWidget {
                         border: Border(bottom: BorderSide(color: c.borderSubtle)),
                       ),
                 child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: .start,
+                  mainAxisSize: .min,
                   children: [
                     Text(
                       item.entries[i].region,
@@ -159,17 +154,17 @@ class NdsContactBlock extends StatelessWidget {
       return Semantics(
         container: true,
         child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: .start,
           children: [
             Padding(
-              padding: EdgeInsets.only(top: compact ? NdsSpacing.s025 : NdsSpacing.s050),
+              padding: .only(top: compact ? NdsSpacing.s025 : NdsSpacing.s050),
               child: NdsIcon(item.icon, size: NdsIconSize.sm, color: c.textPrimary),
             ),
             SizedBox(width: compact ? NdsSpacing.s100 : NdsSpacing.s150),
             Expanded(
               child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: .start,
+                mainAxisSize: .min,
                 children: [
                   if (compact)
                     Semantics(label: item.label, child: const SizedBox.shrink())
@@ -189,8 +184,8 @@ class NdsContactBlock extends StatelessWidget {
     return ConstrainedBox(
       constraints: BoxConstraints(maxWidth: compact ? 320 : 400),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: .stretch,
+        mainAxisSize: .min,
         children: [
           if (heading != null) ...[
             Semantics(
@@ -236,14 +231,14 @@ class NdsMapEmbed extends StatelessWidget {
     super.key,
     required this.title,
     required this.onDirections,
-    this.state = NdsMapEmbedState.interactive,
+    this.state = .interactive,
     this.map,
     this.directionsLabel = 'Get directions in Google Maps',
     this.loadingText = 'Loading map…',
     this.unavailableTitle = 'The map could not be loaded',
     this.unavailableHint = 'Use the address and the directions link instead.',
   }) : assert(
-         map != null || state == NdsMapEmbedState.loading || state == NdsMapEmbedState.unavailable,
+         map != null || state == .loading || state == .unavailable,
          'Interactive and static maps need a map widget.',
        );
 
@@ -264,93 +259,88 @@ class NdsMapEmbed extends StatelessWidget {
     final theme = NdsTheme.of(context);
     final c = theme.colors;
     final t = theme.typography;
-    const radius = BorderRadius.all(Radius.circular(NdsRadius.r100));
+    const radius = BorderRadius.all(.circular(NdsRadius.r100));
     final height = theme.layout.isMobile ? 240.0 : 400.0;
     final decoration = BoxDecoration(
       color: c.surfaceSubtle,
-      border: Border.all(color: c.borderDefault),
+      border: .all(color: c.borderDefault),
       borderRadius: radius,
     );
 
-    Widget frame;
-    switch (state) {
-      case NdsMapEmbedState.interactive:
-        frame = Semantics(
-          label: title,
-          child: Container(height: height, decoration: decoration, clipBehavior: Clip.antiAlias, child: map),
-        );
-      case NdsMapEmbedState.static:
-        frame = NdsPressable(
-          onPressed: onDirections,
-          isLink: true,
-          semanticLabel: title,
-          excludeChildSemantics: true,
-          builder: (context, s) => NdsFocusRing(
-            visible: s.focusVisible,
-            borderRadius: radius,
-            child: Container(
-              height: height,
-              decoration: decoration,
-              clipBehavior: Clip.antiAlias,
-              child: SizedBox.expand(
-                child: FittedBox(fit: BoxFit.cover, clipBehavior: Clip.hardEdge, child: map),
-              ),
+    final frame = switch (state) {
+      .interactive => Semantics(
+        label: title,
+        child: Container(height: height, decoration: decoration, clipBehavior: .antiAlias, child: map),
+      ),
+      .static => NdsPressable(
+        onPressed: onDirections,
+        isLink: true,
+        semanticLabel: title,
+        excludeChildSemantics: true,
+        builder: (context, s) => NdsFocusRing(
+          visible: s.focusVisible,
+          borderRadius: radius,
+          child: Container(
+            height: height,
+            decoration: decoration,
+            clipBehavior: .antiAlias,
+            child: SizedBox.expand(
+              child: FittedBox(fit: .cover, clipBehavior: .hardEdge, child: map),
             ),
           ),
-        );
-      case NdsMapEmbedState.loading:
-        frame = Container(
-          height: height,
-          decoration: decoration,
-          padding: const EdgeInsets.all(NdsSpacing.s200),
-          alignment: Alignment.center,
-          child: Semantics(
-            liveRegion: true,
-            child: Text(loadingText, style: t.bodySmall.copyWith(color: c.textSecondary)),
-          ),
-        );
-      case NdsMapEmbedState.unavailable:
-        frame = Container(
-          height: height,
-          decoration: decoration,
-          padding: const EdgeInsets.all(NdsSpacing.s200),
-          alignment: Alignment.center,
-          child: Semantics(
-            liveRegion: true,
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 288),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  NdsIcon(NdsIcons.mapPin, size: NdsSpacing.s300, color: c.textSecondary),
-                  const SizedBox(height: NdsSpacing.s100),
-                  Text(
-                    unavailableTitle,
-                    textAlign: TextAlign.center,
-                    style: t.bodySmallEmphasized.copyWith(color: c.textPrimary),
-                  ),
-                  const SizedBox(height: NdsSpacing.s050),
-                  Text(
-                    unavailableHint,
-                    textAlign: TextAlign.center,
-                    style: t.bodySmall.copyWith(color: c.textSecondary),
-                  ),
-                ],
-              ),
+        ),
+      ),
+      .loading => Container(
+        height: height,
+        decoration: decoration,
+        padding: const .all(NdsSpacing.s200),
+        alignment: .center,
+        child: Semantics(
+          liveRegion: true,
+          child: Text(loadingText, style: t.bodySmall.copyWith(color: c.textSecondary)),
+        ),
+      ),
+      .unavailable => Container(
+        height: height,
+        decoration: decoration,
+        padding: const .all(NdsSpacing.s200),
+        alignment: .center,
+        child: Semantics(
+          liveRegion: true,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 288),
+            child: Column(
+              mainAxisSize: .min,
+              children: [
+                NdsIcon(NdsIcons.mapPin, size: NdsSpacing.s300, color: c.textSecondary),
+                const SizedBox(height: NdsSpacing.s100),
+                Text(
+                  unavailableTitle,
+                  textAlign: .center,
+                  style: t.bodySmallEmphasized.copyWith(color: c.textPrimary),
+                ),
+                const SizedBox(height: NdsSpacing.s050),
+                Text(
+                  unavailableHint,
+                  textAlign: .center,
+                  style: t.bodySmall.copyWith(color: c.textSecondary),
+                ),
+              ],
             ),
           ),
-        );
-    }
+        ),
+      ),
+    };
 
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: .stretch,
+      mainAxisSize: .min,
       children: [
         frame,
-        if (state != NdsMapEmbedState.loading) ...[
+        if (state != .loading) ...[
           const SizedBox(height: NdsSpacing.s200),
           Align(
-            alignment: AlignmentDirectional.centerStart,
+            alignment: .centerStart,
             child: NdsLink(label: directionsLabel, onPressed: onDirections, trailingIcon: NdsIcons.externalLink),
           ),
         ],
@@ -379,8 +369,8 @@ class NdsOfficeLocation extends StatelessWidget {
     final theme = NdsTheme.of(context);
     if (theme.layout.isMobile) {
       return Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: .stretch,
+        mainAxisSize: .min,
         children: [
           map,
           const SizedBox(height: NdsSpacing.s300),
@@ -389,7 +379,7 @@ class NdsOfficeLocation extends StatelessWidget {
       );
     }
     return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: .start,
       children: [
         Flexible(child: contact),
         const SizedBox(width: NdsSpacing.s400),

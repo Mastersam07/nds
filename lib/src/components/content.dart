@@ -1,4 +1,3 @@
-
 import 'package:flutter/widgets.dart';
 
 import '../foundation/icon.dart';
@@ -26,8 +25,8 @@ class NdsCard extends StatelessWidget {
     this.media,
     this.mediaAspectRatio = 4 / 3,
     this.horizontal = false,
-    this.size = NdsCardSize.small,
-    this.padding = NdsCardPadding.padded,
+    this.size = .small,
+    this.padding = .padded,
     this.onPressed,
     this.actions = const [],
   }) : assert(onPressed == null || title != null, 'Clickable cards need a title.');
@@ -54,15 +53,15 @@ class NdsCard extends StatelessWidget {
     final theme = NdsTheme.of(context);
     final c = theme.colors;
     final t = theme.typography;
-    final large = size == NdsCardSize.large;
-    final bleed = padding == NdsCardPadding.fullBleed;
+    final large = size == .large;
+    final bleed = padding == .fullBleed;
     const outer = Radius.circular(NdsRadius.r050);
     const inner = Radius.circular(NdsRadius.r050 - NdsBorderWidth.thin);
 
     Widget buildCard(BuildContext context, NdsStates s, bool sideBySide) {
       final text = Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: .start,
+        mainAxisSize: .min,
         children: [
           if (caption != null) ...[
             Text(caption!.toUpperCase(), style: t.utilityOverline.copyWith(color: c.textSecondary)),
@@ -71,11 +70,13 @@ class NdsCard extends StatelessWidget {
           if (title != null)
             Text(
               title!,
-              style: theme.font((large ? t.titleMedium : t.titleSmall).copyWith(fontWeight: FontWeight.w600)).copyWith(
-                color: c.textPrimary,
-                decoration: s.hovered && onPressed != null ? TextDecoration.underline : null,
-                decorationColor: c.textPrimary,
-              ),
+              style: theme
+                  .font((large ? t.titleMedium : t.titleSmall).copyWith(fontWeight: .w600))
+                  .copyWith(
+                    color: c.textPrimary,
+                    decoration: s.hovered && onPressed != null ? .underline : null,
+                    decorationColor: c.textPrimary,
+                  ),
             ),
           if (body != null) ...[
             const SizedBox(height: NdsSpacing.s050),
@@ -84,22 +85,15 @@ class NdsCard extends StatelessWidget {
         ],
       );
       final content = Padding(
-        padding: bleed
-            ? EdgeInsets.zero
-            : EdgeInsets.all(large ? NdsSpacing.s400 : NdsSpacing.s200),
+        padding: bleed ? .zero : .all(large ? NdsSpacing.s400 : NdsSpacing.s200),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: .stretch,
+          mainAxisSize: .min,
           children: [
             text,
             if (actions.isNotEmpty && onPressed == null) ...[
               const SizedBox(height: NdsSpacing.s200),
-              Wrap(
-                alignment: WrapAlignment.end,
-                spacing: NdsSpacing.s150,
-                runSpacing: NdsSpacing.s150,
-                children: actions,
-              ),
+              Wrap(alignment: .end, spacing: NdsSpacing.s150, runSpacing: NdsSpacing.s150, children: actions),
             ],
           ],
         ),
@@ -108,17 +102,19 @@ class NdsCard extends StatelessWidget {
       if (media != null) {
         mediaBox = ClipRRect(
           borderRadius: bleed
-              ? BorderRadius.zero
+              ? .zero
               : sideBySide
-                  ? const BorderRadius.horizontal(left: inner)
-                  : const BorderRadius.vertical(top: inner),
+              ? const BorderRadius.horizontal(left: inner)
+              : const .vertical(top: inner),
           child: ColoredBox(
             color: c.surfaceContainer,
             child: sideBySide
-                ? SizedBox.expand(child: FittedBox(fit: BoxFit.cover, clipBehavior: Clip.hardEdge, child: media))
+                ? SizedBox.expand(
+                    child: FittedBox(fit: .cover, clipBehavior: .hardEdge, child: media),
+                  )
                 : AspectRatio(
                     aspectRatio: mediaAspectRatio,
-                    child: FittedBox(fit: BoxFit.cover, clipBehavior: Clip.hardEdge, child: media),
+                    child: FittedBox(fit: .cover, clipBehavior: .hardEdge, child: media),
                   ),
           ),
         );
@@ -126,7 +122,7 @@ class NdsCard extends StatelessWidget {
       final inside = sideBySide && mediaBox != null
           ? IntrinsicHeight(
               child: Row(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
+                crossAxisAlignment: .stretch,
                 children: [
                   Expanded(flex: 45, child: mediaBox),
                   if (bleed) const SizedBox(width: NdsSpacing.s300),
@@ -135,8 +131,8 @@ class NdsCard extends StatelessWidget {
               ),
             )
           : Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: .stretch,
+              mainAxisSize: .min,
               children: [
                 if (mediaBox != null) ...[mediaBox, if (bleed) const SizedBox(height: NdsSpacing.s200)],
                 content,
@@ -150,10 +146,10 @@ class NdsCard extends StatelessWidget {
             color: bleed
                 ? null
                 : s.hovered && onPressed != null
-                    ? c.surfaceMuted
-                    : c.surfaceCanvas,
-            borderRadius: bleed ? null : const BorderRadius.all(outer),
-            border: bleed ? null : Border.all(color: c.borderSubtle),
+                ? c.surfaceMuted
+                : c.surfaceCanvas,
+            borderRadius: bleed ? null : const .all(outer),
+            border: bleed ? null : .all(color: c.borderSubtle),
           ),
           child: inside,
         ),
@@ -224,19 +220,20 @@ class NdsKeyFigures extends StatelessWidget {
         excludeSemantics: true,
         child: Column(
           crossAxisAlignment: align,
-          mainAxisSize: MainAxisSize.min,
+          mainAxisSize: .min,
           children: [
             _CountUp(
               value: f.value,
               animate: animate,
-              style: t.headlineLarge.copyWith(
-                color: c.textPrimary,
-                fontFeatures: const [FontFeature.tabularFigures()],
-              ),
+              style: t.headlineLarge.copyWith(color: c.textPrimary, fontFeatures: const [FontFeature.tabularFigures()]),
               textAlign: textAlign,
             ),
             const SizedBox(height: NdsSpacing.s100),
-            Text(f.label, textAlign: textAlign, style: t.bodyMedium.copyWith(color: c.textMuted)),
+            Text(
+              f.label,
+              textAlign: textAlign,
+              style: t.bodyMedium.copyWith(color: c.textMuted),
+            ),
           ],
         ),
       );
@@ -247,15 +244,13 @@ class NdsKeyFigures extends StatelessWidget {
     if (wide) {
       list = IntrinsicHeight(
         child: Row(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
+          crossAxisAlignment: .stretch,
           children: [
             for (var i = 0; i < figures.length; i++)
               Expanded(
                 child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: NdsSpacing.s300),
-                  decoration: BoxDecoration(
-                    border: i > 0 && divider ? BorderDirectional(start: line) : null,
-                  ),
+                  padding: const .symmetric(horizontal: NdsSpacing.s300),
+                  decoration: BoxDecoration(border: i > 0 && divider ? BorderDirectional(start: line) : null),
                   child: item(figures[i]),
                 ),
               ),
@@ -264,11 +259,11 @@ class NdsKeyFigures extends StatelessWidget {
       );
     } else {
       list = Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+        crossAxisAlignment: .stretch,
         children: [
           for (var i = 0; i < figures.length; i++)
             Container(
-              padding: const EdgeInsets.symmetric(vertical: NdsSpacing.s300),
+              padding: const .symmetric(vertical: NdsSpacing.s300),
               decoration: BoxDecoration(border: i > 0 && divider ? Border(top: line) : null),
               child: item(figures[i]),
             ),
@@ -277,15 +272,19 @@ class NdsKeyFigures extends StatelessWidget {
     }
 
     return Column(
-      crossAxisAlignment: alignStart ? CrossAxisAlignment.start : CrossAxisAlignment.center,
-      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: alignStart ? .start : .center,
+      mainAxisSize: .min,
       children: [
         list,
         if (source != null) ...[
           const SizedBox(height: NdsSpacing.s300),
           SizedBox(
-            width: double.infinity,
-            child: Text(source!, textAlign: textAlign, style: t.bodySmall.copyWith(color: c.textSecondary)),
+            width: .infinity,
+            child: Text(
+              source!,
+              textAlign: textAlign,
+              style: t.bodySmall.copyWith(color: c.textSecondary),
+            ),
           ),
         ],
       ],
@@ -339,13 +338,7 @@ class _CountUp extends StatelessWidget {
 }
 
 class NdsTableColumn<T> {
-  const NdsTableColumn({
-    required this.label,
-    required this.cell,
-    this.sortKey,
-    this.numeric = false,
-    this.flex = 1,
-  });
+  const NdsTableColumn({required this.label, required this.cell, this.sortKey, this.numeric = false, this.flex = 1});
 
   final String label;
   final String Function(T row) cell;
@@ -416,17 +409,17 @@ class _NdsDataTableState<T> extends State<NdsDataTable<T>> {
       return Expanded(
         flex: col.flex,
         child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: NdsSpacing.s150, vertical: NdsSpacing.s150),
-          child: Align(
-            alignment: col.numeric ? AlignmentDirectional.centerEnd : AlignmentDirectional.centerStart,
-            child: child,
-          ),
+          padding: const .symmetric(horizontal: NdsSpacing.s150, vertical: NdsSpacing.s150),
+          child: Align(alignment: col.numeric ? .centerEnd : .centerStart, child: child),
         ),
       );
     }
 
     final header = Container(
-      decoration: BoxDecoration(color: c.surfaceSubtle, border: Border(bottom: BorderSide(color: c.borderDefault))),
+      decoration: BoxDecoration(
+        color: c.surfaceSubtle,
+        border: Border(bottom: BorderSide(color: c.borderDefault)),
+      ),
       child: Row(
         children: [
           for (var i = 0; i < widget.columns.length; i++)
@@ -435,20 +428,21 @@ class _NdsDataTableState<T> extends State<NdsDataTable<T>> {
                   ? Text(widget.columns[i].label, style: t.labelMediumEmphasized.copyWith(color: c.textPrimary))
                   : NdsPressable(
                       onPressed: () => _sort(i),
-                      semanticLabel: '${widget.columns[i].label}, '
+                      semanticLabel:
+                          '${widget.columns[i].label}, '
                           '${_sortColumn == i ? (_ascending ? 'sorted ascending' : 'sorted descending') : 'not sorted'}',
                       excludeChildSemantics: true,
                       builder: (context, s) => NdsFocusRing(
                         visible: s.focusVisible,
                         child: Row(
-                          mainAxisSize: MainAxisSize.min,
+                          mainAxisSize: .min,
                           children: [
                             Flexible(
                               child: Text(
                                 widget.columns[i].label,
                                 style: t.labelMediumEmphasized.copyWith(
                                   color: c.textPrimary,
-                                  decoration: s.hovered ? TextDecoration.underline : null,
+                                  decoration: s.hovered ? .underline : null,
                                 ),
                               ),
                             ),
@@ -457,8 +451,8 @@ class _NdsDataTableState<T> extends State<NdsDataTable<T>> {
                               _sortColumn != i
                                   ? NdsIcons.sortBoth
                                   : _ascending
-                                      ? NdsIcons.sortAsc
-                                      : NdsIcons.sortDesc,
+                                  ? NdsIcons.sortAsc
+                                  : NdsIcons.sortDesc,
                               size: NdsSpacing.s200,
                               color: _sortColumn == i ? c.textPrimary : c.textSecondary,
                             ),
@@ -473,8 +467,8 @@ class _NdsDataTableState<T> extends State<NdsDataTable<T>> {
     );
 
     final table = Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: .stretch,
+      mainAxisSize: .min,
       children: [
         header,
         for (final row in rows)
@@ -503,8 +497,8 @@ class _NdsDataTableState<T> extends State<NdsDataTable<T>> {
       container: true,
       label: widget.caption,
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: .stretch,
+        mainAxisSize: .min,
         children: [
           Text(widget.caption, style: t.titleSmall.copyWith(color: c.textPrimary)),
           const SizedBox(height: NdsSpacing.s150),
@@ -512,7 +506,7 @@ class _NdsDataTableState<T> extends State<NdsDataTable<T>> {
             builder: (context, constraints) {
               if (constraints.maxWidth >= widget.minWidth) return table;
               return SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
+                scrollDirection: .horizontal,
                 child: SizedBox(width: widget.minWidth, child: table),
               );
             },
@@ -536,7 +530,7 @@ class NdsContainer extends StatelessWidget {
       child: ConstrainedBox(
         constraints: BoxConstraints(maxWidth: layout.containerMax + layout.gridMargin * 2),
         child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: layout.gridMargin),
+          padding: .symmetric(horizontal: layout.gridMargin),
           child: child,
         ),
       ),
@@ -571,8 +565,8 @@ class NdsSpinner extends StatefulWidget {
 }
 
 class _NdsSpinnerState extends State<NdsSpinner> with SingleTickerProviderStateMixin {
-  late final AnimationController _controller =
-      AnimationController(vsync: this, duration: const Duration(seconds: 1))..repeat();
+  late final AnimationController _controller = AnimationController(vsync: this, duration: const Duration(seconds: 1))
+    ..repeat();
 
   @override
   void dispose() {

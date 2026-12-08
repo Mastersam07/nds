@@ -1,4 +1,3 @@
-import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import '../foundation/icon.dart';
@@ -73,27 +72,27 @@ class _NdsSearchFieldState extends State<NdsSearchField> with NdsTextFieldOwner<
           hovered: hovered,
         );
         final active = hasFocus && widget.enabled;
-        final borderWidth = state == NdsFieldState.active ? NdsBorderWidth.thick : NdsBorderWidth.thin;
+        final borderWidth = state == .active ? NdsBorderWidth.thick : NdsBorderWidth.thin;
         return Container(
           height: NdsSpacing.s500,
           decoration: ndsFieldDecoration(theme, state),
-          clipBehavior: Clip.antiAlias,
+          clipBehavior: .antiAlias,
           child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
+            crossAxisAlignment: .stretch,
             children: [
               Expanded(
                 child: Padding(
-                  padding: const EdgeInsets.only(left: NdsSpacing.s150, right: NdsSpacing.s100),
+                  padding: const .only(left: NdsSpacing.s150, right: NdsSpacing.s100),
                   child: Align(
-                    alignment: AlignmentDirectional.centerStart,
+                    alignment: .centerStart,
                     child: NdsEditable(
                       controller: controller,
                       focusNode: focusNode,
                       enabled: widget.enabled,
                       placeholder: widget.placeholder,
                       placeholderColor: c.textMuted,
-                      keyboardType: TextInputType.text,
-                      textInputAction: TextInputAction.search,
+                      keyboardType: .text,
+                      textInputAction: .search,
                       onChanged: widget.onChanged,
                       onSubmitted: (_) => _submit(),
                       semanticLabel: widget.label,
@@ -107,7 +106,7 @@ class _NdsSearchFieldState extends State<NdsSearchField> with NdsTextFieldOwner<
                   if (value.text.isEmpty || !widget.enabled) return const SizedBox.shrink();
                   return Center(
                     child: Padding(
-                      padding: const EdgeInsets.only(right: NdsSpacing.s050),
+                      padding: const .only(right: NdsSpacing.s050),
                       child: NdsPressable(
                         onPressed: () {
                           controller.clear();
@@ -143,13 +142,13 @@ class _NdsSearchFieldState extends State<NdsSearchField> with NdsTextFieldOwner<
                   final fg = !widget.enabled
                       ? c.textDisabled
                       : active
-                          ? c.primary.text
-                          : c.textPrimary;
+                      ? c.primary.text
+                      : c.textPrimary;
                   final divider = !widget.enabled
                       ? c.borderSubtle
                       : active
-                          ? c.primary.base
-                          : c.borderStrong;
+                      ? c.primary.base
+                      : c.borderStrong;
                   return NdsFocusRing(
                     visible: s.focusVisible,
                     inset: true,
@@ -157,9 +156,11 @@ class _NdsSearchFieldState extends State<NdsSearchField> with NdsTextFieldOwner<
                       width: NdsSpacing.s500 - borderWidth,
                       decoration: BoxDecoration(
                         color: fill,
-                        border: Border(left: BorderSide(color: divider, width: NdsBorderWidth.thin)),
+                        border: Border(
+                          left: BorderSide(color: divider, width: NdsBorderWidth.thin),
+                        ),
                       ),
-                      alignment: Alignment.center,
+                      alignment: .center,
                       child: NdsIcon(NdsIcons.search, size: NdsIconSize.md, color: fg),
                     ),
                   );
@@ -171,10 +172,6 @@ class _NdsSearchFieldState extends State<NdsSearchField> with NdsTextFieldOwner<
       },
     );
 
-    return NdsFieldLayout(
-      label: widget.showLabel ? widget.label : null,
-      enabled: widget.enabled,
-      control: control,
-    );
+    return NdsFieldLayout(label: widget.showLabel ? widget.label : null, enabled: widget.enabled, control: control);
   }
 }

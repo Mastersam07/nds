@@ -21,7 +21,7 @@ class NdsTextInput extends StatefulWidget {
     this.controller,
     this.focusNode,
     this.initialValue,
-    this.type = NdsTextInputType.text,
+    this.type = .text,
     this.placeholder,
     this.hint,
     this.errorText,
@@ -34,7 +34,7 @@ class NdsTextInput extends StatefulWidget {
     this.autofillHints,
     this.inputFormatters,
     this.textInputAction,
-    this.textCapitalization = TextCapitalization.none,
+    this.textCapitalization = .none,
     this.maxLength,
     this.width,
     this.onChanged,
@@ -96,20 +96,20 @@ class _NdsTextInputState extends State<NdsTextInput> with NdsTextFieldOwner<NdsT
   }
 
   TextInputType get _keyboard => switch (widget.type) {
-        NdsTextInputType.text => TextInputType.text,
-        NdsTextInputType.email => TextInputType.emailAddress,
-        NdsTextInputType.tel || NdsTextInputType.phone => TextInputType.phone,
-        NdsTextInputType.password => TextInputType.visiblePassword,
-        NdsTextInputType.number => TextInputType.number,
-        NdsTextInputType.url => TextInputType.url,
-      };
+    .text => .text,
+    .email => .emailAddress,
+    .tel || .phone => .phone,
+    .password => .visiblePassword,
+    .number => .number,
+    .url => .url,
+  };
 
   Iterable<String>? get _autofill =>
       widget.autofillHints ??
       switch (widget.type) {
-        NdsTextInputType.email => const [AutofillHints.email],
-        NdsTextInputType.tel || NdsTextInputType.phone => const [AutofillHints.telephoneNumberNational],
-        NdsTextInputType.password => const [AutofillHints.password],
+        .email => const [AutofillHints.email],
+        .tel || .phone => const [AutofillHints.telephoneNumberNational],
+        .password => const [AutofillHints.password],
         _ => null,
       };
 
@@ -117,7 +117,7 @@ class _NdsTextInputState extends State<NdsTextInput> with NdsTextFieldOwner<NdsT
   Widget build(BuildContext context) {
     final theme = NdsTheme.of(context);
     final c = theme.colors;
-    final isPhone = widget.type == NdsTextInputType.phone;
+    final isPhone = widget.type == .phone;
     final prefix = widget.prefixText ?? (isPhone ? '+234' : null);
     final hasError = widget.hasError || widget.errorText != null;
 
@@ -133,14 +133,14 @@ class _NdsTextInputState extends State<NdsTextInput> with NdsTextFieldOwner<NdsT
           height: NdsSpacing.s500,
           width: widget.width,
           decoration: ndsFieldDecoration(theme, state),
-          padding: EdgeInsets.symmetric(horizontal: isPhone ? NdsSpacing.s150 : 0),
+          padding: .symmetric(horizontal: isPhone ? NdsSpacing.s150 : 0),
           child: Row(
             children: [
               if (prefix != null)
                 Padding(
                   padding: isPhone
-                      ? const EdgeInsets.only(right: NdsSpacing.s100)
-                      : const EdgeInsets.symmetric(horizontal: NdsSpacing.s150),
+                      ? const .only(right: NdsSpacing.s100)
+                      : const .symmetric(horizontal: NdsSpacing.s150),
                   child: Text(
                     prefix,
                     style: theme.typography.bodyMedium.copyWith(
@@ -158,14 +158,13 @@ class _NdsTextInputState extends State<NdsTextInput> with NdsTextFieldOwner<NdsT
                     focusNode: focusNode,
                     enabled: widget.enabled,
                     placeholder: widget.placeholder,
-                    obscureText: widget.type == NdsTextInputType.password,
+                    obscureText: widget.type == .password,
                     keyboardType: _keyboard,
                     textInputAction: widget.textInputAction,
                     textCapitalization: widget.textCapitalization,
                     autofillHints: _autofill,
                     inputFormatters: [
-                      if (widget.type == NdsTextInputType.number || isPhone)
-                        FilteringTextInputFormatter.digitsOnly,
+                      if (widget.type == .number || isPhone) FilteringTextInputFormatter.digitsOnly,
                       ...?widget.inputFormatters,
                     ],
                     maxLength: widget.maxLength ?? (isPhone ? 10 : null),
@@ -189,7 +188,7 @@ class _NdsTextInputState extends State<NdsTextInput> with NdsTextFieldOwner<NdsT
       enabled: widget.enabled,
       hint: widget.hint,
       error: widget.errorText,
-      control: widget.width == null ? control : Align(alignment: AlignmentDirectional.centerStart, child: control),
+      control: widget.width == null ? control : Align(alignment: .centerStart, child: control),
     );
   }
 }
@@ -265,7 +264,7 @@ class _NdsTextareaState extends State<NdsTextarea> with NdsTextFieldOwner<NdsTex
         );
         return Container(
           decoration: ndsFieldDecoration(theme, state),
-          padding: const EdgeInsets.symmetric(horizontal: NdsSpacing.s150, vertical: NdsSpacing.s100),
+          padding: const .symmetric(horizontal: NdsSpacing.s150, vertical: NdsSpacing.s100),
           child: NdsEditable(
             controller: controller,
             focusNode: focusNode,
@@ -274,7 +273,7 @@ class _NdsTextareaState extends State<NdsTextarea> with NdsTextFieldOwner<NdsTex
             maxLines: 12,
             minLines: widget.rows,
             maxLength: maxLength,
-            textCapitalization: TextCapitalization.sentences,
+            textCapitalization: .sentences,
             onChanged: widget.onChanged,
             semanticLabel: widget.label,
           ),

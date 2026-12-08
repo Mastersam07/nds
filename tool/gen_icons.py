@@ -118,7 +118,7 @@ def convert(d):
             if rel:
                 ex, ey = x + ex, y + ey
             calls.append(
-                f"..arcToPoint(const Offset({fmt(ex)}, {fmt(ey)}), radius: const Radius.elliptical({fmt(abs(rx))}, {fmt(abs(ry))}), "
+                f"..arcToPoint(const Offset({fmt(ex)}, {fmt(ey)}), radius: const .elliptical({fmt(abs(rx))}, {fmt(abs(ry))}), "
                 f"rotation: {fmt(rot)}, largeArc: {'true' if large else 'false'}, clockwise: {'true' if sweep else 'false'})"
             )
             x, y = ex, ey
@@ -143,12 +143,12 @@ for attrs, body in symbols:
         evenodd = 'fill-rule="evenodd"' in tattrs
         if tag == "circle":
             cx, cy, r = (float(re.search(rf'\b{k}="([^"]+)"', tattrs).group(1)) for k in ("cx", "cy", "r"))
-            path = f"Path()..addOval(Rect.fromCircle(center: const Offset({fmt(cx)}, {fmt(cy)}), radius: {fmt(r)}))"
+            path = f"Path()..addOval(.fromCircle(center: const Offset({fmt(cx)}, {fmt(cy)}), radius: {fmt(r)}))"
         else:
             d = re.search(r'\sd="([^"]+)"', tattrs).group(1)
             path = "Path()" + "".join(convert(d))
             if evenodd:
-                path = f"({path})..fillType = PathFillType.evenOdd"
+                path = f"({path})..fillType = .evenOdd"
         shapes.append((path, float(stroke.group(1)) if stroke else None))
     entries.append((sid, vb, shapes))
 
@@ -168,7 +168,7 @@ for sid, vb, shapes in entries:
     name = camel(sid)
     lines.append(f"  static final NdsIconData {name} = NdsIconData(")
     lines.append(f"    name: '{sid}',")
-    lines.append(f"    viewBox: const Rect.fromLTWH({fmt(vb[0])}, {fmt(vb[1])}, {fmt(vb[2])}, {fmt(vb[3])}),")
+    lines.append(f"    viewBox: const .fromLTWH({fmt(vb[0])}, {fmt(vb[1])}, {fmt(vb[2])}, {fmt(vb[3])}),")
     lines.append("    shapes: [")
     for path, stroke in shapes:
         if stroke is None:

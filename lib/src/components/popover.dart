@@ -1,4 +1,3 @@
-import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 /// A panel that floats under an anchor, for menus that must not push the
@@ -51,7 +50,7 @@ class _NdsAnchoredPanelState extends State<NdsAnchoredPanel> {
 
   @override
   Widget build(BuildContext context) {
-    final escape = <ShortcutActivator, VoidCallback>{const SingleActivator(LogicalKeyboardKey.escape): _close};
+    final escape = <ShortcutActivator, VoidCallback>{const SingleActivator(.escape): _close};
     return OverlayPortal(
       controller: _portal,
       overlayChildBuilder: (context) {
@@ -59,11 +58,11 @@ class _NdsAnchoredPanelState extends State<NdsAnchoredPanel> {
         return CompositedTransformFollower(
           link: _link,
           showWhenUnlinked: false,
-          targetAnchor: widget.alignEnd ? Alignment.bottomRight : Alignment.bottomLeft,
-          followerAnchor: widget.alignEnd ? Alignment.topRight : Alignment.topLeft,
+          targetAnchor: widget.alignEnd ? .bottomRight : .bottomLeft,
+          followerAnchor: widget.alignEnd ? .topRight : .topLeft,
           offset: Offset(0, widget.gap),
           child: Align(
-            alignment: widget.alignEnd ? Alignment.topRight : Alignment.topLeft,
+            alignment: widget.alignEnd ? .topRight : .topLeft,
             child: TapRegion(
               groupId: _group,
               onTapOutside: (_) => _close(),

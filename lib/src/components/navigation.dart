@@ -32,7 +32,7 @@ class NdsBreadcrumb extends StatefulWidget {
     super.key,
     required this.items,
     required this.current,
-    this.mobile = NdsBreadcrumbMobile.parent,
+    this.mobile = .parent,
     this.collapse = true,
     this.semanticLabel = 'Breadcrumb',
     this.expandLabel = 'Show all breadcrumb levels',
@@ -71,7 +71,7 @@ class _NdsBreadcrumbState extends State<NdsBreadcrumb> {
           crumb.label,
           style: style.copyWith(
             color: s.hovered ? c.textPrimary : style.color,
-            decoration: s.hovered ? TextDecoration.underline : TextDecoration.none,
+            decoration: s.hovered ? .underline : .none,
             decorationColor: c.textPrimary,
           ),
         ),
@@ -86,7 +86,7 @@ class _NdsBreadcrumbState extends State<NdsBreadcrumb> {
     final t = theme.typography;
     final items = widget.items;
 
-    if (theme.layout.isMobile && widget.mobile == NdsBreadcrumbMobile.parent && items.isNotEmpty) {
+    if (theme.layout.isMobile && widget.mobile == .parent && items.isNotEmpty) {
       final parent = items.last;
       return Semantics(
         container: true,
@@ -99,21 +99,18 @@ class _NdsBreadcrumbState extends State<NdsBreadcrumb> {
           builder: (context, s) => ConstrainedBox(
             constraints: const BoxConstraints(minHeight: NdsSpacing.s600),
             child: Row(
-              mainAxisSize: MainAxisSize.min,
+              mainAxisSize: .min,
               children: [
                 NdsFocusRing(
                   visible: s.focusVisible,
                   child: Row(
-                    mainAxisSize: MainAxisSize.min,
+                    mainAxisSize: .min,
                     children: [
                       _caret(c.textPrimary, NdsIconSize.sm, 0.25),
                       const SizedBox(width: NdsSpacing.s050),
                       Text(
                         parent.label,
-                        style: t.labelSmall.copyWith(
-                          color: c.textPrimary,
-                          decoration: s.hovered ? TextDecoration.underline : null,
-                        ),
+                        style: t.labelSmall.copyWith(color: c.textPrimary, decoration: s.hovered ? .underline : null),
                       ),
                     ],
                   ),
@@ -133,38 +130,42 @@ class _NdsBreadcrumbState extends State<NdsBreadcrumb> {
       crumbs.add(_link(theme, item, linkStyle));
     }
     if (collapsed) {
-      crumbs.add(NdsPressable(
-        onPressed: () => setState(() => _expanded = true),
-        semanticLabel: widget.expandLabel,
-        excludeChildSemantics: true,
-        builder: (context, s) => NdsFocusRing(
-          visible: s.focusVisible,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: NdsSpacing.s050),
-            child: Text('…', style: t.labelSmall.copyWith(color: s.hovered ? c.textPrimary : c.textSecondary)),
+      crumbs.add(
+        NdsPressable(
+          onPressed: () => setState(() => _expanded = true),
+          semanticLabel: widget.expandLabel,
+          excludeChildSemantics: true,
+          builder: (context, s) => NdsFocusRing(
+            visible: s.focusVisible,
+            child: Padding(
+              padding: const .symmetric(horizontal: NdsSpacing.s050),
+              child: Text('…', style: t.labelSmall.copyWith(color: s.hovered ? c.textPrimary : c.textSecondary)),
+            ),
           ),
         ),
-      ));
+      );
     }
-    crumbs.add(Semantics(
-      label: '${widget.current}, current page',
-      excludeSemantics: true,
-      child: Text(widget.current, style: t.labelSmall.copyWith(color: c.textPrimary)),
-    ));
+    crumbs.add(
+      Semantics(
+        label: '${widget.current}, current page',
+        excludeSemantics: true,
+        child: Text(widget.current, style: t.labelSmall.copyWith(color: c.textPrimary)),
+      ),
+    );
 
     return Semantics(
       container: true,
       label: widget.semanticLabel,
       child: Wrap(
-        crossAxisAlignment: WrapCrossAlignment.center,
+        crossAxisAlignment: .center,
         spacing: NdsSpacing.s100,
         runSpacing: 0,
         children: [
           for (var i = 0; i < crumbs.length; i++)
             Padding(
-              padding: const EdgeInsets.symmetric(vertical: NdsSpacing.s050),
+              padding: const .symmetric(vertical: NdsSpacing.s050),
               child: Row(
-                mainAxisSize: MainAxisSize.min,
+                mainAxisSize: .min,
                 children: [
                   crumbs[i],
                   if (i < crumbs.length - 1) ...[
@@ -197,7 +198,7 @@ class NdsPagination extends StatelessWidget {
     required this.currentPage,
     required this.totalPages,
     required this.onPageChanged,
-    this.type = NdsPaginationType.numbered,
+    this.type = .numbered,
     this.previousLabel = 'Previous',
     this.nextLabel = 'Next',
     this.semanticLabel = 'Pagination',
@@ -216,13 +217,7 @@ class NdsPagination extends StatelessWidget {
     if (total <= 5 + siblings * 2 - 2) return [for (var i = 1; i <= total; i++) i];
     final start = (current - siblings).clamp(2, total - 1).toInt();
     final end = (current + siblings).clamp(2, total - 1).toInt();
-    return [
-      1,
-      if (start > 2) null,
-      for (var i = start; i <= end; i++) i,
-      if (end < total - 1) null,
-      total,
-    ];
+    return [1, if (start > 2) null, for (var i = start; i <= end; i++) i, if (end < total - 1) null, total];
   }
 
   Widget _cell(
@@ -245,14 +240,14 @@ class NdsPagination extends StatelessWidget {
         visible: s.focusVisible,
         child: NdsAnimatedBox(
           constraints: BoxConstraints(minWidth: size, minHeight: size),
-          padding: const EdgeInsets.symmetric(horizontal: NdsSpacing.s150),
+          padding: const .symmetric(horizontal: NdsSpacing.s150),
           decoration: BoxDecoration(
             color: current
                 ? c.primary.subtle
                 : s.hovered
-                    ? c.tertiary.hover
-                    : c.tertiary.hover.withValues(alpha: 0),
-            borderRadius: const BorderRadius.all(Radius.circular(NdsRadius.r050)),
+                ? c.tertiary.hover
+                : c.tertiary.hover.withValues(alpha: 0),
+            borderRadius: const .all(.circular(NdsRadius.r050)),
           ),
           child: Center(widthFactor: 1, heightFactor: 1, child: child),
         ),
@@ -273,7 +268,7 @@ class NdsPagination extends StatelessWidget {
     Widget arrowCell(bool next) {
       final enabled = next ? hasNext : hasPrev;
       final label = next ? nextLabel : previousLabel;
-      final showLabel = wide || type == NdsPaginationType.prevNext;
+      final showLabel = wide || type == .prevNext;
       final icon = NdsIcon(next ? NdsIcons.arrowRight : NdsIcons.arrowLeft, color: c.textPrimary);
       return Opacity(
         opacity: enabled ? 1 : 0,
@@ -286,10 +281,16 @@ class NdsPagination extends StatelessWidget {
               onPressed: () => onPageChanged(next ? currentPage + 1 : currentPage - 1),
               semantic: '$label page',
               child: Row(
-                mainAxisSize: MainAxisSize.min,
+                mainAxisSize: .min,
                 children: next
-                    ? [if (showLabel) ...[Text(label, style: text), const SizedBox(width: NdsSpacing.s100)], icon]
-                    : [icon, if (showLabel) ...[const SizedBox(width: NdsSpacing.s100), Text(label, style: text)]],
+                    ? [
+                        if (showLabel) ...[Text(label, style: text), const SizedBox(width: NdsSpacing.s100)],
+                        icon,
+                      ]
+                    : [
+                        icon,
+                        if (showLabel) ...[const SizedBox(width: NdsSpacing.s100), Text(label, style: text)],
+                      ],
               ),
             ),
           ),
@@ -298,35 +299,36 @@ class NdsPagination extends StatelessWidget {
     }
 
     final middle = <Widget>[];
-    if (type == NdsPaginationType.prevNext) {
-      middle.add(Padding(
-        padding: const EdgeInsets.symmetric(horizontal: NdsSpacing.s100),
-        child: Text('Page $currentPage of $totalPages', style: t.bodySmall.copyWith(color: c.textSecondary)),
-      ));
+    if (type == .prevNext) {
+      middle.add(
+        Padding(
+          padding: const .symmetric(horizontal: NdsSpacing.s100),
+          child: Text('Page $currentPage of $totalPages', style: t.bodySmall.copyWith(color: c.textSecondary)),
+        ),
+      );
     } else {
-      final pages = wide
-          ? pageWindow(currentPage, totalPages)
-          : pageWindow(currentPage, totalPages, siblings: 0);
+      final pages = wide ? pageWindow(currentPage, totalPages) : pageWindow(currentPage, totalPages, siblings: 0);
       for (final p in pages) {
         if (p == null) {
-          middle.add(Padding(
-            padding: const EdgeInsets.symmetric(horizontal: NdsSpacing.s050),
-            child: ExcludeSemantics(child: Text('…', style: t.bodyMedium.copyWith(color: c.textSecondary))),
-          ));
+          middle.add(
+            Padding(
+              padding: const .symmetric(horizontal: NdsSpacing.s050),
+              child: ExcludeSemantics(
+                child: Text('…', style: t.bodyMedium.copyWith(color: c.textSecondary)),
+              ),
+            ),
+          );
         } else {
           final current = p == currentPage;
-          middle.add(_cell(
-            theme,
-            onPressed: () => onPageChanged(p),
-            current: current,
-            semantic: current ? 'Page $p, current page' : 'Page $p',
-            child: Text(
-              '$p',
-              style: current
-                  ? t.bodyMediumEmphasized.copyWith(color: c.brand900)
-                  : text,
+          middle.add(
+            _cell(
+              theme,
+              onPressed: () => onPageChanged(p),
+              current: current,
+              semantic: current ? 'Page $p, current page' : 'Page $p',
+              child: Text('$p', style: current ? t.bodyMediumEmphasized.copyWith(color: c.brand900) : text),
             ),
-          ));
+          );
         }
       }
     }
@@ -335,7 +337,7 @@ class NdsPagination extends StatelessWidget {
       container: true,
       label: semanticLabel,
       child: Wrap(
-        crossAxisAlignment: WrapCrossAlignment.center,
+        crossAxisAlignment: .center,
         spacing: NdsSpacing.s050,
         runSpacing: NdsSpacing.s050,
         children: [arrowCell(false), ...middle, arrowCell(true)],
@@ -369,7 +371,7 @@ class NdsStepper extends StatelessWidget {
     super.key,
     required this.steps,
     this.currentStep,
-    this.layout = NdsStepperLayout.inline,
+    this.layout = .inline,
     this.semanticLabel = 'Progress',
   });
 
@@ -382,20 +384,20 @@ class NdsStepper extends StatelessWidget {
 
   NdsStepState _state(int i) {
     final cur = currentStep;
-    if (steps[i].hasError) return NdsStepState.error;
-    if (cur == null) return NdsStepState.explainer;
-    if (i < cur) return NdsStepState.complete;
-    if (i == cur) return NdsStepState.current;
-    return NdsStepState.upcoming;
+    if (steps[i].hasError) return .error;
+    if (cur == null) return .explainer;
+    if (i < cur) return .complete;
+    if (i == cur) return .current;
+    return .upcoming;
   }
 
   String _semantic(int i) {
     final state = switch (_state(i)) {
-      NdsStepState.complete => 'completed',
-      NdsStepState.current => 'current step',
-      NdsStepState.upcoming => 'not started',
-      NdsStepState.error => 'has a problem',
-      NdsStepState.explainer => '',
+      .complete => 'completed',
+      .current => 'current step',
+      .upcoming => 'not started',
+      .error => 'has a problem',
+      .explainer => '',
     };
     final base = 'Step ${i + 1} of ${steps.length}: ${steps[i].label}';
     return state.isEmpty ? base : '$base, $state';
@@ -409,38 +411,35 @@ class NdsStepper extends StatelessWidget {
     final iconSize = big ? 18.0 : 14.0;
     final state = _state(i);
     return switch (state) {
-      NdsStepState.complete => Container(
-          width: size,
-          height: size,
-          decoration: BoxDecoration(color: c.primary.base, shape: BoxShape.circle),
-          alignment: Alignment.center,
-          child: NdsIcon(NdsIcons.check, size: iconSize, color: c.primary.text),
+      .complete => Container(
+        width: size,
+        height: size,
+        decoration: BoxDecoration(color: c.primary.base, shape: .circle),
+        alignment: .center,
+        child: NdsIcon(NdsIcons.check, size: iconSize, color: c.primary.text),
+      ),
+      .error => NdsIcon(NdsIcons.error, size: size, color: c.error.surface),
+      .explainer => Container(
+        width: size,
+        height: size,
+        decoration: BoxDecoration(color: c.textPrimary, shape: .circle),
+        alignment: .center,
+        child: Text('${i + 1}', style: numberStyle.copyWith(color: c.textWhite)),
+      ),
+      .current || .upcoming => Container(
+        width: size,
+        height: size,
+        decoration: BoxDecoration(
+          color: c.surfaceCanvas,
+          shape: .circle,
+          border: .all(color: state == .current ? c.primary.border : c.borderStrong, width: NdsBorderWidth.thick),
         ),
-      NdsStepState.error => NdsIcon(NdsIcons.error, size: size, color: c.error.surface),
-      NdsStepState.explainer => Container(
-          width: size,
-          height: size,
-          decoration: BoxDecoration(color: c.textPrimary, shape: BoxShape.circle),
-          alignment: Alignment.center,
-          child: Text('${i + 1}', style: numberStyle.copyWith(color: c.textWhite)),
+        alignment: .center,
+        child: Text(
+          '${i + 1}',
+          style: numberStyle.copyWith(color: state == .current ? c.textPrimary : c.textSecondary),
         ),
-      NdsStepState.current || NdsStepState.upcoming => Container(
-          width: size,
-          height: size,
-          decoration: BoxDecoration(
-            color: c.surfaceCanvas,
-            shape: BoxShape.circle,
-            border: Border.all(
-              color: state == NdsStepState.current ? c.primary.border : c.borderStrong,
-              width: NdsBorderWidth.thick,
-            ),
-          ),
-          alignment: Alignment.center,
-          child: Text(
-            '${i + 1}',
-            style: numberStyle.copyWith(color: state == NdsStepState.current ? c.textPrimary : c.textSecondary),
-          ),
-        ),
+      ),
     };
   }
 
@@ -449,19 +448,17 @@ class NdsStepper extends StatelessWidget {
     final t = theme.typography;
     final state = _state(i);
     if (big) {
-      return t.titleSmall.copyWith(
-        color: layout == NdsStepperLayout.vertical && state == NdsStepState.upcoming ? c.textSecondary : c.textPrimary,
-      );
+      return t.titleSmall.copyWith(color: layout == .vertical && state == .upcoming ? c.textSecondary : c.textPrimary);
     }
-    final emphasized = state == NdsStepState.current || state == NdsStepState.error;
+    final emphasized = state == .current || state == .error;
     return (emphasized ? t.labelMediumEmphasized : t.labelMedium).copyWith(
-      color: state == NdsStepState.upcoming ? c.textSecondary : c.textPrimary,
+      color: state == .upcoming ? c.textSecondary : c.textPrimary,
     );
   }
 
   Color _connector(NdsThemeData theme, int i) {
     final c = theme.colors;
-    return _state(i) == NdsStepState.complete ? c.primary.border : c.borderDefault;
+    return _state(i) == .complete ? c.primary.border : c.borderDefault;
   }
 
   @override
@@ -471,101 +468,144 @@ class NdsStepper extends StatelessWidget {
     final t = theme.typography;
     final n = steps.length;
 
-    Widget body;
-    switch (layout) {
-      case NdsStepperLayout.compact:
-        final cur = (currentStep ?? 0).clamp(0, n - 1).toInt();
-        body = Semantics(
-          label: _semantic(cur),
-          excludeSemantics: true,
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 343),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text('Step ${cur + 1} of $n', style: t.bodySmall.copyWith(color: c.textSecondary)),
-                const SizedBox(height: NdsSpacing.s100),
-                Text(steps[cur].label, style: t.titleSmall.copyWith(color: c.textPrimary)),
-                const SizedBox(height: NdsSpacing.s100),
-                ClipRRect(
-                  borderRadius: const BorderRadius.all(Radius.circular(NdsRadius.r025)),
-                  child: SizedBox(
-                    height: NdsSpacing.s050,
-                    child: Stack(
-                      children: [
-                        Positioned.fill(child: ColoredBox(color: c.surfaceMuted)),
-                        FractionallySizedBox(
-                          widthFactor: (cur + 1) / n,
-                          heightFactor: 1,
-                          child: ColoredBox(color: c.primary.base),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        );
-      case NdsStepperLayout.inline:
-        body = SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          child: Row(
+    final cur = (currentStep ?? 0).clamp(0, n - 1).toInt();
+    final body = switch (layout) {
+      .compact => Semantics(
+        label: _semantic(cur),
+        excludeSemantics: true,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 343),
+          child: Column(
+            crossAxisAlignment: .stretch,
+            mainAxisSize: .min,
             children: [
-              for (var i = 0; i < n; i++) ...[
-                Semantics(
-                  label: _semantic(i),
-                  excludeSemantics: true,
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
+              Text('Step ${cur + 1} of $n', style: t.bodySmall.copyWith(color: c.textSecondary)),
+              const SizedBox(height: NdsSpacing.s100),
+              Text(steps[cur].label, style: t.titleSmall.copyWith(color: c.textPrimary)),
+              const SizedBox(height: NdsSpacing.s100),
+              ClipRRect(
+                borderRadius: const .all(.circular(NdsRadius.r025)),
+                child: SizedBox(
+                  height: NdsSpacing.s050,
+                  child: Stack(
                     children: [
-                      _marker(theme, i, NdsSpacing.s300),
-                      const SizedBox(width: NdsSpacing.s100),
-                      Text(steps[i].label, style: _labelStyle(theme, i, big: false)),
+                      Positioned.fill(child: ColoredBox(color: c.surfaceMuted)),
+                      FractionallySizedBox(
+                        widthFactor: (cur + 1) / n,
+                        heightFactor: 1,
+                        child: ColoredBox(color: c.primary.base),
+                      ),
                     ],
                   ),
                 ),
-                if (i < n - 1) ...[
-                  const SizedBox(width: NdsSpacing.s150),
-                  Container(
-                    width: NdsSpacing.s600,
-                    height: NdsBorderWidth.thick,
-                    color: _state(i) == NdsStepState.error ? c.borderDefault : _connector(theme, i),
-                  ),
-                  const SizedBox(width: NdsSpacing.s150),
-                ],
-              ],
+              ),
             ],
           ),
-        );
-      case NdsStepperLayout.stacked:
-        body = Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
+        ),
+      ),
+      .inline => SingleChildScrollView(
+        scrollDirection: .horizontal,
+        child: Row(
           children: [
-            for (var i = 0; i < n; i++)
-              Expanded(
-                child: Semantics(
-                  label: _semantic(i),
-                  excludeSemantics: true,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
+            for (var i = 0; i < n; i++) ...[
+              Semantics(
+                label: _semantic(i),
+                excludeSemantics: true,
+                child: Row(
+                  mainAxisSize: .min,
+                  children: [
+                    _marker(theme, i, NdsSpacing.s300),
+                    const SizedBox(width: NdsSpacing.s100),
+                    Text(steps[i].label, style: _labelStyle(theme, i, big: false)),
+                  ],
+                ),
+              ),
+              if (i < n - 1) ...[
+                const SizedBox(width: NdsSpacing.s150),
+                Container(
+                  width: NdsSpacing.s600,
+                  height: NdsBorderWidth.thick,
+                  color: _state(i) == .error ? c.borderDefault : _connector(theme, i),
+                ),
+                const SizedBox(width: NdsSpacing.s150),
+              ],
+            ],
+          ],
+        ),
+      ),
+      .stacked => Row(
+        crossAxisAlignment: .start,
+        children: [
+          for (var i = 0; i < n; i++)
+            Expanded(
+              child: Semantics(
+                label: _semantic(i),
+                excludeSemantics: true,
+                child: Column(
+                  crossAxisAlignment: .start,
+                  children: [
+                    Row(
+                      children: [
+                        _marker(theme, i, NdsSpacing.s400),
+                        if (i < n - 1) ...[
+                          const SizedBox(width: NdsSpacing.s200),
+                          Expanded(
+                            child: Container(height: NdsBorderWidth.thick, color: _connector(theme, i)),
+                          ),
+                          const SizedBox(width: NdsSpacing.s200),
+                        ],
+                      ],
+                    ),
+                    const SizedBox(height: NdsSpacing.s200),
+                    Padding(
+                      padding: const EdgeInsetsDirectional.only(end: NdsSpacing.s300),
+                      child: Column(
+                        crossAxisAlignment: .start,
                         children: [
-                          _marker(theme, i, NdsSpacing.s400),
-                          if (i < n - 1) ...[
-                            const SizedBox(width: NdsSpacing.s200),
-                            Expanded(child: Container(height: NdsBorderWidth.thick, color: _connector(theme, i))),
-                            const SizedBox(width: NdsSpacing.s200),
+                          Text(steps[i].label, style: _labelStyle(theme, i, big: true)),
+                          if (steps[i].description != null) ...[
+                            const SizedBox(height: NdsSpacing.s100),
+                            Text(steps[i].description!, style: t.bodyMedium.copyWith(color: c.textSecondary)),
                           ],
                         ],
                       ),
-                      const SizedBox(height: NdsSpacing.s200),
-                      Padding(
-                        padding: const EdgeInsetsDirectional.only(end: NdsSpacing.s300),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+        ],
+      ),
+      .vertical => Column(
+        crossAxisAlignment: .stretch,
+        mainAxisSize: .min,
+        children: [
+          for (var i = 0; i < n; i++)
+            Semantics(
+              label: _semantic(i),
+              excludeSemantics: true,
+              child: IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: .stretch,
+                  children: [
+                    Column(
+                      children: [
+                        _marker(theme, i, NdsSpacing.s400),
+                        if (i < n - 1) ...[
+                          const SizedBox(height: NdsSpacing.s050),
+                          Expanded(
+                            child: Container(width: NdsBorderWidth.thick, color: _connector(theme, i)),
+                          ),
+                          const SizedBox(height: NdsSpacing.s050),
+                        ],
+                      ],
+                    ),
+                    const SizedBox(width: NdsSpacing.s200),
+                    Expanded(
+                      child: Padding(
+                        padding: const .only(top: NdsSpacing.s050, bottom: NdsSpacing.s400),
                         child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
+                          crossAxisAlignment: .start,
                           children: [
                             Text(steps[i].label, style: _labelStyle(theme, i, big: true)),
                             if (steps[i].description != null) ...[
@@ -575,58 +615,14 @@ class NdsStepper extends StatelessWidget {
                           ],
                         ),
                       ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
               ),
-          ],
-        );
-      case NdsStepperLayout.vertical:
-        body = Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            for (var i = 0; i < n; i++)
-              Semantics(
-                label: _semantic(i),
-                excludeSemantics: true,
-                child: IntrinsicHeight(
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Column(
-                        children: [
-                          _marker(theme, i, NdsSpacing.s400),
-                          if (i < n - 1) ...[
-                            const SizedBox(height: NdsSpacing.s050),
-                            Expanded(child: Container(width: NdsBorderWidth.thick, color: _connector(theme, i))),
-                            const SizedBox(height: NdsSpacing.s050),
-                          ],
-                        ],
-                      ),
-                      const SizedBox(width: NdsSpacing.s200),
-                      Expanded(
-                        child: Padding(
-                          padding: const EdgeInsets.only(top: NdsSpacing.s050, bottom: NdsSpacing.s400),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(steps[i].label, style: _labelStyle(theme, i, big: true)),
-                              if (steps[i].description != null) ...[
-                                const SizedBox(height: NdsSpacing.s100),
-                                Text(steps[i].description!, style: t.bodyMedium.copyWith(color: c.textSecondary)),
-                              ],
-                            ],
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-          ],
-        );
-    }
+            ),
+        ],
+      ),
+    };
     return Semantics(container: true, label: semanticLabel, child: body);
   }
 }

@@ -44,17 +44,15 @@ class NdsLockup extends StatelessWidget {
     this.semanticLabel,
     this.mobile,
     this.prefix = 'Federal Ministry of',
-  })  : assert(
-          coatOfArms != null ||
-              type == NdsLockupType.sealName ||
-              type == NdsLockupType.governmentService,
-          'Ministry, agency and logo-with-name lockups need the coat of arms.',
-        ),
-        assert(
-          logo != null || (type != NdsLockupType.logoWithName && type != NdsLockupType.governmentService),
-          'Logo-with-name and government-service lockups need a logo.',
-        ),
-        assert(seal != null || type != NdsLockupType.sealName, 'Seal + name lockups need a seal.');
+  }) : assert(
+         coatOfArms != null || type == .sealName || type == .governmentService,
+         'Ministry, agency and logo-with-name lockups need the coat of arms.',
+       ),
+       assert(
+         logo != null || (type != .logoWithName && type != .governmentService),
+         'Logo-with-name and government-service lockups need a logo.',
+       ),
+       assert(seal != null || type != .sealName, 'Seal + name lockups need a seal.');
 
   final NdsLockupType type;
 
@@ -85,75 +83,91 @@ class NdsLockup extends StatelessWidget {
     final m = mobile ?? theme.layout.isMobile;
     // Masthead sizes are an approved exception to the type scale.
     final gap = m ? NdsSpacing.s150 : NdsSpacing.s200;
-    final nameMax = type == NdsLockupType.sealName ? (m ? 249.0 : 520.0) : (m ? 249.0 : 440.0);
+    final nameMax = type == .sealName ? (m ? 249.0 : 520.0) : (m ? 249.0 : 440.0);
     final coatSize = m ? const Size(47, 40) : const Size(66, 56);
     final dividerHeight = m ? 36.0 : 48.0;
     final nameSize = m ? 17.0 : 22.0;
     final nameLine = m ? 19.0 : 23.0;
     final tracking = m ? -0.495 : -0.66;
     final sealSize = m ? 52.0 : 72.0;
-    final logoHeight = type == NdsLockupType.governmentService ? (m ? 40.0 : 56.0) : (m ? 30.0 : 44.0);
-    final fullName = type == NdsLockupType.ministry ? '$prefix $name' : name;
+    final logoHeight = type == .governmentService ? (m ? 40.0 : 56.0) : (m ? 30.0 : 44.0);
+    final fullName = type == .ministry ? '$prefix $name' : name;
 
     return NdsPressable(
       onPressed: onPressed,
       isLink: true,
       semanticLabel: semanticLabel ?? '$fullName, home',
       excludeChildSemantics: true,
-      mouseCursor: onPressed == null ? MouseCursor.defer : null,
+      mouseCursor: onPressed == null ? .defer : null,
       builder: (context, s) {
-        final nameStyle = theme.font(theme.typography.titleSmall.copyWith(
-          fontSize: nameSize,
-          height: nameLine / nameSize,
-          letterSpacing: tracking,
-          fontWeight: FontWeight.w700,
-        )).copyWith(
-          color: c.textPrimary,
-          decoration: s.hovered ? TextDecoration.underline : TextDecoration.none,
-          decorationColor: c.textPrimary,
-          decorationThickness: 1,
-        );
-        final prefixStyle = theme.font(theme.typography.labelSmall.copyWith(
-          fontSize: 10,
-          height: 12 / 10,
-          fontWeight: FontWeight.w700,
-        )).copyWith(color: c.textSecondary);
+        final nameStyle = theme
+            .font(
+              theme.typography.titleSmall.copyWith(
+                fontSize: nameSize,
+                height: nameLine / nameSize,
+                letterSpacing: tracking,
+                fontWeight: .w700,
+              ),
+            )
+            .copyWith(
+              color: c.textPrimary,
+              decoration: s.hovered ? .underline : .none,
+              decorationColor: c.textPrimary,
+              decorationThickness: 1,
+            );
+        final prefixStyle = theme
+            .font(theme.typography.labelSmall.copyWith(fontSize: 10, height: 12 / 10, fontWeight: .w700))
+            .copyWith(color: c.textSecondary);
 
-        Widget mark(Widget child, Size size) =>
-            SizedBox.fromSize(size: size, child: FittedBox(fit: BoxFit.contain, child: child));
+        Widget mark(Widget child, Size size) => SizedBox.fromSize(
+          size: size,
+          child: FittedBox(fit: .contain, child: child),
+        );
         final divider = Container(width: NdsBorderWidth.thin, height: dividerHeight, color: c.borderDivider);
         Widget text({bool withPrefix = false}) => Flexible(
-              child: ConstrainedBox(
-                constraints: BoxConstraints(maxWidth: nameMax),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    if (withPrefix) ...[
-                      Text(prefix.toUpperCase(), style: prefixStyle),
-                      const SizedBox(height: NdsSpacing.s050),
-                    ],
-                    Text(name, style: nameStyle),
-                  ],
-                ),
-              ),
-            );
+          child: ConstrainedBox(
+            constraints: BoxConstraints(maxWidth: nameMax),
+            child: Column(
+              crossAxisAlignment: .start,
+              mainAxisSize: .min,
+              children: [
+                if (withPrefix) ...[
+                  Text(prefix.toUpperCase(), style: prefixStyle),
+                  const SizedBox(height: NdsSpacing.s050),
+                ],
+                Text(name, style: nameStyle),
+              ],
+            ),
+          ),
+        );
         Widget logoBox() => SizedBox(
-              height: logoHeight,
-              child: FittedBox(fit: BoxFit.contain, alignment: Alignment.centerLeft, child: logo),
-            );
+          height: logoHeight,
+          child: FittedBox(fit: .contain, alignment: .centerLeft, child: logo),
+        );
 
         final children = switch (type) {
-          NdsLockupType.ministry => [mark(coatOfArms!, coatSize), SizedBox(width: gap), divider, SizedBox(width: gap), text(withPrefix: true)],
-          NdsLockupType.agency => [mark(coatOfArms!, coatSize), SizedBox(width: gap), divider, SizedBox(width: gap), text()],
-          NdsLockupType.logoWithName => [mark(coatOfArms!, coatSize), SizedBox(width: gap), divider, SizedBox(width: gap), logoBox()],
-          NdsLockupType.sealName => [mark(seal!, Size.square(sealSize)), SizedBox(width: gap), text()],
-          NdsLockupType.governmentService => [logoBox()],
+          .ministry => [
+            mark(coatOfArms!, coatSize),
+            SizedBox(width: gap),
+            divider,
+            SizedBox(width: gap),
+            text(withPrefix: true),
+          ],
+          .agency => [mark(coatOfArms!, coatSize), SizedBox(width: gap), divider, SizedBox(width: gap), text()],
+          .logoWithName => [
+            mark(coatOfArms!, coatSize),
+            SizedBox(width: gap),
+            divider,
+            SizedBox(width: gap),
+            logoBox(),
+          ],
+          .sealName => [mark(seal!, .square(sealSize)), SizedBox(width: gap), text()],
+          .governmentService => [logoBox()],
         };
         return NdsFocusRing(
           visible: s.focusVisible,
-          borderRadius: const BorderRadius.all(Radius.circular(NdsRadius.r025)),
-          child: Row(mainAxisSize: MainAxisSize.min, children: children),
+          borderRadius: const .all(.circular(NdsRadius.r025)),
+          child: Row(mainAxisSize: .min, children: children),
         );
       },
     );

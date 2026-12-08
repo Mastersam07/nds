@@ -10,7 +10,7 @@ class LeadershipPreviewExample extends StatelessWidget {
     return NdsMeetTheLeadership(
       title: 'Meet the leadership',
       lead: 'The people who run the ministry and its departments.',
-      view: NdsLeadershipView.preview,
+      view: .preview,
       onViewAll: () {},
       // In protocol order, not alphabetical.
       people: [

@@ -39,11 +39,7 @@ class NdsActionColors {
 
 @immutable
 class NdsStatusColors {
-  const NdsStatusColors({
-    required this.background,
-    required this.surface,
-    required this.border,
-  });
+  const NdsStatusColors({required this.background, required this.surface, required this.border});
 
   /// Panel background.
   final Color background;
@@ -145,28 +141,12 @@ class NdsColors {
       text: Color(0xFF1C1C1C),
       disabled: Color(0xFFEBEBEB),
     ),
-    info: NdsStatusColors(
-      background: Color(0xFFF4F7FE),
-      surface: Color(0xFF235BE6),
-      border: Color(0xFFD5E1FA),
-    ),
+    info: NdsStatusColors(background: Color(0xFFF4F7FE), surface: Color(0xFF235BE6), border: Color(0xFFD5E1FA)),
     infoHover: Color(0xFF1D49BF),
     infoPressed: Color(0xFF183A99),
-    success: NdsStatusColors(
-      background: Color(0xFFE6F5EE),
-      surface: Color(0xFF007345),
-      border: Color(0xFF99D5B8),
-    ),
-    warning: NdsStatusColors(
-      background: Color(0xFFFFFBEB),
-      surface: Color(0xFFA16207),
-      border: Color(0xFFFEF08A),
-    ),
-    error: NdsStatusColors(
-      background: Color(0xFFFFF5F5),
-      surface: Color(0xFFD32F2F),
-      border: Color(0xFFFDD8D8),
-    ),
+    success: NdsStatusColors(background: Color(0xFFE6F5EE), surface: Color(0xFF007345), border: Color(0xFF99D5B8)),
+    warning: NdsStatusColors(background: Color(0xFFFFFBEB), surface: Color(0xFFA16207), border: Color(0xFFFEF08A)),
+    error: NdsStatusColors(background: Color(0xFFFFF5F5), surface: Color(0xFFD32F2F), border: Color(0xFFFDD8D8)),
     brand900: NdsPalette.brand900,
     scrim: Color(0x80171717),
   );
@@ -221,11 +201,11 @@ class NdsColors {
   Color get staticNaijaYellow => NdsPalette.naijaYellow;
 
   NdsStatusColors status(NdsStatus status) => switch (status) {
-        NdsStatus.info => info,
-        NdsStatus.success => success,
-        NdsStatus.warning => warning,
-        NdsStatus.error => error,
-      };
+    .info => info,
+    .success => success,
+    .warning => warning,
+    .error => error,
+  };
 
   NdsColors copyWith({
     Color? textPrimary,
@@ -306,15 +286,15 @@ class NdsColors {
       borderDivider: c(a.borderDivider, b.borderDivider),
       borderDark: c(a.borderDark, b.borderDark),
       borderFocus: c(a.borderFocus, b.borderFocus),
-      primary: NdsActionColors.lerp(a.primary, b.primary, t),
-      secondary: NdsActionColors.lerp(a.secondary, b.secondary, t),
-      tertiary: NdsActionColors.lerp(a.tertiary, b.tertiary, t),
-      info: NdsStatusColors.lerp(a.info, b.info, t),
+      primary: .lerp(a.primary, b.primary, t),
+      secondary: .lerp(a.secondary, b.secondary, t),
+      tertiary: .lerp(a.tertiary, b.tertiary, t),
+      info: .lerp(a.info, b.info, t),
       infoHover: c(a.infoHover, b.infoHover),
       infoPressed: c(a.infoPressed, b.infoPressed),
-      success: NdsStatusColors.lerp(a.success, b.success, t),
-      warning: NdsStatusColors.lerp(a.warning, b.warning, t),
-      error: NdsStatusColors.lerp(a.error, b.error, t),
+      success: .lerp(a.success, b.success, t),
+      warning: .lerp(a.warning, b.warning, t),
+      error: .lerp(a.error, b.error, t),
       brand900: c(a.brand900, b.brand900),
       scrim: c(a.scrim, b.scrim),
     );

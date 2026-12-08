@@ -10,9 +10,9 @@ enum NdsDevice {
   desktop;
 
   static NdsDevice fromWidth(double width) {
-    if (width >= NdsBreakpoints.desktop) return NdsDevice.desktop;
-    if (width >= NdsBreakpoints.tablet) return NdsDevice.tablet;
-    return NdsDevice.mobile;
+    if (width >= NdsBreakpoints.desktop) return .desktop;
+    if (width >= NdsBreakpoints.tablet) return .tablet;
+    return .mobile;
   }
 }
 
@@ -34,10 +34,10 @@ class NdsLayout {
   });
 
   factory NdsLayout.forDevice(NdsDevice device) => switch (device) {
-        NdsDevice.mobile => _mobileLayout,
-        NdsDevice.tablet => _tabletLayout,
-        NdsDevice.desktop => _desktopLayout,
-      };
+    .mobile => _mobileLayout,
+    .tablet => _tabletLayout,
+    .desktop => _desktopLayout,
+  };
 
   final NdsDevice device;
   final int gridColumns;
@@ -63,6 +63,6 @@ class NdsLayout {
   /// Top navigation bar height.
   final double navHeight;
 
-  bool get isMobile => device == NdsDevice.mobile;
-  bool get isWide => device != NdsDevice.mobile;
+  bool get isMobile => device == .mobile;
+  bool get isWide => device != .mobile;
 }

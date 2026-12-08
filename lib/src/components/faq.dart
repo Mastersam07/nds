@@ -71,14 +71,14 @@ class NdsFaq extends StatelessWidget {
     );
 
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: .start,
+      mainAxisSize: .min,
       children: [
         Semantics(
           header: true,
           child: Text(
             title,
-            style: theme.font(t.headlineLarge.copyWith(fontWeight: FontWeight.w700)).copyWith(color: c.textPrimary),
+            style: theme.font(t.headlineLarge.copyWith(fontWeight: .w700)).copyWith(color: c.textPrimary),
           ),
         ),
         if (body != null) ...[
@@ -98,7 +98,7 @@ class NdsFaq extends StatelessWidget {
                   label: topic.label,
                   showHeading: false,
                   content: Padding(
-                    padding: const EdgeInsets.only(top: NdsSpacing.s200),
+                    padding: const .only(top: NdsSpacing.s200),
                     child: questions(topic.items),
                   ),
                 ),

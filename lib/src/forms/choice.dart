@@ -24,16 +24,15 @@ Widget _choiceRow({
 }) {
   final c = theme.colors;
   return Row(
-    mainAxisSize: MainAxisSize.min,
-    crossAxisAlignment: CrossAxisAlignment.center,
+    mainAxisSize: .min,
+    crossAxisAlignment: .center,
     children: [
       control,
       const SizedBox(width: NdsSpacing.s100),
       Flexible(
         child: Text(
           label,
-          style: (labelStyle ?? theme.typography.bodyMedium)
-              .copyWith(color: enabled ? c.textPrimary : c.textDisabled),
+          style: (labelStyle ?? theme.typography.bodyMedium).copyWith(color: enabled ? c.textPrimary : c.textDisabled),
         ),
       ),
     ],
@@ -66,14 +65,14 @@ class NdsCheckbox extends StatelessWidget {
     final theme = NdsTheme.of(context);
     final c = theme.colors;
     final enabled = onChanged != null;
-    const radius = BorderRadius.all(Radius.circular(NdsRadius.r050));
+    const radius = BorderRadius.all(.circular(NdsRadius.r050));
     return NdsPressable(
       onPressed: enabled ? () => onChanged!(!value) : null,
       isButton: false,
       checked: value,
       semanticLabel: label,
       excludeChildSemantics: true,
-      behavior: HitTestBehavior.opaque,
+      behavior: .opaque,
       builder: (context, s) {
         final Color border;
         final Color fill;
@@ -97,11 +96,11 @@ class NdsCheckbox extends StatelessWidget {
           radius,
           NdsAnimatedBox(
             duration: NdsMotion.fast,
-            constraints: const BoxConstraints.tightFor(width: NdsIconSize.md, height: NdsIconSize.md),
+            constraints: const .tightFor(width: NdsIconSize.md, height: NdsIconSize.md),
             decoration: BoxDecoration(
               color: fill,
               borderRadius: radius,
-              border: Border.all(color: border),
+              border: .all(color: border),
             ),
             child: value ? CustomPaint(painter: _TickPainter(tick)) : const SizedBox.expand(),
           ),
@@ -130,9 +129,9 @@ class _TickPainter extends CustomPainter {
       path,
       Paint()
         ..color = color
-        ..style = PaintingStyle.stroke
+        ..style = .stroke
         ..strokeWidth = NdsBorderWidth.thick
-        ..strokeJoin = StrokeJoin.miter,
+        ..strokeJoin = .miter,
     );
   }
 
@@ -165,7 +164,7 @@ class NdsRadio<T> extends StatelessWidget {
     final c = theme.colors;
     final enabled = onChanged != null;
     final selected = value == groupValue;
-    const radius = BorderRadius.all(Radius.circular(NdsRadius.r200));
+    const radius = BorderRadius.all(.circular(NdsRadius.r200));
     return NdsPressable(
       onPressed: enabled ? () => onChanged!(value) : null,
       isButton: false,
@@ -192,18 +191,18 @@ class NdsRadio<T> extends StatelessWidget {
           radius,
           NdsAnimatedBox(
             duration: NdsMotion.fast,
-            constraints: const BoxConstraints.tightFor(width: NdsIconSize.md, height: NdsIconSize.md),
-            alignment: Alignment.center,
+            constraints: const .tightFor(width: NdsIconSize.md, height: NdsIconSize.md),
+            alignment: .center,
             decoration: BoxDecoration(
               color: enabled ? c.surfaceCanvas : c.surfaceMuted,
-              shape: BoxShape.circle,
-              border: Border.all(color: border),
+              shape: .circle,
+              border: .all(color: border),
             ),
             child: selected
                 ? Container(
                     width: 10,
                     height: 10,
-                    decoration: BoxDecoration(color: dot, shape: BoxShape.circle),
+                    decoration: BoxDecoration(color: dot, shape: .circle),
                   )
                 : const SizedBox.shrink(),
           ),
@@ -222,7 +221,7 @@ class NdsChoiceGroup extends StatelessWidget {
     this.hint,
     this.errorText,
     required this.children,
-    this.direction = Axis.vertical,
+    this.direction = .vertical,
   });
 
   final String? legend;
@@ -238,21 +237,18 @@ class NdsChoiceGroup extends StatelessWidget {
       container: true,
       label: legend,
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: .start,
+        mainAxisSize: .min,
         children: [
           if (legend != null)
             Text(legend!, style: theme.typography.titleSmall.copyWith(color: theme.colors.textPrimary)),
-          if (hint != null) ...[
-            const SizedBox(height: NdsSpacing.s100),
-            NdsFieldHint(hint!),
-          ],
+          if (hint != null) ...[const SizedBox(height: NdsSpacing.s100), NdsFieldHint(hint!)],
           if (errorText != null) ...[
             const SizedBox(height: NdsSpacing.s100),
             NdsFieldError(errorText!, showIcon: true),
           ],
           const SizedBox(height: NdsSpacing.s100),
-          if (direction == Axis.vertical)
+          if (direction == .vertical)
             for (var i = 0; i < children.length; i++) ...[
               if (i > 0) const SizedBox(height: NdsSpacing.s150),
               children[i],
@@ -285,7 +281,7 @@ class NdsRadioGroup<T> extends StatelessWidget {
     required this.onChanged,
     this.hint,
     this.errorText,
-    this.direction = Axis.vertical,
+    this.direction = .vertical,
   });
 
   final String legend;
@@ -399,7 +395,7 @@ class NdsToggle extends StatelessWidget {
     final t = theme.typography;
     final enabled = onChanged != null;
     final textColor = enabled ? c.textPrimary : c.textDisabled;
-    const radius = BorderRadius.all(Radius.circular(NdsRadius.r200));
+    const radius = BorderRadius.all(.circular(NdsRadius.r200));
     final duration = ndsDuration(context, const Duration(milliseconds: 150));
 
     final row = NdsPressable(
@@ -412,12 +408,17 @@ class NdsToggle extends StatelessWidget {
         final track = !enabled
             ? c.surfaceContainer
             : value
-                ? c.primary.base
-                : c.textMuted;
+            ? c.primary.base
+            : c.textMuted;
         return Row(
           children: [
             Expanded(
-              child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: t.bodyMedium.copyWith(color: textColor)),
+              child: Text(
+                label,
+                maxLines: 1,
+                overflow: .ellipsis,
+                style: t.bodyMedium.copyWith(color: textColor),
+              ),
             ),
             const SizedBox(width: NdsSpacing.s150),
             _controlRing(
@@ -428,16 +429,16 @@ class NdsToggle extends StatelessWidget {
                 duration: duration,
                 width: NdsSpacing.s500,
                 height: NdsSpacing.s300,
-                padding: const EdgeInsets.all(NdsSpacing.s025),
+                padding: const .all(NdsSpacing.s025),
                 decoration: BoxDecoration(color: track, borderRadius: radius),
                 child: AnimatedAlign(
                   duration: duration,
                   curve: Curves.easeOut,
-                  alignment: value ? AlignmentDirectional.centerEnd : AlignmentDirectional.centerStart,
+                  alignment: value ? .centerEnd : .centerStart,
                   child: Container(
                     width: NdsIconSize.md,
                     height: NdsIconSize.md,
-                    decoration: BoxDecoration(color: c.surfaceCanvas, shape: BoxShape.circle),
+                    decoration: BoxDecoration(color: c.surfaceCanvas, shape: .circle),
                   ),
                 ),
               ),
@@ -453,9 +454,13 @@ class NdsToggle extends StatelessWidget {
     );
     if (hint == null) return row;
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      mainAxisSize: MainAxisSize.min,
-      children: [row, const SizedBox(height: NdsSpacing.s100), NdsFieldHint(hint!)],
+      crossAxisAlignment: .stretch,
+      mainAxisSize: .min,
+      children: [
+        row,
+        const SizedBox(height: NdsSpacing.s100),
+        NdsFieldHint(hint!),
+      ],
     );
   }
 }

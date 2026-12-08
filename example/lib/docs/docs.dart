@@ -115,9 +115,9 @@ class CodeBlock extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Widget content = SingleChildScrollView(
-      padding: const EdgeInsets.all(NdsSpacing.s200),
+      padding: const .all(NdsSpacing.s200),
       child: SingleChildScrollView(
-        scrollDirection: Axis.horizontal,
+        scrollDirection: .horizontal,
         child: Text.rich(
           CodeHighlighter.highlight(code.trimRight()),
           style: CodeStyle.block.copyWith(color: const Color(0xFFE4E4E7)),
@@ -125,19 +125,23 @@ class CodeBlock extends StatelessWidget {
       ),
     );
     if (maxHeight != null) {
-      content = ConstrainedBox(constraints: BoxConstraints(maxHeight: maxHeight!), child: content);
+      content = ConstrainedBox(
+        constraints: BoxConstraints(maxHeight: maxHeight!),
+        child: content,
+      );
     }
     return Container(
-      width: double.infinity,
-      clipBehavior: Clip.antiAlias,
-      decoration: const BoxDecoration(
-        color: background,
-        borderRadius: BorderRadius.all(Radius.circular(NdsRadius.r100)),
-      ),
+      width: .infinity,
+      clipBehavior: .antiAlias,
+      decoration: const BoxDecoration(color: background, borderRadius: .all(.circular(NdsRadius.r100))),
       child: Stack(
         children: [
           content,
-          PositionedDirectional(top: NdsSpacing.s100, end: NdsSpacing.s100, child: _CopyButton(code: code)),
+          PositionedDirectional(
+            top: NdsSpacing.s100,
+            end: NdsSpacing.s100,
+            child: _CopyButton(code: code),
+          ),
         ],
       ),
     );
@@ -168,7 +172,9 @@ class _AssetCodeBlockState extends State<_AssetCodeBlock> {
       future: _code,
       builder: (context, snapshot) {
         if (snapshot.hasError) {
-          return CodeBlock(code: '// Missing source asset: ${widget.assetPath}\n// Add its folder to the example pubspec assets.');
+          return CodeBlock(
+            code: '// Missing source asset: ${widget.assetPath}\n// Add its folder to the example pubspec assets.',
+          );
         }
         if (!snapshot.hasData) {
           return const SizedBox(height: 120, child: Center(child: NdsSpinner()));
@@ -212,9 +218,9 @@ class _CopyButtonState extends State<_CopyButton> {
           height: 32,
           decoration: BoxDecoration(
             color: s.hovered ? const Color(0x1FFFFFFF) : null,
-            borderRadius: const BorderRadius.all(Radius.circular(NdsRadius.r050)),
+            borderRadius: const .all(.circular(NdsRadius.r050)),
           ),
-          alignment: Alignment.center,
+          alignment: .center,
           child: NdsIcon(
             _copied ? NdsIcons.check : NdsIcons.copy,
             size: NdsIconSize.sm,
@@ -266,7 +272,7 @@ class DocSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = NdsTheme.of(context);
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+      crossAxisAlignment: .stretch,
       children: [
         Semantics(header: true, child: Text(title, style: theme.typography.headlineSmall)),
         for (final child in children) ...[const SizedBox(height: NdsSpacing.s150), child],
@@ -285,17 +291,19 @@ class DocBullets extends StatelessWidget {
     final theme = NdsTheme.of(context);
     final style = theme.typography.bodyMedium.copyWith(color: theme.colors.textPrimary);
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: .start,
       children: [
         for (final item in items)
           Padding(
-            padding: const EdgeInsets.only(bottom: NdsSpacing.s100),
+            padding: const .only(bottom: NdsSpacing.s100),
             child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: .start,
               children: [
                 Text('•', style: style),
                 const SizedBox(width: NdsSpacing.s150),
-                Expanded(child: Text.rich(TextSpan(children: docSpans(context, item)), style: style)),
+                Expanded(
+                  child: Text.rich(TextSpan(children: docSpans(context, item)), style: style),
+                ),
               ],
             ),
           ),
@@ -318,24 +326,24 @@ class DocTable extends StatelessWidget {
     final t = theme.typography;
     final border = BorderSide(color: c.borderSubtle);
     Widget cell(String text, {required bool header}) => Padding(
-          padding: const EdgeInsets.symmetric(horizontal: NdsSpacing.s150, vertical: NdsSpacing.s150),
-          child: Text.rich(
-            TextSpan(children: docSpans(context, text)),
-            style: header
-                ? t.labelMediumEmphasized.copyWith(color: c.textPrimary)
-                : t.bodySmall.copyWith(color: c.textPrimary),
-          ),
-        );
+      padding: const .symmetric(horizontal: NdsSpacing.s150, vertical: NdsSpacing.s150),
+      child: Text.rich(
+        TextSpan(children: docSpans(context, text)),
+        style: header
+            ? t.labelMediumEmphasized.copyWith(color: c.textPrimary)
+            : t.bodySmall.copyWith(color: c.textPrimary),
+      ),
+    );
     return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
+      scrollDirection: .horizontal,
       child: ConstrainedBox(
         constraints: const BoxConstraints(minWidth: 560, maxWidth: 880),
         child: Container(
           decoration: BoxDecoration(
-            border: Border.fromBorderSide(border),
-            borderRadius: const BorderRadius.all(Radius.circular(NdsRadius.r100)),
+            border: .fromBorderSide(border),
+            borderRadius: const .all(.circular(NdsRadius.r100)),
           ),
-          clipBehavior: Clip.antiAlias,
+          clipBehavior: .antiAlias,
           child: Table(
             columnWidths: const {0: IntrinsicColumnWidth()},
             border: TableBorder(horizontalInside: border),
@@ -365,15 +373,15 @@ class ExamplePreview extends StatelessWidget {
     final theme = NdsTheme.of(context);
     final padding = theme.layout.isMobile ? NdsSpacing.s200 : NdsSpacing.s400;
     return Container(
-      width: double.infinity,
+      width: .infinity,
       constraints: BoxConstraints(minHeight: minHeight),
-      padding: EdgeInsets.all(padding),
+      padding: .all(padding),
       decoration: BoxDecoration(
         color: theme.colors.surfaceCanvas,
-        border: Border.all(color: theme.colors.borderSubtle),
-        borderRadius: const BorderRadius.all(Radius.circular(NdsRadius.r100)),
+        border: .all(color: theme.colors.borderSubtle),
+        borderRadius: const .all(.circular(NdsRadius.r100)),
       ),
-      alignment: Alignment.center,
+      alignment: .center,
       child: child,
     );
   }
@@ -398,7 +406,7 @@ class _DocExampleState extends State<DocExample> {
     final theme = NdsTheme.of(context);
     final example = widget.example;
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+      crossAxisAlignment: .stretch,
       children: [
         Semantics(header: true, child: Text(example.title, style: theme.typography.titleLarge)),
         if (example.description != null) ...[
@@ -422,11 +430,7 @@ class _DocExampleState extends State<DocExample> {
                 child: Builder(builder: example.builder),
               ),
             ),
-            NdsTab(
-              label: 'Code',
-              showHeading: false,
-              content: CodeBlock.asset(example.assetPath(widget.slug)),
-            ),
+            NdsTab(label: 'Code', showHeading: false, content: CodeBlock.asset(example.assetPath(widget.slug))),
           ],
         ),
       ],
@@ -447,22 +451,26 @@ class ComponentDocPage extends StatelessWidget {
     final margin = theme.layout.isMobile ? NdsSpacing.s200 : NdsSpacing.s400;
     return SingleChildScrollView(
       key: PageStorageKey('docs-${doc.slug}'),
-      padding: EdgeInsets.symmetric(horizontal: margin, vertical: NdsSpacing.s400),
+      padding: .symmetric(horizontal: margin, vertical: NdsSpacing.s400),
       child: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 880),
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
+            crossAxisAlignment: .stretch,
             children: [
               Semantics(header: true, child: Text(doc.title, style: theme.typography.headlineLarge)),
               const SizedBox(height: NdsSpacing.s100),
               DocParagraph(doc.description, style: theme.typography.bodyLarge.copyWith(color: c.textSecondary)),
               if (doc.specName != null) ...[
                 const SizedBox(height: NdsSpacing.s150),
-                Wrap(spacing: NdsSpacing.s100, runSpacing: NdsSpacing.s100, children: [
-                  NdsBadge(label: 'NDS ${doc.specName}', variant: NdsBadgeVariant.success, icon: NdsIcons.shieldCheck),
-                  const NdsBadge(label: 'Widgets layer only'),
-                ]),
+                Wrap(
+                  spacing: NdsSpacing.s100,
+                  runSpacing: NdsSpacing.s100,
+                  children: [
+                    NdsBadge(label: 'NDS ${doc.specName}', variant: .success, icon: NdsIcons.shieldCheck),
+                    const NdsBadge(label: 'Widgets layer only'),
+                  ],
+                ),
               ],
               if (doc.designUrl case final url?) ...[
                 const SizedBox(height: NdsSpacing.s150),
@@ -474,7 +482,10 @@ class ComponentDocPage extends StatelessWidget {
                 const SizedBox(height: NdsSpacing.s600),
               ],
               if (doc.guidance.isNotEmpty) ...[
-                DocSection(title: 'Guidance', children: [DocBullets(items: doc.guidance)]),
+                DocSection(
+                  title: 'Guidance',
+                  children: [DocBullets(items: doc.guidance)],
+                ),
                 const SizedBox(height: NdsSpacing.s600),
               ],
               if (doc.props.isNotEmpty) ...[
@@ -513,7 +524,7 @@ class DesignGuidanceLink extends StatelessWidget {
       child: NdsLink(
         label: 'Read the guidance on design.gov.ng',
         trailingIcon: NdsIcons.externalLink,
-        onPressed: () => launchUrl(Uri.parse(url)),
+        onPressed: () => launchUrl(.parse(url)),
       ),
     );
   }

@@ -6,12 +6,7 @@ import '../foundation/tokens.dart';
 /// Page route with a short fade and a slight rise. Quick on low-end
 /// devices; reduced motion makes it a cut.
 class NdsPageRoute<T> extends PageRoute<T> {
-  NdsPageRoute({
-    required this.builder,
-    super.settings,
-    this.maintainState = true,
-    super.fullscreenDialog,
-  });
+  NdsPageRoute({required this.builder, super.settings, this.maintainState = true, super.fullscreenDialog});
 
   final WidgetBuilder builder;
 
@@ -51,7 +46,7 @@ class NdsPageRoute<T> extends PageRoute<T> {
     return FadeTransition(
       opacity: curved,
       child: SlideTransition(
-        position: Tween(begin: const Offset(0, 0.03), end: Offset.zero).animate(curved),
+        position: Tween<Offset>(begin: const Offset(0, 0.03), end: .zero).animate(curved),
         child: child,
       ),
     );

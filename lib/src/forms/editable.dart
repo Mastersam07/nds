@@ -21,7 +21,7 @@ class NdsEditable extends StatefulWidget {
     this.obscureText = false,
     this.keyboardType,
     this.textInputAction,
-    this.textCapitalization = TextCapitalization.none,
+    this.textCapitalization = .none,
     this.autofillHints,
     this.inputFormatters,
     this.maxLines = 1,
@@ -29,13 +29,13 @@ class NdsEditable extends StatefulWidget {
     this.maxLength,
     this.autocorrect = true,
     this.enableSuggestions = true,
-    this.textAlign = TextAlign.start,
+    this.textAlign = .start,
     this.onChanged,
     this.onSubmitted,
     this.onEditingComplete,
     this.onTap,
     this.semanticLabel,
-    this.scrollPadding = const EdgeInsets.all(20),
+    this.scrollPadding = const .all(20),
   });
 
   final TextEditingController controller;
@@ -68,8 +68,7 @@ class NdsEditable extends StatefulWidget {
   State<NdsEditable> createState() => _NdsEditableState();
 }
 
-class _NdsEditableState extends State<NdsEditable>
-    implements TextSelectionGestureDetectorBuilderDelegate {
+class _NdsEditableState extends State<NdsEditable> implements TextSelectionGestureDetectorBuilderDelegate {
   @override
   final GlobalKey<EditableTextState> editableTextKey = GlobalKey<EditableTextState>();
 
@@ -91,8 +90,9 @@ class _NdsEditableState extends State<NdsEditable>
   Widget build(BuildContext context) {
     final theme = NdsTheme.of(context);
     final c = theme.colors;
-    final style = (widget.style ?? theme.typography.bodyMedium)
-        .copyWith(color: widget.enabled ? c.textPrimary : c.textDisabled);
+    final style = (widget.style ?? theme.typography.bodyMedium).copyWith(
+      color: widget.enabled ? c.textPrimary : c.textDisabled,
+    );
     final formatters = [
       ...?widget.inputFormatters,
       if (widget.maxLength != null) LengthLimitingTextInputFormatter(widget.maxLength),
@@ -103,7 +103,7 @@ class _NdsEditableState extends State<NdsEditable>
       controller: widget.controller,
       focusNode: widget.focusNode,
       style: style,
-      strutStyle: StrutStyle.fromTextStyle(style, forceStrutHeight: true),
+      strutStyle: .fromTextStyle(style, forceStrutHeight: true),
       cursorColor: c.textPrimary,
       backgroundCursorColor: c.textDisabled,
       cursorWidth: 1.5,
@@ -115,8 +115,7 @@ class _NdsEditableState extends State<NdsEditable>
       readOnly: widget.readOnly || !widget.enabled,
       obscureText: widget.obscureText,
       obscuringCharacter: '•',
-      keyboardType: widget.keyboardType ??
-          (widget.maxLines == 1 ? TextInputType.text : TextInputType.multiline),
+      keyboardType: widget.keyboardType ?? (widget.maxLines == 1 ? TextInputType.text : TextInputType.multiline),
       textInputAction: widget.textInputAction,
       textCapitalization: widget.textCapitalization,
       autofillHints: widget.enabled ? widget.autofillHints : null,
@@ -131,7 +130,7 @@ class _NdsEditableState extends State<NdsEditable>
       onEditingComplete: widget.onEditingComplete,
       enableInteractiveSelection: widget.enabled,
       scrollPadding: widget.scrollPadding,
-      mouseCursor: MouseCursor.defer,
+      mouseCursor: .defer,
     );
 
     Widget field = editable;
@@ -148,7 +147,7 @@ class _NdsEditableState extends State<NdsEditable>
                         child: Text(
                           placeholder,
                           maxLines: widget.maxLines,
-                          overflow: TextOverflow.ellipsis,
+                          overflow: .ellipsis,
                           textAlign: widget.textAlign,
                           style: style.copyWith(color: widget.placeholderColor ?? c.textSecondary),
                         ),
@@ -168,7 +167,7 @@ class _NdsEditableState extends State<NdsEditable>
       child: MouseRegion(
         cursor: widget.enabled ? SystemMouseCursors.text : SystemMouseCursors.forbidden,
         child: _gestures.buildGestureDetector(
-          behavior: HitTestBehavior.translucent,
+          behavior: .translucent,
           child: IgnorePointer(ignoring: !widget.enabled, child: field),
         ),
       ),
@@ -195,30 +194,25 @@ class NdsTextSelectionControls extends TextSelectionControls with TextSelectionH
   @override
   Offset getHandleAnchor(TextSelectionHandleType type, double textLineHeight) {
     return switch (type) {
-      TextSelectionHandleType.left => const Offset(_handleSize, 0),
-      TextSelectionHandleType.right => Offset.zero,
-      TextSelectionHandleType.collapsed => const Offset(_handleSize / 2, -4),
+      .left => const Offset(_handleSize, 0),
+      .right => .zero,
+      .collapsed => const Offset(_handleSize / 2, -4),
     };
   }
 
   @override
-  Widget buildHandle(
-    BuildContext context,
-    TextSelectionHandleType type,
-    double textLineHeight, [
-    VoidCallback? onTap,
-  ]) {
+  Widget buildHandle(BuildContext context, TextSelectionHandleType type, double textLineHeight, [VoidCallback? onTap]) {
     final color = NdsTheme.of(context).colors.primary.base;
     final handle = SizedBox.square(
       dimension: _handleSize,
       child: CustomPaint(painter: _HandlePainter(color)),
     );
     final rotated = switch (type) {
-      TextSelectionHandleType.left => Transform.rotate(angle: math.pi / 2, child: handle),
-      TextSelectionHandleType.right => handle,
-      TextSelectionHandleType.collapsed => Transform.rotate(angle: math.pi / 4, child: handle),
+      .left => Transform.rotate(angle: math.pi / 2, child: handle),
+      .right => handle,
+      .collapsed => Transform.rotate(angle: math.pi / 4, child: handle),
     };
-    return GestureDetector(onTap: onTap, behavior: HitTestBehavior.translucent, child: rotated);
+    return GestureDetector(onTap: onTap, behavior: .translucent, child: rotated);
   }
 }
 
@@ -234,12 +228,9 @@ class _HandlePainter extends CustomPainter {
     final r = size.width / 2;
     final rect = Offset.zero & size;
     final path = Path()
-      ..addRRect(RRect.fromRectAndCorners(
-        rect,
-        topRight: Radius.circular(r),
-        bottomLeft: Radius.circular(r),
-        bottomRight: Radius.circular(r),
-      ));
+      ..addRRect(
+        .fromRectAndCorners(rect, topRight: .circular(r), bottomLeft: .circular(r), bottomRight: .circular(r)),
+      );
     canvas.drawPath(path, Paint()..color = color);
   }
 
@@ -281,22 +272,22 @@ class NdsTextContextMenu extends StatelessWidget {
     final bar = DecoratedBox(
       decoration: BoxDecoration(
         color: c.secondary.base,
-        borderRadius: const BorderRadius.all(Radius.circular(NdsRadius.r100)),
+        borderRadius: const .all(.circular(NdsRadius.r100)),
         boxShadow: [
           BoxShadow(color: c.staticBlack.withValues(alpha: 0.12), blurRadius: 16, offset: const Offset(0, 4)),
         ],
       ),
       child: Row(
-        mainAxisSize: MainAxisSize.min,
+        mainAxisSize: .min,
         children: [
           for (final item in items)
             GestureDetector(
-              behavior: HitTestBehavior.opaque,
+              behavior: .opaque,
               onTap: item.onPressed,
               child: Container(
                 height: height,
-                padding: const EdgeInsets.symmetric(horizontal: NdsSpacing.s150),
-                alignment: Alignment.center,
+                padding: const .symmetric(horizontal: NdsSpacing.s150),
+                alignment: .center,
                 child: Text(
                   item.label ?? _labels[item.type] ?? '',
                   style: theme.typography.labelMedium.copyWith(color: c.secondary.text),
@@ -308,7 +299,7 @@ class NdsTextContextMenu extends StatelessWidget {
     );
 
     return Padding(
-      padding: EdgeInsets.fromLTRB(gap, top + gap, gap, gap),
+      padding: .fromLTRB(gap, top + gap, gap, gap),
       child: CustomSingleChildLayout(
         delegate: TextSelectionToolbarLayoutDelegate(
           anchorAbove: above - Offset(gap, top + gap),

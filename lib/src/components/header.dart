@@ -48,7 +48,7 @@ class NdsNavItem {
     this.onPressed,
     this.current = false,
     this.links = const [],
-    this.subMenuType = NdsSubMenuType.list,
+    this.subMenuType = .list,
     this.subMenuHeading,
   });
 
@@ -85,7 +85,7 @@ class NdsHeader extends StatefulWidget {
     this.reportGovLabel = 'ReportGov',
     this.tools = const [],
     this.device,
-    this.mobileMenu = NdsHeaderMobileMenu.drillDown,
+    this.mobileMenu = .drillDown,
     this.loading = false,
     this.brandRule = true,
     this.navLabel = 'Main',
@@ -151,7 +151,7 @@ class _NdsHeaderState extends State<NdsHeader> {
   Widget build(BuildContext context) {
     final theme = NdsTheme.of(context);
     final c = theme.colors;
-    final mobile = (widget.device ?? theme.device) == NdsDevice.mobile;
+    final mobile = (widget.device ?? theme.device) == .mobile;
     final divider = Container(height: NdsBorderWidth.thin, color: c.borderSubtle);
     final rows = widget.loading
         ? _loading(context, mobile)
@@ -165,8 +165,8 @@ class _NdsHeaderState extends State<NdsHeader> {
       child: ColoredBox(
         color: c.surfaceCanvas,
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: .stretch,
+          mainAxisSize: .min,
           children: [
             NdsContainer(child: rows.identity),
             divider,
@@ -174,7 +174,7 @@ class _NdsHeaderState extends State<NdsHeader> {
             divider,
             if (!widget.loading && mobile && _searchOpen && widget.onSearch != null) ...[
               Padding(
-                padding: const EdgeInsets.symmetric(vertical: NdsSpacing.s150),
+                padding: const .symmetric(vertical: NdsSpacing.s150),
                 child: NdsContainer(
                   child: NdsSearchField(placeholder: widget.searchPlaceholder, onSubmitted: widget.onSearch!),
                 ),
@@ -192,14 +192,14 @@ class _NdsHeaderState extends State<NdsHeader> {
   ({Widget identity, Widget nav}) _desktop(BuildContext context) {
     final search = widget.onSearch;
     final identity = Padding(
-      padding: const EdgeInsets.symmetric(vertical: NdsSpacing.s200),
+      padding: const .symmetric(vertical: NdsSpacing.s200),
       child: LayoutBuilder(
         builder: (context, constraints) {
           final searchWidth = (constraints.maxWidth * 0.3).clamp(160.0, 320.0);
           return Row(
             children: [
               Expanded(
-                child: Align(alignment: AlignmentDirectional.centerStart, child: widget.lockup),
+                child: Align(alignment: .centerStart, child: widget.lockup),
               ),
               if (search != null) ...[
                 const SizedBox(width: NdsSpacing.s200),
@@ -216,16 +216,16 @@ class _NdsHeaderState extends State<NdsHeader> {
     final nav = SizedBox(
       height: NdsSpacing.s600,
       child: Row(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+        crossAxisAlignment: .stretch,
         children: [
           Expanded(
             child: Semantics(
               label: widget.navLabel,
               explicitChildNodes: true,
               child: SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
+                scrollDirection: .horizontal,
                 child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  crossAxisAlignment: .stretch,
                   children: [
                     for (var i = 0; i < widget.navigation.length; i++)
                       _DesktopItem(
@@ -245,8 +245,8 @@ class _NdsHeaderState extends State<NdsHeader> {
             Center(
               child: NdsButton(
                 label: widget.reportGovLabel,
-                variant: NdsButtonVariant.special,
-                size: NdsButtonSize.sm,
+                variant: .special,
+                size: .sm,
                 onPressed: widget.onReportGov,
               ),
             ),
@@ -263,8 +263,8 @@ class _NdsHeaderState extends State<NdsHeader> {
     final c = theme.colors;
     final t = theme.typography;
     final identity = Padding(
-      padding: const EdgeInsets.symmetric(vertical: NdsSpacing.s150),
-      child: Align(alignment: AlignmentDirectional.centerStart, child: widget.lockup),
+      padding: const .symmetric(vertical: NdsSpacing.s150),
+      child: Align(alignment: .centerStart, child: widget.lockup),
     );
     final menu = NdsPressable(
       onPressed: () => setState(() {
@@ -280,7 +280,7 @@ class _NdsHeaderState extends State<NdsHeader> {
         child: ConstrainedBox(
           constraints: const BoxConstraints(minHeight: 44),
           child: Row(
-            mainAxisSize: MainAxisSize.min,
+            mainAxisSize: .min,
             children: [
               NdsIcon(_menuOpen ? NdsIcons.close : NdsIcons.menu, size: NdsIconSize.sm, color: c.textPrimary),
               const SizedBox(width: NdsSpacing.s100),
@@ -288,7 +288,7 @@ class _NdsHeaderState extends State<NdsHeader> {
                 _menuOpen ? widget.closeLabel : widget.menuLabel,
                 style: t.labelLarge.copyWith(
                   color: c.textPrimary,
-                  decoration: s.hovered ? TextDecoration.underline : null,
+                  decoration: s.hovered ? .underline : null,
                   decorationColor: c.textPrimary,
                 ),
               ),
@@ -298,7 +298,7 @@ class _NdsHeaderState extends State<NdsHeader> {
       ),
     );
     final nav = Padding(
-      padding: const EdgeInsets.symmetric(vertical: NdsSpacing.s100),
+      padding: const .symmetric(vertical: NdsSpacing.s100),
       child: Row(
         children: [
           Semantics(label: widget.navLabel, explicitChildNodes: true, child: menu),
@@ -319,22 +319,17 @@ class _NdsHeaderState extends State<NdsHeader> {
                   height: NdsSpacing.s500,
                   decoration: BoxDecoration(
                     color: s.hovered || _searchOpen ? c.surfaceMuted : c.surfaceCanvas,
-                    border: Border.all(color: c.borderDefault),
-                    borderRadius: const BorderRadius.all(Radius.circular(NdsRadius.r050)),
+                    border: .all(color: c.borderDefault),
+                    borderRadius: const .all(.circular(NdsRadius.r050)),
                   ),
-                  alignment: Alignment.center,
+                  alignment: .center,
                   child: NdsIcon(NdsIcons.search, size: NdsIconSize.sm, color: c.textPrimary),
                 ),
               ),
             ),
           if (widget.onReportGov != null) ...[
             const SizedBox(width: NdsSpacing.s150),
-            NdsButton(
-              label: widget.reportGovLabel,
-              variant: NdsButtonVariant.special,
-              size: NdsButtonSize.sm,
-              onPressed: widget.onReportGov,
-            ),
+            NdsButton(label: widget.reportGovLabel, variant: .special, size: .sm, onPressed: widget.onReportGov),
           ],
           for (final tool in widget.tools) ...[const SizedBox(width: NdsSpacing.s150), tool],
         ],
@@ -348,7 +343,7 @@ class _NdsHeaderState extends State<NdsHeader> {
     final items = widget.navigation;
     final drill = _drillIndex;
     final List<Widget> rows;
-    if (widget.mobileMenu == NdsHeaderMobileMenu.drillDown && drill != null) {
+    if (widget.mobileMenu == .drillDown && drill != null) {
       final item = items[drill];
       rows = [
         _MobileRow(
@@ -367,34 +362,32 @@ class _NdsHeaderState extends State<NdsHeader> {
             current: items[i].current,
             trailing: !items[i].hasSubMenu
                 ? null
-                : widget.mobileMenu == NdsHeaderMobileMenu.drillDown
+                : widget.mobileMenu == .drillDown
                 ? RotatedBox(quarterTurns: 3, child: NdsIcon(NdsIcons.caret, size: NdsIconSize.sm))
                 : AnimatedRotation(
                     turns: _expanded.contains(i) ? 0.5 : 0,
                     duration: ndsDuration(context, NdsMotion.normal),
                     child: NdsIcon(NdsIcons.caret, size: NdsIconSize.sm),
                   ),
-            expanded: items[i].hasSubMenu && widget.mobileMenu == NdsHeaderMobileMenu.dropdown
-                ? _expanded.contains(i)
-                : null,
+            expanded: items[i].hasSubMenu && widget.mobileMenu == .dropdown ? _expanded.contains(i) : null,
             onPressed: !items[i].hasSubMenu
                 ? () => _go(items[i].onPressed)
                 : () => setState(() {
-                    if (widget.mobileMenu == NdsHeaderMobileMenu.drillDown) {
+                    if (widget.mobileMenu == .drillDown) {
                       _drillIndex = i;
                     } else if (!_expanded.remove(i)) {
                       _expanded.add(i);
                     }
                   }),
           ),
-          if (widget.mobileMenu == NdsHeaderMobileMenu.dropdown && _expanded.contains(i))
+          if (widget.mobileMenu == .dropdown && _expanded.contains(i))
             _MobileSublinks(links: items[i].links, onGo: _go),
         ],
       ];
     }
     return DecoratedBox(
       decoration: BoxDecoration(color: c.surfaceCanvas),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: rows),
+      child: Column(crossAxisAlignment: .stretch, mainAxisSize: .min, children: rows),
     );
   }
 
@@ -403,10 +396,10 @@ class _NdsHeaderState extends State<NdsHeader> {
     Widget bone(double width, double height, {double radius = NdsRadius.r025}) => Container(
       width: width,
       height: height,
-      decoration: BoxDecoration(color: c.surfaceMuted, borderRadius: BorderRadius.all(Radius.circular(radius))),
+      decoration: BoxDecoration(color: c.surfaceMuted, borderRadius: .all(.circular(radius))),
     );
     final identity = Padding(
-      padding: EdgeInsets.symmetric(vertical: mobile ? NdsSpacing.s150 : NdsSpacing.s200),
+      padding: .symmetric(vertical: mobile ? NdsSpacing.s150 : NdsSpacing.s200),
       child: LayoutBuilder(
         builder: (context, constraints) => Row(
           children: [
@@ -414,7 +407,7 @@ class _NdsHeaderState extends State<NdsHeader> {
             const SizedBox(width: NdsSpacing.s200),
             Expanded(
               child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+                crossAxisAlignment: .start,
                 children: [
                   bone(112, NdsSpacing.s150),
                   const SizedBox(height: NdsSpacing.s100),
@@ -439,7 +432,7 @@ class _NdsHeaderState extends State<NdsHeader> {
             child: ClipRect(
               child: Wrap(
                 spacing: NdsSpacing.s200,
-                clipBehavior: Clip.hardEdge,
+                clipBehavior: .hardEdge,
                 children: [
                   for (final w in widths.take(mobile ? 1 : widget.navigation.length.clamp(1, widths.length)))
                     bone(w, NdsSpacing.s300, radius: NdsRadius.r100),
@@ -487,10 +480,10 @@ class _DesktopItem extends StatelessWidget {
         return NdsFocusRing(
           visible: s.focusVisible,
           inset: true,
-          borderRadius: BorderRadius.zero,
+          borderRadius: .zero,
           child: NdsAnimatedBox(
-            padding: const EdgeInsets.symmetric(horizontal: NdsSpacing.s200),
-            alignment: Alignment.center,
+            padding: const .symmetric(horizontal: NdsSpacing.s200),
+            alignment: .center,
             decoration: BoxDecoration(
               color: s.hovered || open ? c.tertiary.hover : c.surfaceCanvas,
               border: Border(
@@ -501,7 +494,7 @@ class _DesktopItem extends StatelessWidget {
               ),
             ),
             child: Row(
-              mainAxisSize: MainAxisSize.min,
+              mainAxisSize: .min,
               children: [
                 Text(item.label, style: t.labelLarge.copyWith(color: fg)),
                 if (item.hasSubMenu) ...[
@@ -540,22 +533,22 @@ class _SubMenu extends StatelessWidget {
     final theme = NdsTheme.of(context);
     final c = theme.colors;
     final t = theme.typography;
-    final rich = item.subMenuType == NdsSubMenuType.rich;
+    final rich = item.subMenuType == .rich;
     return Container(
       width: 280,
-      padding: rich ? const EdgeInsets.all(NdsSpacing.s200) : EdgeInsets.zero,
+      padding: rich ? const .all(NdsSpacing.s200) : .zero,
       decoration: BoxDecoration(
         color: c.surfaceCanvas,
-        border: Border.all(color: c.borderSubtle),
-        borderRadius: const BorderRadius.all(Radius.circular(NdsRadius.r050)),
+        border: .all(color: c.borderSubtle),
+        borderRadius: const .all(.circular(NdsRadius.r050)),
         boxShadow: [
           BoxShadow(color: c.borderSubtle, offset: const Offset(0, NdsSpacing.s050), blurRadius: NdsSpacing.s200),
         ],
       ),
-      clipBehavior: Clip.antiAlias,
+      clipBehavior: .antiAlias,
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: .stretch,
+        mainAxisSize: .min,
         children: [
           if (rich && item.subMenuHeading != null) ...[
             Semantics(
@@ -573,26 +566,26 @@ class _SubMenu extends StatelessWidget {
               builder: (context, s) => NdsFocusRing(
                 visible: s.focusVisible,
                 inset: true,
-                borderRadius: rich ? const BorderRadius.all(Radius.circular(NdsRadius.r025)) : BorderRadius.zero,
+                borderRadius: rich ? const .all(.circular(NdsRadius.r025)) : .zero,
                 child: Container(
                   constraints: BoxConstraints(minHeight: rich ? 0 : NdsSpacing.s500),
                   padding: rich
-                      ? const EdgeInsets.symmetric(horizontal: NdsSpacing.s150, vertical: NdsSpacing.s100)
-                      : const EdgeInsets.symmetric(horizontal: NdsSpacing.s200),
-                  alignment: AlignmentDirectional.centerStart,
+                      ? const .symmetric(horizontal: NdsSpacing.s150, vertical: NdsSpacing.s100)
+                      : const .symmetric(horizontal: NdsSpacing.s200),
+                  alignment: .centerStart,
                   decoration: BoxDecoration(
                     color: s.hovered ? c.tertiary.hover : null,
-                    borderRadius: rich ? const BorderRadius.all(Radius.circular(NdsRadius.r025)) : null,
+                    borderRadius: rich ? const .all(.circular(NdsRadius.r025)) : null,
                   ),
                   child: rich
                       ? Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          mainAxisSize: MainAxisSize.min,
+                          crossAxisAlignment: .start,
+                          mainAxisSize: .min,
                           children: [
                             Text(
                               link.label,
                               style: theme
-                                  .font(t.bodyMedium.copyWith(fontWeight: FontWeight.w600))
+                                  .font(t.bodyMedium.copyWith(fontWeight: .w600))
                                   .copyWith(color: c.textPrimary),
                             ),
                             if (link.description != null) ...[
@@ -643,10 +636,10 @@ class _MobileRow extends StatelessWidget {
       builder: (context, s) => NdsFocusRing(
         visible: s.focusVisible,
         inset: true,
-        borderRadius: BorderRadius.zero,
+        borderRadius: .zero,
         child: Container(
           constraints: const BoxConstraints(minHeight: NdsSpacing.s600),
-          padding: const EdgeInsets.fromLTRB(NdsSpacing.s150, NdsSpacing.s150, NdsSpacing.s200, NdsSpacing.s150),
+          padding: const .fromLTRB(NdsSpacing.s150, NdsSpacing.s150, NdsSpacing.s200, NdsSpacing.s150),
           decoration: BoxDecoration(
             color: s.hovered ? c.tertiary.hover : null,
             border: Border(
@@ -685,7 +678,7 @@ class _MobileGroupLabel extends StatelessWidget {
     final theme = NdsTheme.of(context);
     final c = theme.colors;
     return Container(
-      padding: const EdgeInsets.fromLTRB(NdsSpacing.s200, NdsSpacing.s200, NdsSpacing.s200, NdsSpacing.s100),
+      padding: const .fromLTRB(NdsSpacing.s200, NdsSpacing.s200, NdsSpacing.s200, NdsSpacing.s100),
       decoration: BoxDecoration(
         border: Border(bottom: BorderSide(color: c.borderSubtle)),
       ),
@@ -708,18 +701,13 @@ class _MobileSublinks extends StatelessWidget {
     final theme = NdsTheme.of(context);
     final c = theme.colors;
     return Container(
-      padding: const EdgeInsets.fromLTRB(
-        NdsSpacing.s200 + NdsSpacing.s300,
-        NdsSpacing.s100,
-        NdsSpacing.s200,
-        NdsSpacing.s200,
-      ),
+      padding: const .fromLTRB(NdsSpacing.s200 + NdsSpacing.s300, NdsSpacing.s100, NdsSpacing.s200, NdsSpacing.s200),
       decoration: BoxDecoration(
         border: Border(bottom: BorderSide(color: c.borderSubtle)),
       ),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: .stretch,
+        mainAxisSize: .min,
         children: [
           for (final link in links)
             NdsPressable(
@@ -729,14 +717,14 @@ class _MobileSublinks extends StatelessWidget {
               excludeChildSemantics: true,
               builder: (context, s) => NdsFocusRing(
                 visible: s.focusVisible,
-                borderRadius: const BorderRadius.all(Radius.circular(NdsRadius.r025)),
+                borderRadius: const .all(.circular(NdsRadius.r025)),
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(vertical: NdsSpacing.s100),
+                  padding: const .symmetric(vertical: NdsSpacing.s100),
                   child: Text(
                     link.label,
                     style: theme.typography.bodyMedium.copyWith(
                       color: c.textPrimary,
-                      decoration: s.hovered ? TextDecoration.underline : null,
+                      decoration: s.hovered ? .underline : null,
                       decorationColor: c.textPrimary,
                     ),
                   ),

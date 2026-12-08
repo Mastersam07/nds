@@ -19,15 +19,15 @@ class _MaterialInteropExampleState extends State<MaterialInteropExample> {
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 420),
         child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
+          mainAxisSize: .min,
+          crossAxisAlignment: .stretch,
           children: [
             const TextField(
               decoration: InputDecoration(labelText: 'Material TextField', hintText: 'Themed from NDS'),
             ),
             const SizedBox(height: NdsSpacing.s200),
             SwitchListTile(
-              contentPadding: EdgeInsets.zero,
+              contentPadding: .zero,
               title: const Text('Material Switch'),
               value: _updates,
               onChanged: (v) => setState(() => _updates = v),

@@ -39,15 +39,15 @@ class NdsButton extends StatelessWidget {
     super.key,
     required String this.label,
     required this.onPressed,
-    this.variant = NdsButtonVariant.primary,
-    this.size = NdsButtonSize.md,
+    this.variant = .primary,
+    this.size = .md,
     this.fullWidth = false,
     this.leadingIcon,
     this.trailingIcon,
     this.focusNode,
     this.autofocus = false,
-  })  : icon = null,
-        semanticLabel = null;
+  }) : icon = null,
+       semanticLabel = null;
 
   /// Icon-only button. [semanticLabel] names it for screen readers.
   const NdsButton.icon({
@@ -55,14 +55,14 @@ class NdsButton extends StatelessWidget {
     required NdsIconData this.icon,
     required String this.semanticLabel,
     required this.onPressed,
-    this.variant = NdsButtonVariant.primary,
-    this.size = NdsButtonSize.md,
+    this.variant = .primary,
+    this.size = .md,
     this.focusNode,
     this.autofocus = false,
-  })  : label = null,
-        fullWidth = false,
-        leadingIcon = null,
-        trailingIcon = null;
+  }) : label = null,
+       fullWidth = false,
+       leadingIcon = null,
+       trailingIcon = null;
 
   final String? label;
   final VoidCallback? onPressed;
@@ -81,41 +81,39 @@ class NdsButton extends StatelessWidget {
     if (s.disabled) {
       return (fill: c.primary.disabled, border: c.primary.disabled, text: c.textDisabled);
     }
-    switch (variant) {
-      case NdsButtonVariant.primary:
-        final fill = s.pressed ? c.primary.pressed : (s.hovered ? c.primary.hover : c.primary.base);
-        return (fill: fill, border: s.pressed || s.hovered ? fill : c.primary.border, text: c.primary.text);
-      case NdsButtonVariant.secondary:
-        final fill = s.pressed ? c.secondary.pressed : (s.hovered ? c.secondary.hover : c.secondary.base);
-        return (fill: fill, border: c.secondary.border, text: c.secondary.text);
-      case NdsButtonVariant.tertiary:
-      case NdsButtonVariant.outline:
-        final fill = s.pressed ? c.tertiary.pressed : (s.hovered ? c.tertiary.hover : c.tertiary.base);
-        return (fill: fill, border: c.tertiary.border, text: c.tertiary.text);
-      case NdsButtonVariant.special:
-        final base = c.staticNaijaRed;
-        final factor = s.pressed ? 0.85 : (s.hovered ? 0.92 : 1.0);
-        final fill = _brightness(base, factor);
-        return (fill: fill, border: fill, text: c.textWhite);
+    final action = switch (variant) {
+      .primary => c.primary,
+      .secondary => c.secondary,
+      .tertiary || .outline => c.tertiary,
+      // ReportGov: static Naija Red, darkened on hover and press.
+      .special => null,
+    };
+    if (action == null) {
+      final fill = _brightness(c.staticNaijaRed, s.pressed ? 0.85 : (s.hovered ? 0.92 : 1.0));
+      return (fill: fill, border: fill, text: c.textWhite);
     }
+    final fill = s.pressed ? action.pressed : (s.hovered ? action.hover : action.base);
+    // Only the primary button's border follows its fill on hover and press.
+    final border = variant == .primary && (s.pressed || s.hovered) ? fill : action.border;
+    return (fill: fill, border: border, text: action.text);
   }
 
   static Color _brightness(Color c, double f) {
     if (f == 1.0) return c;
-    return Color.from(alpha: c.a, red: c.r * f, green: c.g * f, blue: c.b * f);
+    return .from(alpha: c.a, red: c.r * f, green: c.g * f, blue: c.b * f);
   }
 
   @override
   Widget build(BuildContext context) {
     final theme = NdsTheme.of(context);
-    final height = size == NdsButtonSize.sm ? NdsSpacing.s400 : NdsSpacing.s500;
+    final height = size == .sm ? NdsSpacing.s400 : NdsSpacing.s500;
     final iconOnly = icon != null;
     final padding = iconOnly
         ? EdgeInsets.zero
-        : size == NdsButtonSize.sm
-            ? const EdgeInsets.symmetric(horizontal: NdsSpacing.s150, vertical: NdsSpacing.s050)
-            : const EdgeInsets.symmetric(horizontal: NdsSpacing.s200, vertical: NdsSpacing.s100);
-    const radius = BorderRadius.all(Radius.circular(NdsRadius.r050));
+        : size == .sm
+        ? const EdgeInsets.symmetric(horizontal: NdsSpacing.s150, vertical: NdsSpacing.s050)
+        : const EdgeInsets.symmetric(horizontal: NdsSpacing.s200, vertical: NdsSpacing.s100);
+    const radius = BorderRadius.all(.circular(NdsRadius.r050));
 
     final button = NdsPressable(
       onPressed: onPressed,
@@ -130,15 +128,15 @@ class NdsButton extends StatelessWidget {
           content = NdsIcon(icon!, size: NdsIconSize.sm, color: colors.text);
         } else {
           content = Row(
-            mainAxisSize: fullWidth ? MainAxisSize.max : MainAxisSize.min,
-            mainAxisAlignment: MainAxisAlignment.center,
+            mainAxisSize: fullWidth ? .max : .min,
+            mainAxisAlignment: .center,
             children: [
               if (leadingIcon != null) ...[
                 NdsIcon(leadingIcon!, size: NdsIconSize.sm, color: colors.text),
                 const SizedBox(width: NdsSpacing.s100),
               ],
               Flexible(
-                child: Text(label!, style: textStyle, textAlign: TextAlign.center),
+                child: Text(label!, style: textStyle, textAlign: .center),
               ),
               if (trailingIcon != null) ...[
                 const SizedBox(width: NdsSpacing.s100),
@@ -153,19 +151,19 @@ class NdsButton extends StatelessWidget {
           child: NdsAnimatedBox(
             padding: padding,
             constraints: iconOnly
-                ? BoxConstraints.tightFor(width: height, height: height)
-                : BoxConstraints(minHeight: height, minWidth: fullWidth ? double.infinity : 0),
-            alignment: iconOnly ? Alignment.center : null,
+                ? .tightFor(width: height, height: height)
+                : BoxConstraints(minHeight: height, minWidth: fullWidth ? .infinity : 0),
+            alignment: iconOnly ? .center : null,
             decoration: BoxDecoration(
               color: colors.fill,
               borderRadius: radius,
-              border: Border.all(color: colors.border, width: NdsBorderWidth.thin),
+              border: .all(color: colors.border, width: NdsBorderWidth.thin),
             ),
             child: DefaultTextStyle.merge(style: textStyle, child: content),
           ),
         );
       },
     );
-    return fullWidth ? SizedBox(width: double.infinity, child: button) : button;
+    return fullWidth ? SizedBox(width: .infinity, child: button) : button;
   }
 }

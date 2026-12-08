@@ -12,13 +12,15 @@ void main() {
         tester.view.devicePixelRatio = 1;
         addTearDown(tester.view.reset);
         final editor = EditorController();
-        await tester.pumpWidget(EditorScope(
-          controller: editor,
-          child: NdsApp(
-            theme: editor.theme,
-            home: Builder(builder: (context) => SingleChildScrollView(child: doc.body!(context))),
+        await tester.pumpWidget(
+          EditorScope(
+            controller: editor,
+            child: NdsApp(
+              theme: editor.theme,
+              home: Builder(builder: (context) => SingleChildScrollView(child: doc.body!(context))),
+            ),
           ),
-        ));
+        );
         await tester.pump();
         expect(tester.takeException(), isNull);
       });

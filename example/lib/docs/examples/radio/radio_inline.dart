@@ -15,7 +15,7 @@ class _RadioInlineExampleState extends State<RadioInlineExample> {
   Widget build(BuildContext context) {
     return NdsRadioGroup<bool>(
       legend: 'Have you applied before?',
-      direction: Axis.horizontal,
+      direction: .horizontal,
       options: const [
         NdsRadioOption(value: true, label: 'Yes'),
         NdsRadioOption(value: false, label: 'No'),

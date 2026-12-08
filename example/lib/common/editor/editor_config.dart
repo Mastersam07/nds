@@ -28,15 +28,14 @@ enum EditorFont {
   static final Map<EditorFont, TextStyle Function(TextStyle)> _builders = {};
 
   /// Cached so the theme's builder keeps its identity between rebuilds.
-  TextStyle Function(TextStyle)? get builder => this == EditorFont.system
-      ? null
-      : _builders[this] ??= (style) => GoogleFonts.getFont(label, textStyle: style);
+  TextStyle Function(TextStyle)? get builder =>
+      this == .system ? null : _builders[this] ??= (style) => GoogleFonts.getFont(label, textStyle: style);
 
   Future<void> load() async {
-    if (this == EditorFont.system) return;
+    if (this == .system) return;
     GoogleFonts.getFont(label);
-    GoogleFonts.getFont(label, fontWeight: FontWeight.w500);
-    GoogleFonts.getFont(label, fontWeight: FontWeight.w600);
+    GoogleFonts.getFont(label, fontWeight: .w500);
+    GoogleFonts.getFont(label, fontWeight: .w600);
     await GoogleFonts.pendingFonts().timeout(const Duration(seconds: 3), onTimeout: () => const []);
   }
 }
@@ -44,9 +43,9 @@ enum EditorFont {
 @immutable
 class EditorConfig {
   const EditorConfig({
-    this.brand = BrandPreset.naijaGreen,
+    this.brand = .naijaGreen,
     this.customSeed = const Color(0xFF0B5CAD),
-    this.font = EditorFont.inter,
+    this.font = .inter,
     this.textScale = 1,
     this.device,
     this.reduceMotion = false,
@@ -64,14 +63,13 @@ class EditorConfig {
   bool get isDefault => this == const EditorConfig();
 
   NdsBrandScale get scale => switch (brand) {
-        BrandPreset.naijaGreen => NdsBrandScale.naijaGreen,
-        BrandPreset.naijaRed => NdsBrandScale.naijaRed,
-        BrandPreset.naijaYellow => NdsBrandScale.naijaYellow,
-        BrandPreset.custom => NdsBrandScale.fromSeed(customSeed),
-      };
+    .naijaGreen => .naijaGreen,
+    .naijaRed => .naijaRed,
+    .naijaYellow => .naijaYellow,
+    .custom => .fromSeed(customSeed),
+  };
 
-  NdsColors get colors =>
-      brand == BrandPreset.naijaGreen ? NdsColors.naijaGreen : NdsColors.naijaGreen.withBrand(scale);
+  NdsColors get colors => brand == .naijaGreen ? .naijaGreen : NdsColors.naijaGreen.withBrand(scale);
 
   NdsThemeData build() => NdsThemeData(colors: colors, fontBuilder: font.builder);
 
@@ -97,14 +95,14 @@ class EditorConfig {
   String toDart() {
     final hex = '0x${customSeed.toARGB32().toRadixString(16).toUpperCase().padLeft(8, '0')}';
     final colors = switch (brand) {
-      BrandPreset.naijaGreen => null,
-      BrandPreset.naijaRed => 'NdsColors.naijaGreen.withBrand(NdsBrandScale.naijaRed)',
-      BrandPreset.naijaYellow => 'NdsColors.naijaGreen.withBrand(NdsBrandScale.naijaYellow)',
-      BrandPreset.custom => 'NdsColors.naijaGreen.withBrand(\n    NdsBrandScale.fromSeed(const Color($hex)),\n  )',
+      .naijaGreen => null,
+      .naijaRed => 'NdsColors.naijaGreen.withBrand(NdsBrandScale.naijaRed)',
+      .naijaYellow => 'NdsColors.naijaGreen.withBrand(NdsBrandScale.naijaYellow)',
+      .custom => 'NdsColors.naijaGreen.withBrand(\n    NdsBrandScale.fromSeed(const Color($hex)),\n  )',
     };
     final lines = <String>[
       if (colors != null) '  colors: $colors,',
-      if (font != EditorFont.system) '  fontBuilder: (style) => GoogleFonts.${_camel(font.label)}(textStyle: style),',
+      if (font != .system) '  fontBuilder: (style) => GoogleFonts.${_camel(font.label)}(textStyle: style),',
     ];
     final theme = lines.isEmpty ? 'NdsThemeData()' : 'NdsThemeData(\n${lines.join('\n')}\n)';
     final app = StringBuffer('final theme = $theme;\n\nNdsApp(\n  theme: theme,\n');
@@ -168,7 +166,7 @@ class EditorController extends ChangeNotifier {
 
 class EditorScope extends InheritedNotifier<EditorController> {
   const EditorScope({super.key, required EditorController controller, required super.child})
-      : super(notifier: controller);
+    : super(notifier: controller);
 
   static EditorController of(BuildContext context) =>
       context.dependOnInheritedWidgetOfExactType<EditorScope>()!.notifier!;

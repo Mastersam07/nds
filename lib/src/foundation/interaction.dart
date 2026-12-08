@@ -33,7 +33,7 @@ class NdsFocusRing extends StatelessWidget {
   const NdsFocusRing({
     super.key,
     required this.visible,
-    this.borderRadius = const BorderRadius.all(Radius.circular(NdsRadius.r050)),
+    this.borderRadius = const .all(.circular(NdsRadius.r050)),
     this.color,
     this.gapColor,
     this.inset = false,
@@ -92,11 +92,11 @@ class _FocusRingPainter extends CustomPainter {
     final base = radius.resolve(textDirection).toRRect(Offset.zero & size);
     final sign = inset ? -1.0 : 1.0;
     final gapPaint = Paint()
-      ..style = PaintingStyle.stroke
+      ..style = .stroke
       ..strokeWidth = gap
       ..color = gapColor;
     final ringPaint = Paint()
-      ..style = PaintingStyle.stroke
+      ..style = .stroke
       ..strokeWidth = ring
       ..color = color;
     canvas.drawRRect(base.inflate(sign * gap / 2), gapPaint);
@@ -130,7 +130,7 @@ class NdsPressable extends StatefulWidget {
     this.mutuallyExclusive = false,
     this.excludeChildSemantics = false,
     this.mouseCursor,
-    this.behavior = HitTestBehavior.opaque,
+    this.behavior = .opaque,
     this.onFocusChange,
   });
 
@@ -212,8 +212,7 @@ class _NdsPressableState extends State<NdsPressable> {
       focusNode: widget.focusNode,
       autofocus: widget.autofocus,
       actions: _actions,
-      mouseCursor: widget.mouseCursor ??
-          (_enabled ? SystemMouseCursors.click : SystemMouseCursors.forbidden),
+      mouseCursor: widget.mouseCursor ?? (_enabled ? SystemMouseCursors.click : SystemMouseCursors.forbidden),
       onShowHoverHighlight: (v) => setState(() => _hovered = v),
       onShowFocusHighlight: (v) => setState(() => _focusVisible = v),
       onFocusChange: (v) {
@@ -263,7 +262,7 @@ class NdsAnimatedBox extends StatelessWidget {
   Widget build(BuildContext context) {
     final reduce = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
     return AnimatedContainer(
-      duration: reduce ? Duration.zero : duration,
+      duration: reduce ? .zero : duration,
       curve: Curves.easeOut,
       decoration: decoration,
       padding: padding,
@@ -276,5 +275,5 @@ class NdsAnimatedBox extends StatelessWidget {
 
 Duration ndsDuration(BuildContext context, Duration duration) {
   final reduce = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
-  return reduce ? Duration.zero : duration;
+  return reduce ? .zero : duration;
 }

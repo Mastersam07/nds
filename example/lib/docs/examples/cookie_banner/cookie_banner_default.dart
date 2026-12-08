@@ -18,7 +18,7 @@ class _CookieBannerDefaultExampleState extends State<CookieBannerDefaultExample>
     if (_choice != null) {
       return NdsButton(
         label: 'You chose “$_choice”. Show the banner again',
-        variant: NdsButtonVariant.tertiary,
+        variant: .tertiary,
         onPressed: () => setState(() => _choice = null),
       );
     }

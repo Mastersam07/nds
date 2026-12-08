@@ -3,7 +3,7 @@
 part of 'layout.dart';
 
 const NdsLayout _mobileLayout = NdsLayout(
-  device: NdsDevice.mobile,
+  device: .mobile,
   gridColumns: 4,
   gridGutter: 16,
   gridMargin: 16,
@@ -15,7 +15,7 @@ const NdsLayout _mobileLayout = NdsLayout(
 );
 
 const NdsLayout _tabletLayout = NdsLayout(
-  device: NdsDevice.tablet,
+  device: .tablet,
   gridColumns: 8,
   gridGutter: 24,
   gridMargin: 32,
@@ -27,7 +27,7 @@ const NdsLayout _tabletLayout = NdsLayout(
 );
 
 const NdsLayout _desktopLayout = NdsLayout(
-  device: NdsDevice.desktop,
+  device: .desktop,
   gridColumns: 12,
   gridGutter: 24,
   gridMargin: 64,

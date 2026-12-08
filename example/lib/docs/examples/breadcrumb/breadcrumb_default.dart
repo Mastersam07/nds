@@ -13,12 +13,12 @@ class BreadcrumbDefaultExample extends StatelessWidget {
       NdsCrumb(label: 'Renewals', onPressed: () {}),
     ];
     return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: .min,
+      crossAxisAlignment: .start,
       children: [
-        NdsBreadcrumb(items: trail.take(2).toList(), current: 'Passports', mobile: NdsBreadcrumbMobile.trail),
+        NdsBreadcrumb(items: trail.take(2).toList(), current: 'Passports', mobile: .trail),
         const SizedBox(height: NdsSpacing.s200),
-        NdsBreadcrumb(items: trail, current: 'Renew an adult passport', mobile: NdsBreadcrumbMobile.trail),
+        NdsBreadcrumb(items: trail, current: 'Renew an adult passport', mobile: .trail),
         const SizedBox(height: NdsSpacing.s200),
         NdsBreadcrumb(items: trail, current: 'Renew an adult passport'),
       ],

@@ -24,7 +24,7 @@ enum NdsModalType {
 class NdsModal extends StatelessWidget {
   const NdsModal({
     super.key,
-    this.type = NdsModalType.dialog,
+    this.type = .dialog,
     this.title,
     this.semanticLabel,
     this.message,
@@ -59,7 +59,7 @@ class NdsModal extends StatelessWidget {
     final c = theme.colors;
     final t = theme.typography;
     final mobile = theme.layout.isMobile;
-    final isDialog = type == NdsModalType.dialog;
+    final isDialog = type == .dialog;
 
     final close = onClose == null
         ? null
@@ -78,101 +78,93 @@ class NdsModal extends StatelessWidget {
 
     final buttons = <Widget>[
       if (isDialog && showCancel)
-        NdsButton(
-          label: cancelLabel,
-          variant: NdsButtonVariant.tertiary,
-          fullWidth: mobile,
-          onPressed: onCancel ?? onClose,
-        ),
+        NdsButton(label: cancelLabel, variant: .tertiary, fullWidth: mobile, onPressed: onCancel ?? onClose),
       if (isDialog || onConfirm != null) NdsButton(label: confirmLabel, fullWidth: mobile, onPressed: onConfirm),
     ];
 
     final body = SingleChildScrollView(
-                  padding: EdgeInsets.fromLTRB(
-                    NdsSpacing.s200,
-                    0,
-                    NdsSpacing.s200,
-                    buttons.isEmpty ? NdsSpacing.s200 : 0,
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      if (message != null) Text(message!, style: t.bodySmall.copyWith(color: c.textSecondary)),
-                      if (message != null && content != null) const SizedBox(height: 10),
-                      if (content != null) content!,
-                    ],
-                  ),
-                );
-
-    return LayoutBuilder(builder: (context, constraints) {
-      final bounded = constraints.hasBoundedHeight;
-      return Semantics(
-      scopesRoute: true,
-      namesRoute: true,
-      explicitChildNodes: true,
-      label: title ?? semanticLabel,
-      child: ConstrainedBox(
-        constraints: BoxConstraints(maxWidth: mobile ? 300 : 414),
-        child: Container(
-          decoration: BoxDecoration(
-            color: c.surfaceCanvas,
-            borderRadius: const BorderRadius.all(Radius.circular(NdsRadius.r100)),
-            border: Border.all(color: c.borderSubtle),
-          ),
-          clipBehavior: Clip.antiAlias,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Padding(
-                padding: EdgeInsetsDirectional.fromSTEB(
-                  NdsSpacing.s200,
-                  NdsSpacing.s200,
-                  NdsSpacing.s100,
-                  title == null ? NdsSpacing.s100 : NdsSpacing.s150,
-                ),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Expanded(
-                      child: title == null
-                          ? const SizedBox.shrink()
-                          : Semantics(
-                              header: true,
-                              child: Text(title!, style: t.titleMedium.copyWith(color: c.textPrimary)),
-                            ),
-                    ),
-                    if (close != null) ...[const SizedBox(width: NdsSpacing.s300), close],
-                  ],
-                ),
-              ),
-              if (bounded) Flexible(child: body) else body,
-              if (buttons.isNotEmpty)
-                Padding(
-                  padding: const EdgeInsets.all(NdsSpacing.s200),
-                  child: mobile
-                      ? Row(
-                          children: [
-                            for (var i = 0; i < buttons.length; i++) ...[
-                              if (i > 0) const SizedBox(width: NdsSpacing.s200),
-                              Expanded(child: buttons[i]),
-                            ],
-                          ],
-                        )
-                      : Wrap(
-                          alignment: WrapAlignment.end,
-                          spacing: NdsSpacing.s200,
-                          runSpacing: NdsSpacing.s200,
-                          children: buttons,
-                        ),
-                ),
-            ],
-          ),
-        ),
+      padding: .fromLTRB(NdsSpacing.s200, 0, NdsSpacing.s200, buttons.isEmpty ? NdsSpacing.s200 : 0),
+      child: Column(
+        crossAxisAlignment: .stretch,
+        mainAxisSize: .min,
+        children: [
+          if (message != null) Text(message!, style: t.bodySmall.copyWith(color: c.textSecondary)),
+          if (message != null && content != null) const SizedBox(height: 10),
+          if (content != null) content!,
+        ],
       ),
     );
-    });
+
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final bounded = constraints.hasBoundedHeight;
+        return Semantics(
+          scopesRoute: true,
+          namesRoute: true,
+          explicitChildNodes: true,
+          label: title ?? semanticLabel,
+          child: ConstrainedBox(
+            constraints: BoxConstraints(maxWidth: mobile ? 300 : 414),
+            child: Container(
+              decoration: BoxDecoration(
+                color: c.surfaceCanvas,
+                borderRadius: const .all(.circular(NdsRadius.r100)),
+                border: .all(color: c.borderSubtle),
+              ),
+              clipBehavior: .antiAlias,
+              child: Column(
+                mainAxisSize: .min,
+                crossAxisAlignment: .stretch,
+                children: [
+                  Padding(
+                    padding: .fromSTEB(
+                      NdsSpacing.s200,
+                      NdsSpacing.s200,
+                      NdsSpacing.s100,
+                      title == null ? NdsSpacing.s100 : NdsSpacing.s150,
+                    ),
+                    child: Row(
+                      crossAxisAlignment: .start,
+                      children: [
+                        Expanded(
+                          child: title == null
+                              ? const SizedBox.shrink()
+                              : Semantics(
+                                  header: true,
+                                  child: Text(title!, style: t.titleMedium.copyWith(color: c.textPrimary)),
+                                ),
+                        ),
+                        if (close != null) ...[const SizedBox(width: NdsSpacing.s300), close],
+                      ],
+                    ),
+                  ),
+                  if (bounded) Flexible(child: body) else body,
+                  if (buttons.isNotEmpty)
+                    Padding(
+                      padding: const .all(NdsSpacing.s200),
+                      child: mobile
+                          ? Row(
+                              children: [
+                                for (var i = 0; i < buttons.length; i++) ...[
+                                  if (i > 0) const SizedBox(width: NdsSpacing.s200),
+                                  Expanded(child: buttons[i]),
+                                ],
+                              ],
+                            )
+                          : Wrap(
+                              alignment: .end,
+                              spacing: NdsSpacing.s200,
+                              runSpacing: NdsSpacing.s200,
+                              children: buttons,
+                            ),
+                    ),
+                ],
+              ),
+            ),
+          ),
+        );
+      },
+    );
   }
 }
 
@@ -193,10 +185,7 @@ Future<T?> showNdsModal<T>({
     transitionDuration: ndsDuration(context, NdsMotion.normal),
     pageBuilder: (context, animation, secondary) => SafeArea(
       child: Center(
-        child: Padding(
-          padding: const EdgeInsets.all(NdsSpacing.s200),
-          child: builder(context),
-        ),
+        child: Padding(padding: const .all(NdsSpacing.s200), child: builder(context)),
       ),
     ),
     transitionBuilder: (context, animation, secondary, child) {

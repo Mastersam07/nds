@@ -41,7 +41,7 @@ class DocsApp extends StatelessWidget {
             onGenerateRoute: docsRoute,
             builder: (context, child) => MediaQuery(
               data: MediaQuery.of(context).copyWith(
-                textScaler: TextScaler.linear(config.textScale),
+                textScaler: .linear(config.textScale),
                 disableAnimations: config.reduceMotion || MediaQuery.of(context).disableAnimations,
               ),
               child: child!,

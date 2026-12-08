@@ -50,9 +50,9 @@ class NdsTypography {
     TextStyle Function(TextStyle style)? fontBuilder,
   }) {
     final base = switch (device) {
-      NdsDevice.mobile => _mobile,
-      NdsDevice.tablet => _tablet,
-      NdsDevice.desktop => _desktop,
+      .mobile => _mobile,
+      .tablet => _tablet,
+      .desktop => _desktop,
     };
     var result = base;
     if (fontFamily != null || fontFamilyFallback != null) {
@@ -128,36 +128,36 @@ class NdsTypography {
   final TextStyle utilityOverline;
 
   List<TextStyle> get _all => [
-        displayLarge,
-        displayMedium,
-        displaySmall,
-        headlineLarge,
-        headlineMedium,
-        headlineSmall,
-        titleLarge,
-        titleLargeRegular,
-        titleMedium,
-        titleMediumRegular,
-        titleSmall,
-        titleSmallRegular,
-        bodyLarge,
-        bodyLargeEmphasized,
-        bodyMedium,
-        bodyMediumEmphasized,
-        bodySmall,
-        bodySmallEmphasized,
-        labelLarge,
-        labelLargeRegular,
-        labelLargeEmphasized,
-        labelMedium,
-        labelMediumRegular,
-        labelMediumEmphasized,
-        labelSmall,
-        labelSmallRegular,
-        labelSmallEmphasized,
-        utilityCaption,
-        utilityOverline,
-      ];
+    displayLarge,
+    displayMedium,
+    displaySmall,
+    headlineLarge,
+    headlineMedium,
+    headlineSmall,
+    titleLarge,
+    titleLargeRegular,
+    titleMedium,
+    titleMediumRegular,
+    titleSmall,
+    titleSmallRegular,
+    bodyLarge,
+    bodyLargeEmphasized,
+    bodyMedium,
+    bodyMediumEmphasized,
+    bodySmall,
+    bodySmallEmphasized,
+    labelLarge,
+    labelLargeRegular,
+    labelLargeEmphasized,
+    labelMedium,
+    labelMediumRegular,
+    labelMediumEmphasized,
+    labelSmall,
+    labelSmallRegular,
+    labelSmallEmphasized,
+    utilityCaption,
+    utilityOverline,
+  ];
 
   static NdsTypography _fromList(List<TextStyle> s) {
     return NdsTypography(
@@ -195,8 +195,7 @@ class NdsTypography {
 
   NdsTypography apply({String? fontFamily, List<String>? fontFamilyFallback}) {
     return _fromList([
-      for (final style in _all)
-        style.copyWith(fontFamily: fontFamily, fontFamilyFallback: fontFamilyFallback),
+      for (final style in _all) style.copyWith(fontFamily: fontFamily, fontFamilyFallback: fontFamilyFallback),
     ]);
   }
 
@@ -207,9 +206,7 @@ class NdsTypography {
   static NdsTypography lerp(NdsTypography a, NdsTypography b, double t) {
     final xs = a._all;
     final ys = b._all;
-    return _fromList([
-      for (var i = 0; i < xs.length; i++) TextStyle.lerp(xs[i], ys[i], t)!,
-    ]);
+    return _fromList([for (var i = 0; i < xs.length; i++) TextStyle.lerp(xs[i], ys[i], t)!]);
   }
 
   static List<String> get styleNames => _styleNames;

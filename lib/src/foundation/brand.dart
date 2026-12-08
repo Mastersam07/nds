@@ -46,11 +46,11 @@ class NdsBrandScale {
   );
 
   /// Derived from Naija Red. Not a published NDS scale.
-  static final NdsBrandScale naijaRed = NdsBrandScale.fromSeed(NdsPalette.naijaRed);
+  static final NdsBrandScale naijaRed = .fromSeed(NdsPalette.naijaRed);
 
   /// Derived from Naija Yellow. Not a published NDS scale. White text fails
   /// contrast on it, so [NdsColors.withBrand] puts dark text on its fills.
-  static final NdsBrandScale naijaYellow = NdsBrandScale.fromSeed(NdsPalette.naijaYellow);
+  static final NdsBrandScale naijaYellow = .fromSeed(NdsPalette.naijaYellow);
 
   factory NdsBrandScale.fromSeed(Color seed) {
     final ladder = naijaGreen.steps.map((c) => HSLColor.fromColor(c).lightness).toList();

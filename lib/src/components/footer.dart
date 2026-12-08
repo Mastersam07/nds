@@ -71,11 +71,11 @@ enum NdsSocialPlatform {
   final String displayName;
 
   NdsIconData get icon => switch (this) {
-    NdsSocialPlatform.facebook => NdsIcons.socialFacebook,
-    NdsSocialPlatform.x => NdsIcons.socialX,
-    NdsSocialPlatform.instagram => NdsIcons.socialInstagram,
-    NdsSocialPlatform.linkedin => NdsIcons.socialLinkedin,
-    NdsSocialPlatform.youtube => NdsIcons.socialYoutube,
+    .facebook => NdsIcons.socialFacebook,
+    .x => NdsIcons.socialX,
+    .instagram => NdsIcons.socialInstagram,
+    .linkedin => NdsIcons.socialLinkedin,
+    .youtube => NdsIcons.socialYoutube,
   };
 }
 
@@ -102,7 +102,7 @@ class NdsFooter extends StatelessWidget {
     required this.name,
     required this.legal,
     required this.copyright,
-    this.layout = NdsFooterLayout.columns,
+    this.layout = .columns,
     this.logo,
     this.prefix,
     this.onHome,
@@ -165,10 +165,10 @@ class NdsFooter extends StatelessWidget {
           child: ConstrainedBox(
             constraints: BoxConstraints(maxWidth: maxWidth ?? double.infinity),
             child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: margin),
+              padding: .symmetric(horizontal: margin),
               child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: .stretch,
+                mainAxisSize: .min,
                 children: [
                   for (var i = 0; i < rows.length; i++) ...[if (i > 0) SizedBox(height: gap), rows[i]],
                 ],
@@ -177,7 +177,7 @@ class NdsFooter extends StatelessWidget {
           ),
         );
         Widget band(List<Widget> rows, Color color) => Container(
-          padding: EdgeInsets.symmetric(vertical: pad),
+          padding: .symmetric(vertical: pad),
           decoration: BoxDecoration(
             color: color,
             border: Border(top: BorderSide(color: c.borderDefault)),
@@ -187,16 +187,16 @@ class NdsFooter extends StatelessWidget {
 
         final parts = _Parts(this, wide, gap);
         final Widget result = switch (layout) {
-          NdsFooterLayout.columns => band([
+          .columns => band([
             parts.identityRow(),
             if (groups.isNotEmpty || contact != null) parts.body(),
             parts.legal(),
           ], c.surfaceSubtle),
-          NdsFooterLayout.split => band([parts.splitBody(), parts.legal()], c.surfaceSubtle),
-          NdsFooterLayout.compact => band([parts.identityRow(), parts.legal(top: NdsSpacing.s400)], c.surfaceSubtle),
-          NdsFooterLayout.twoTone => Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            mainAxisSize: MainAxisSize.min,
+          .split => band([parts.splitBody(), parts.legal()], c.surfaceSubtle),
+          .compact => band([parts.identityRow(), parts.legal(top: NdsSpacing.s400)], c.surfaceSubtle),
+          .twoTone => Column(
+            crossAxisAlignment: .stretch,
+            mainAxisSize: .min,
             children: [
               band([parts.twoToneBody()], c.surfaceSubtle),
               band([parts.identityRow(), parts.legal(border: false)], c.surfaceMuted),
@@ -228,15 +228,15 @@ class _Parts {
       return Row(
         children: [
           Expanded(
-            child: Align(alignment: AlignmentDirectional.centerStart, child: identity()),
+            child: Align(alignment: .centerStart, child: identity()),
           ),
           if (f.social.isNotEmpty) ...[const SizedBox(width: NdsSpacing.s300), socialRow()],
         ],
       );
     }
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: .start,
+      mainAxisSize: .min,
       children: [
         identity(),
         if (f.social.isNotEmpty) ...[const SizedBox(height: NdsSpacing.s300), socialRow()],
@@ -255,8 +255,8 @@ class _Parts {
   Widget body() {
     if (!wide) {
       return Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: .stretch,
+        mainAxisSize: .min,
         children: [
           if (f.groups.isNotEmpty) groups(2),
           if (f.groups.isNotEmpty && f.contact != null) SizedBox(height: gap),
@@ -266,7 +266,7 @@ class _Parts {
     }
     return LayoutBuilder(
       builder: (context, constraints) => Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: .start,
         children: [
           if (f.groups.isNotEmpty) Expanded(child: groups(3)),
           if (f.groups.isNotEmpty && f.contact != null) SizedBox(width: gap),
@@ -278,8 +278,8 @@ class _Parts {
 
   Widget splitBody() {
     final about = Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: .start,
+      mainAxisSize: .min,
       children: [
         identity(),
         if (f.parentName != null) ...[const SizedBox(height: NdsSpacing.s100), _FooterParent(footer: f)],
@@ -289,8 +289,8 @@ class _Parts {
     );
     if (!wide) {
       return Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: .stretch,
+        mainAxisSize: .min,
         children: [
           about,
           if (f.groups.isNotEmpty) ...[SizedBox(height: gap), groups(2)],
@@ -299,7 +299,7 @@ class _Parts {
     }
     return LayoutBuilder(
       builder: (context, constraints) => Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: .start,
         children: [
           SizedBox(width: constraints.maxWidth * 0.43, child: about),
           const SizedBox(width: NdsSpacing.s800),
@@ -313,8 +313,8 @@ class _Parts {
     final cells = [if (f.contact != null) contact(), for (final g in f.groups) _FooterGroup(group: g)];
     if (wide) return _Grid(columns: 4, columnGap: NdsSpacing.s400, children: cells);
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: .stretch,
+      mainAxisSize: .min,
       children: [
         if (f.contact != null) contact(),
         if (f.contact != null && f.groups.isNotEmpty) SizedBox(height: gap),
@@ -341,7 +341,7 @@ class _Grid extends StatelessWidget {
       if (i > 0) rows.add(const SizedBox(height: NdsSpacing.s300));
       rows.add(
         Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: .start,
           children: [
             for (var j = 0; j < columns; j++) ...[
               if (j > 0) SizedBox(width: columnGap),
@@ -351,7 +351,7 @@ class _Grid extends StatelessWidget {
         ),
       );
     }
-    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: rows);
+    return Column(crossAxisAlignment: .stretch, mainAxisSize: .min, children: rows);
   }
 }
 
@@ -371,24 +371,24 @@ class _FooterIdentity extends StatelessWidget {
       isLink: true,
       semanticLabel: '$full, home',
       excludeChildSemantics: true,
-      mouseCursor: footer.onHome == null ? MouseCursor.defer : null,
+      mouseCursor: footer.onHome == null ? .defer : null,
       builder: (context, s) => NdsFocusRing(
         visible: s.focusVisible,
-        borderRadius: const BorderRadius.all(Radius.circular(NdsRadius.r025)),
+        borderRadius: const .all(.circular(NdsRadius.r025)),
         child: Row(
-          mainAxisSize: MainAxisSize.min,
+          mainAxisSize: .min,
           children: [
             if (footer.logo != null) ...[
               SizedBox(
                 width: NdsSpacing.s500,
-                child: FittedBox(fit: BoxFit.contain, child: footer.logo),
+                child: FittedBox(fit: .contain, child: footer.logo),
               ),
               const SizedBox(width: NdsSpacing.s150),
             ],
             Flexible(
               child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: .start,
+                mainAxisSize: .min,
                 children: [
                   if (footer.prefix != null)
                     Text(footer.prefix!.toUpperCase(), style: t.utilityOverline.copyWith(color: c.textSecondary)),
@@ -396,7 +396,7 @@ class _FooterIdentity extends StatelessWidget {
                     footer.name,
                     style: t.titleSmall.copyWith(
                       color: c.textPrimary,
-                      decoration: s.hovered ? TextDecoration.underline : null,
+                      decoration: s.hovered ? .underline : null,
                       decorationColor: c.textPrimary,
                     ),
                   ),
@@ -419,10 +419,10 @@ class _FooterParent extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = NdsTheme.of(context);
     return Wrap(
-      crossAxisAlignment: WrapCrossAlignment.end,
+      crossAxisAlignment: .end,
       children: [
         Text('${footer.parentText} ', style: theme.typography.bodySmall.copyWith(color: theme.colors.textSecondary)),
-        NdsLink(label: footer.parentName!, onPressed: footer.onParent, size: NdsLinkSize.sm),
+        NdsLink(label: footer.parentName!, onPressed: footer.onParent, size: .sm),
       ],
     );
   }
@@ -441,7 +441,7 @@ class _FooterSocial extends StatelessWidget {
     return Wrap(
       spacing: NdsSpacing.s150,
       runSpacing: NdsSpacing.s100,
-      crossAxisAlignment: WrapCrossAlignment.center,
+      crossAxisAlignment: .center,
       children: [
         if (label != null) Text(label!, style: theme.typography.bodySmall.copyWith(color: c.textSecondary)),
         Wrap(
@@ -457,12 +457,12 @@ class _FooterSocial extends StatelessWidget {
                 builder: (context, s) => NdsFocusRing(
                   visible: s.focusVisible,
                   child: NdsAnimatedBox(
-                    constraints: const BoxConstraints.tightFor(width: 44, height: 44),
-                    alignment: Alignment.center,
+                    constraints: const .tightFor(width: 44, height: 44),
+                    alignment: .center,
                     decoration: BoxDecoration(
                       color: s.hovered ? c.surfaceMuted : c.surfaceCanvas,
-                      border: Border.all(color: c.borderDefault),
-                      borderRadius: const BorderRadius.all(Radius.circular(NdsRadius.r050)),
+                      border: .all(color: c.borderDefault),
+                      borderRadius: const .all(.circular(NdsRadius.r050)),
                     ),
                     child: NdsIcon(link.platform.icon, color: c.textPrimary),
                   ),
@@ -507,20 +507,20 @@ class _FooterLinkView extends StatelessWidget {
       isLink: true,
       semanticLabel: link.label,
       excludeChildSemantics: true,
-      behavior: HitTestBehavior.translucent,
+      behavior: .translucent,
       builder: (context, s) => ConstrainedBox(
         constraints: const BoxConstraints(minHeight: 44),
         child: Align(
           widthFactor: 1,
-          alignment: AlignmentDirectional.centerStart,
+          alignment: .centerStart,
           child: NdsFocusRing(
             visible: s.focusVisible,
-            borderRadius: const BorderRadius.all(Radius.circular(NdsRadius.r025)),
+            borderRadius: const .all(.circular(NdsRadius.r025)),
             child: Text(
               link.label,
               style: theme.typography.labelLarge.copyWith(
                 color: c.textPrimary,
-                decoration: s.hovered ? TextDecoration.underline : null,
+                decoration: s.hovered ? .underline : null,
                 decorationColor: c.textPrimary,
               ),
             ),
@@ -539,8 +539,8 @@ class _FooterGroup extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: .start,
+      mainAxisSize: .min,
       children: [
         _FooterHeading(group.heading),
         for (final link in group.links) _FooterLinkView(link: link),
@@ -561,21 +561,21 @@ class _FooterContactView extends StatelessWidget {
     final theme = NdsTheme.of(context);
     final c = theme.colors;
     final t = theme.typography;
-    final label = theme.font(t.labelMedium.copyWith(fontWeight: FontWeight.w600)).copyWith(color: c.textPrimary);
+    final label = theme.font(t.labelMedium.copyWith(fontWeight: .w600)).copyWith(color: c.textPrimary);
     final value = t.bodySmall.copyWith(color: c.textSecondary);
 
     Widget item(NdsIconData icon, String title, List<Widget> body) => Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: .start,
       children: [
         Padding(
-          padding: const EdgeInsets.only(top: NdsSpacing.s025),
+          padding: const .only(top: NdsSpacing.s025),
           child: NdsIcon(icon, color: c.textPrimary),
         ),
         const SizedBox(width: NdsSpacing.s150),
         Expanded(
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: .start,
+            mainAxisSize: .min,
             children: [
               Text(title, style: label),
               for (final b in body) ...[const SizedBox(height: NdsSpacing.s025), b],
@@ -591,13 +591,10 @@ class _FooterContactView extends StatelessWidget {
       excludeChildSemantics: true,
       builder: (context, s) => NdsFocusRing(
         visible: s.focusVisible,
-        borderRadius: const BorderRadius.all(Radius.circular(NdsRadius.r025)),
+        borderRadius: const .all(.circular(NdsRadius.r025)),
         child: Text(
           text,
-          style: value.copyWith(
-            decoration: s.hovered ? TextDecoration.underline : null,
-            decorationColor: c.textSecondary,
-          ),
+          style: value.copyWith(decoration: s.hovered ? .underline : null, decorationColor: c.textSecondary),
         ),
       ),
     );
@@ -612,8 +609,8 @@ class _FooterContactView extends StatelessWidget {
         ]),
     ];
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: .start,
+      mainAxisSize: .min,
       children: [
         if (showHeading) ...[_FooterHeading(heading), const SizedBox(height: NdsSpacing.s100)],
         if (!showHeading) Semantics(header: true, label: heading, child: const SizedBox.shrink()),
@@ -635,17 +632,17 @@ class _FooterLegal extends StatelessWidget {
     final theme = NdsTheme.of(context);
     final c = theme.colors;
     return Container(
-      padding: EdgeInsets.only(top: top),
+      padding: .only(top: top),
       decoration: border
           ? BoxDecoration(
               border: Border(top: BorderSide(color: c.borderDefault)),
             )
           : null,
       child: Column(
-        mainAxisSize: MainAxisSize.min,
+        mainAxisSize: .min,
         children: [
           Wrap(
-            alignment: WrapAlignment.center,
+            alignment: .center,
             spacing: NdsSpacing.s300,
             runSpacing: NdsSpacing.s100,
             children: [for (final link in footer.legal) _FooterLinkView(link: link)],
@@ -653,7 +650,7 @@ class _FooterLegal extends StatelessWidget {
           const SizedBox(height: NdsSpacing.s200),
           Text(
             footer.copyright,
-            textAlign: TextAlign.center,
+            textAlign: .center,
             style: theme.typography.bodySmall.copyWith(color: c.textSecondary),
           ),
         ],

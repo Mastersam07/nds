@@ -10,10 +10,10 @@ class HeaderMobileExample extends StatelessWidget {
     return SizedBox(
       width: 375,
       child: NdsHeader(
-        device: NdsDevice.mobile,
-        mobileMenu: NdsHeaderMobileMenu.drillDown,
+        device: .mobile,
+        mobileMenu: .drillDown,
         lockup: NdsLockup(
-          type: NdsLockupType.agency,
+          type: .agency,
           name: 'Example Records Agency',
           coatOfArms: const ArmsStandIn(),
           mobile: true,

@@ -1,4 +1,3 @@
-import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import '../foundation/icon.dart';
@@ -13,13 +12,7 @@ import 'text_input.dart';
 ///
 /// Design guidance: https://www.design.gov.ng/components/input-group/
 class NdsInputGroup extends StatelessWidget {
-  const NdsInputGroup({
-    super.key,
-    required this.legend,
-    required this.fields,
-    this.hint,
-    this.direction = Axis.vertical,
-  });
+  const NdsInputGroup({super.key, required this.legend, required this.fields, this.hint, this.direction = .vertical});
 
   final String legend;
   final String? hint;
@@ -37,23 +30,17 @@ class NdsInputGroup extends StatelessWidget {
       container: true,
       label: legend,
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: .stretch,
+        mainAxisSize: .min,
         children: [
           Text(legend, style: theme.typography.titleSmall.copyWith(color: theme.colors.textPrimary)),
-          if (hint != null) ...[
-            const SizedBox(height: NdsSpacing.s100),
-            NdsFieldHint(hint!),
-          ],
+          if (hint != null) ...[const SizedBox(height: NdsSpacing.s100), NdsFieldHint(hint!)],
           const SizedBox(height: NdsSpacing.s200),
-          if (direction == Axis.vertical)
-            for (var i = 0; i < fields.length; i++) ...[
-              if (i > 0) const SizedBox(height: NdsSpacing.s300),
-              fields[i],
-            ]
+          if (direction == .vertical)
+            for (var i = 0; i < fields.length; i++) ...[if (i > 0) const SizedBox(height: NdsSpacing.s300), fields[i]]
           else
             Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: .start,
               children: [
                 for (var i = 0; i < fields.length; i++) ...[
                   if (i > 0) const SizedBox(width: NdsSpacing.s200),
@@ -151,11 +138,11 @@ class _NdsDateInputState extends State<NdsDateInput> {
       child: NdsTextInput(
         label: label,
         controller: controller,
-        type: NdsTextInputType.number,
+        type: .number,
         maxLength: length,
         enabled: widget.enabled,
         hasError: widget.errorText != null,
-        textInputAction: TextInputAction.next,
+        textInputAction: .next,
         autofillHints: const [],
         onChanged: (_) => _emit(),
       ),
@@ -170,29 +157,30 @@ class _NdsDateInputState extends State<NdsDateInput> {
       container: true,
       label: widget.legend,
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: .start,
+        mainAxisSize: .min,
         children: [
-          Text.rich(TextSpan(children: [
-            TextSpan(text: widget.legend, style: theme.typography.titleSmall.copyWith(color: c.textPrimary)),
-            if (widget.required)
-              TextSpan(
-                text: ' *',
-                semanticsLabel: ', required',
-                style: theme.typography.titleSmall.copyWith(color: c.error.surface),
-              ),
-          ])),
-          if (widget.hint != null) ...[
-            const SizedBox(height: NdsSpacing.s100),
-            NdsFieldHint(widget.hint!),
-          ],
-          if (widget.errorText != null) ...[
-            const SizedBox(height: NdsSpacing.s100),
-            NdsFieldError(widget.errorText!),
-          ],
+          Text.rich(
+            TextSpan(
+              children: [
+                TextSpan(
+                  text: widget.legend,
+                  style: theme.typography.titleSmall.copyWith(color: c.textPrimary),
+                ),
+                if (widget.required)
+                  TextSpan(
+                    text: ' *',
+                    semanticsLabel: ', required',
+                    style: theme.typography.titleSmall.copyWith(color: c.error.surface),
+                  ),
+              ],
+            ),
+          ),
+          if (widget.hint != null) ...[const SizedBox(height: NdsSpacing.s100), NdsFieldHint(widget.hint!)],
+          if (widget.errorText != null) ...[const SizedBox(height: NdsSpacing.s100), NdsFieldError(widget.errorText!)],
           const SizedBox(height: NdsSpacing.s100),
           Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: .start,
             children: [
               _part('Day', _day, NdsSpacing.s500 + NdsSpacing.s300, 2),
               const SizedBox(width: NdsSpacing.s100),
@@ -259,8 +247,8 @@ class NdsFileUpload extends StatelessWidget {
     final state = !enabled
         ? NdsFieldState.disabled
         : errorText != null
-            ? NdsFieldState.error
-            : NdsFieldState.idle;
+        ? NdsFieldState.error
+        : NdsFieldState.idle;
 
     Widget smallButton(String text, VoidCallback? onPressed) {
       return NdsPressable(
@@ -269,17 +257,17 @@ class NdsFileUpload extends StatelessWidget {
           visible: s.focusVisible,
           child: Container(
             height: NdsSpacing.s400,
-            padding: const EdgeInsets.symmetric(horizontal: NdsSpacing.s150),
+            padding: const .symmetric(horizontal: NdsSpacing.s150),
             decoration: BoxDecoration(
               color: !enabled
                   ? c.tertiary.disabled
                   : s.pressed
-                      ? c.tertiary.pressed
-                      : s.hovered
-                          ? c.tertiary.hover
-                          : c.tertiary.base,
-              borderRadius: const BorderRadius.all(Radius.circular(NdsRadius.r050)),
-              border: Border.all(color: c.borderStrong),
+                  ? c.tertiary.pressed
+                  : s.hovered
+                  ? c.tertiary.hover
+                  : c.tertiary.base,
+              borderRadius: const .all(.circular(NdsRadius.r050)),
+              border: .all(color: c.borderStrong),
             ),
             child: Center(
               widthFactor: 1,
@@ -298,7 +286,7 @@ class NdsFileUpload extends StatelessWidget {
           const SizedBox(width: NdsSpacing.s100),
           Expanded(
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: .start,
               children: [
                 Text(f.name, style: t.bodyMediumEmphasized.copyWith(color: c.textPrimary)),
                 if (f.details != null) Text(f.details!, style: t.bodySmall.copyWith(color: c.textSecondary)),
@@ -315,7 +303,9 @@ class NdsFileUpload extends StatelessWidget {
                 visible: s.focusVisible,
                 child: SizedBox.square(
                   dimension: NdsSpacing.s400,
-                  child: Center(child: NdsIcon(NdsIcons.close, size: NdsIconSize.sm, color: c.textPrimary)),
+                  child: Center(
+                    child: NdsIcon(NdsIcons.close, size: NdsIconSize.sm, color: c.textPrimary),
+                  ),
                 ),
               ),
             ),
@@ -329,7 +319,7 @@ class NdsFileUpload extends StatelessWidget {
       body = Wrap(
         spacing: NdsSpacing.s150,
         runSpacing: NdsSpacing.s100,
-        crossAxisAlignment: WrapCrossAlignment.center,
+        crossAxisAlignment: .center,
         children: [
           smallButton(chooseLabel, onChoose),
           Text(emptyText, style: t.bodyMedium.copyWith(color: c.textSecondary)),
@@ -339,10 +329,10 @@ class NdsFileUpload extends StatelessWidget {
       body = fileRow(files.first, showChange: true);
     } else {
       body = Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+        crossAxisAlignment: .stretch,
         children: [
           for (final f in files) ...[fileRow(f, showChange: false), const SizedBox(height: NdsSpacing.s100)],
-          Align(alignment: AlignmentDirectional.centerStart, child: smallButton(chooseLabel, onChoose)),
+          Align(alignment: .centerStart, child: smallButton(chooseLabel, onChoose)),
         ],
       );
     }
@@ -354,7 +344,7 @@ class NdsFileUpload extends StatelessWidget {
       hint: hint,
       error: errorText,
       control: Container(
-        padding: const EdgeInsets.all(NdsSpacing.s150),
+        padding: const .all(NdsSpacing.s150),
         decoration: ndsFieldDecoration(theme, state, radius: NdsRadius.r100),
         child: body,
       ),
@@ -378,12 +368,7 @@ class NdsErrorItem {
 ///
 /// Design guidance: https://www.design.gov.ng/components/error-summary/
 class NdsErrorSummary extends StatelessWidget {
-  const NdsErrorSummary({
-    super.key,
-    this.title = 'There is a problem',
-    required this.errors,
-    this.focusNode,
-  });
+  const NdsErrorSummary({super.key, this.title = 'There is a problem', required this.errors, this.focusNode});
 
   final String title;
   final List<NdsErrorItem> errors;
@@ -406,16 +391,16 @@ class NdsErrorSummary extends StatelessWidget {
               container: true,
               liveRegion: true,
               child: Container(
-                width: double.infinity,
-                padding: const EdgeInsets.all(NdsSpacing.s300),
+                width: .infinity,
+                padding: const .all(NdsSpacing.s300),
                 decoration: BoxDecoration(
                   color: c.surfaceCanvas,
-                  borderRadius: const BorderRadius.all(Radius.circular(NdsRadius.r050)),
-                  border: Border.all(color: c.error.surface, width: NdsBorderWidth.thick),
+                  borderRadius: const .all(.circular(NdsRadius.r050)),
+                  border: .all(color: c.error.surface, width: NdsBorderWidth.thick),
                 ),
                 child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: .start,
+                  mainAxisSize: .min,
                   children: [
                     Row(
                       children: [
@@ -435,15 +420,15 @@ class NdsErrorSummary extends StatelessWidget {
                       NdsPressable(
                         onPressed: errors[i].onTap,
                         isLink: true,
-                        behavior: HitTestBehavior.translucent,
+                        behavior: .translucent,
                         builder: (context, s) => NdsFocusRing(
                           visible: s.focusVisible,
-                          borderRadius: const BorderRadius.all(Radius.circular(NdsRadius.r025)),
+                          borderRadius: const .all(.circular(NdsRadius.r025)),
                           child: Text(
                             errors[i].text,
                             style: t.bodySmallEmphasized.copyWith(
                               color: c.error.surface,
-                              decoration: TextDecoration.underline,
+                              decoration: .underline,
                               decorationColor: c.error.surface,
                             ),
                           ),
@@ -474,8 +459,8 @@ class NdsErrorDisc extends StatelessWidget {
     return Container(
       width: size,
       height: size,
-      decoration: BoxDecoration(color: c.error.surface, shape: BoxShape.circle),
-      alignment: Alignment.center,
+      decoration: BoxDecoration(color: c.error.surface, shape: .circle),
+      alignment: .center,
       child: NdsIcon(NdsIcons.exclamation, size: NdsSpacing.s150, color: c.textWhite),
     );
   }

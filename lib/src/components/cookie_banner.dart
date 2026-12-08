@@ -73,15 +73,15 @@ class _NdsCookieBannerState extends State<NdsCookieBanner> {
       explicitChildNodes: true,
       label: widget.title,
       child: ClipRRect(
-        borderRadius: const BorderRadius.all(radius),
+        borderRadius: const .all(radius),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: .stretch,
+          mainAxisSize: .min,
           children: [
             // The 6px Naija Green strip.
             Container(height: NdsSpacing.s075, color: c.primary.base),
             Container(
-              padding: const EdgeInsets.symmetric(horizontal: NdsSpacing.s300, vertical: NdsSpacing.s200),
+              padding: const .symmetric(horizontal: NdsSpacing.s300, vertical: NdsSpacing.s200),
               decoration: BoxDecoration(
                 color: c.surfaceCanvas,
                 border: Border(
@@ -91,8 +91,8 @@ class _NdsCookieBannerState extends State<NdsCookieBanner> {
                 ),
               ),
               child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: .start,
+                mainAxisSize: .min,
                 children: [
                   Semantics(
                     header: true,
@@ -103,7 +103,7 @@ class _NdsCookieBannerState extends State<NdsCookieBanner> {
                     TextSpan(
                       children: [
                         TextSpan(text: widget.messageLead),
-                        ndsLinkSpan(context, text: widget.privacyLinkText, recognizer: _privacy, size: NdsLinkSize.md),
+                        ndsLinkSpan(context, text: widget.privacyLinkText, recognizer: _privacy, size: .md),
                         TextSpan(text: widget.messageTail),
                       ],
                     ),
@@ -114,16 +114,8 @@ class _NdsCookieBannerState extends State<NdsCookieBanner> {
                     spacing: NdsSpacing.s150,
                     runSpacing: NdsSpacing.s150,
                     children: [
-                      NdsButton(
-                        label: widget.acceptLabel,
-                        variant: NdsButtonVariant.secondary,
-                        onPressed: widget.onAccept,
-                      ),
-                      NdsButton(
-                        label: widget.rejectLabel,
-                        variant: NdsButtonVariant.tertiary,
-                        onPressed: widget.onReject,
-                      ),
+                      NdsButton(label: widget.acceptLabel, variant: .secondary, onPressed: widget.onAccept),
+                      NdsButton(label: widget.rejectLabel, variant: .tertiary, onPressed: widget.onReject),
                     ],
                   ),
                 ],
@@ -139,12 +131,7 @@ class _NdsCookieBannerState extends State<NdsCookieBanner> {
 /// Pins a [banner] over [child], 16px from the bottom corner: 360px wide on
 /// tablets and desktops, the full width between 16px margins on phones.
 class NdsCookieBannerLayer extends StatelessWidget {
-  const NdsCookieBannerLayer({
-    super.key,
-    required this.child,
-    required this.banner,
-    this.placement = NdsCookieBannerPlacement.bottomRight,
-  });
+  const NdsCookieBannerLayer({super.key, required this.child, required this.banner, this.placement = .bottomRight});
 
   final Widget child;
 
@@ -156,10 +143,10 @@ class NdsCookieBannerLayer extends StatelessWidget {
   Widget build(BuildContext context) {
     final mobile = NdsTheme.of(context).layout.isMobile;
     const inset = NdsSpacing.s200;
-    final left = placement == NdsCookieBannerPlacement.bottomLeft || mobile;
-    final right = placement == NdsCookieBannerPlacement.bottomRight || mobile;
+    final left = placement == .bottomLeft || mobile;
+    final right = placement == .bottomRight || mobile;
     return Stack(
-      fit: StackFit.passthrough,
+      fit: .passthrough,
       children: [
         child,
         if (banner != null)

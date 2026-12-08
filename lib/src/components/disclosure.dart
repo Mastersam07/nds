@@ -61,12 +61,12 @@ class _NdsAccordionState extends State<NdsAccordion> {
     final c = theme.colors;
     final t = theme.typography;
     final open = _isOpen;
-    const radius = BorderRadius.all(Radius.circular(NdsRadius.r050));
+    const radius = BorderRadius.all(.circular(NdsRadius.r050));
     final bg = open
         ? c.surfaceSubtle
         : (_hovered || _focusVisible)
-            ? c.surfaceMuted
-            : c.surfaceCanvas;
+        ? c.surfaceMuted
+        : c.surfaceCanvas;
 
     final header = NdsPressable(
       onPressed: _toggle,
@@ -74,7 +74,7 @@ class _NdsAccordionState extends State<NdsAccordion> {
       semanticLabel: widget.title,
       excludeChildSemantics: true,
       onFocusChange: (focused) => setState(() {
-        _focusVisible = focused && FocusManager.instance.highlightMode == FocusHighlightMode.traditional;
+        _focusVisible = focused && FocusManager.instance.highlightMode == .traditional;
       }),
       builder: (context, s) => Row(
         children: [
@@ -90,9 +90,7 @@ class _NdsAccordionState extends State<NdsAccordion> {
           const SizedBox(width: NdsSpacing.s100),
           SizedBox.square(
             dimension: NdsSpacing.s300,
-            child: Center(
-              child: NdsIcon(open ? NdsIcons.minusSmall : NdsIcons.plusSmall, color: c.textSecondary),
-            ),
+            child: Center(child: NdsIcon(open ? NdsIcons.minusSmall : NdsIcons.plusSmall, color: c.textSecondary)),
           ),
         ],
       ),
@@ -106,31 +104,31 @@ class _NdsAccordionState extends State<NdsAccordion> {
         borderRadius: radius,
         child: NdsAnimatedBox(
           constraints: const BoxConstraints(minHeight: NdsSpacing.s600),
-          padding: const EdgeInsets.all(NdsSpacing.s150),
-          alignment: AlignmentDirectional.centerStart,
+          padding: const .all(NdsSpacing.s150),
+          alignment: .centerStart,
           decoration: BoxDecoration(
             color: bg,
             borderRadius: radius,
-            border: Border.all(color: open ? c.borderDefault : c.borderSubtle),
+            border: .all(color: open ? c.borderDefault : c.borderSubtle),
           ),
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: .stretch,
+            mainAxisSize: .min,
             children: [
               header,
               AnimatedSize(
                 duration: ndsDuration(context, NdsMotion.normal),
                 curve: Curves.easeOutCubic,
-                alignment: Alignment.topCenter,
+                alignment: .topCenter,
                 child: open
                     ? Padding(
-                        padding: const EdgeInsets.only(top: NdsSpacing.s100),
+                        padding: const .only(top: NdsSpacing.s100),
                         child: DefaultTextStyle.merge(
                           style: t.bodySmall.copyWith(color: c.textSecondary),
                           child: widget.child ?? Text(widget.content!),
                         ),
                       )
-                    : const SizedBox(width: double.infinity),
+                    : const SizedBox(width: .infinity),
               ),
             ],
           ),
@@ -151,13 +149,10 @@ class NdsAccordionGroup extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: .stretch,
+      mainAxisSize: .min,
       children: [
-        for (var i = 0; i < children.length; i++) ...[
-          if (i > 0) const SizedBox(height: NdsSpacing.s100),
-          children[i],
-        ],
+        for (var i = 0; i < children.length; i++) ...[if (i > 0) const SizedBox(height: NdsSpacing.s100), children[i]],
       ],
     );
   }
@@ -180,14 +175,7 @@ class NdsTab {
 ///
 /// Design guidance: https://www.design.gov.ng/components/tabs/
 class NdsTabs extends StatefulWidget {
-  const NdsTabs({
-    super.key,
-    required this.tabs,
-    this.initialIndex = 0,
-    this.index,
-    this.onChanged,
-    this.semanticLabel,
-  });
+  const NdsTabs({super.key, required this.tabs, this.initialIndex = 0, this.index, this.onChanged, this.semanticLabel});
 
   final List<NdsTab> tabs;
   final int initialIndex;
@@ -233,19 +221,19 @@ class _NdsTabsState extends State<NdsTabs> {
   }
 
   KeyEventResult _onKey(FocusNode node, KeyEvent event) {
-    if (event is! KeyDownEvent) return KeyEventResult.ignored;
+    if (event is! KeyDownEvent) return .ignored;
     final n = widget.tabs.length;
     int? next;
-    final rtl = Directionality.of(context) == TextDirection.rtl;
-    if (event.logicalKey == LogicalKeyboardKey.arrowRight) next = (_current + (rtl ? -1 : 1)) % n;
-    if (event.logicalKey == LogicalKeyboardKey.arrowLeft) next = (_current + (rtl ? 1 : -1)) % n;
-    if (event.logicalKey == LogicalKeyboardKey.home) next = 0;
-    if (event.logicalKey == LogicalKeyboardKey.end) next = n - 1;
-    if (next == null) return KeyEventResult.ignored;
+    final rtl = Directionality.of(context) == .rtl;
+    if (event.logicalKey == .arrowRight) next = (_current + (rtl ? -1 : 1)) % n;
+    if (event.logicalKey == .arrowLeft) next = (_current + (rtl ? 1 : -1)) % n;
+    if (event.logicalKey == .home) next = 0;
+    if (event.logicalKey == .end) next = n - 1;
+    if (next == null) return .ignored;
     final target = next < 0 ? next + n : next;
     _select(target);
     _nodes[target].requestFocus();
-    return KeyEventResult.handled;
+    return .handled;
   }
 
   @override
@@ -257,9 +245,11 @@ class _NdsTabsState extends State<NdsTabs> {
     final tab = widget.tabs[current];
 
     final bar = Container(
-      decoration: BoxDecoration(border: Border(bottom: BorderSide(color: c.borderDivider))),
+      decoration: BoxDecoration(
+        border: Border(bottom: BorderSide(color: c.borderDivider)),
+      ),
       child: SingleChildScrollView(
-        scrollDirection: Axis.horizontal,
+        scrollDirection: .horizontal,
         child: Focus(
           onKeyEvent: _onKey,
           canRequestFocus: false,
@@ -283,11 +273,11 @@ class _NdsTabsState extends State<NdsTabs> {
                         return NdsFocusRing(
                           visible: s.focusVisible,
                           inset: true,
-                          borderRadius: const BorderRadius.vertical(top: Radius.circular(NdsRadius.r050)),
+                          borderRadius: const .vertical(top: .circular(NdsRadius.r050)),
                           child: Stack(
                             children: [
                               NdsAnimatedBox(
-                                padding: const EdgeInsets.fromLTRB(
+                                padding: const .fromLTRB(
                                   NdsSpacing.s200,
                                   NdsSpacing.s150,
                                   NdsSpacing.s200,
@@ -295,7 +285,7 @@ class _NdsTabsState extends State<NdsTabs> {
                                 ),
                                 decoration: BoxDecoration(
                                   color: s.hovered ? c.tertiary.hover : c.tertiary.hover.withValues(alpha: 0),
-                                  borderRadius: const BorderRadius.vertical(top: Radius.circular(NdsRadius.r050)),
+                                  borderRadius: const .vertical(top: .circular(NdsRadius.r050)),
                                 ),
                                 child: Text(
                                   widget.tabs[i].label,
@@ -324,19 +314,22 @@ class _NdsTabsState extends State<NdsTabs> {
     );
 
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: .stretch,
+      mainAxisSize: .min,
       children: [
         bar,
         const SizedBox(height: NdsSpacing.s400),
         KeyedSubtree(
           key: ValueKey(current),
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: .stretch,
+            mainAxisSize: .min,
             children: [
               if (tab.showHeading) ...[
-                Semantics(header: true, child: Text(tab.label, style: t.titleLarge.copyWith(color: c.textPrimary))),
+                Semantics(
+                  header: true,
+                  child: Text(tab.label, style: t.titleLarge.copyWith(color: c.textPrimary)),
+                ),
                 const SizedBox(height: NdsSpacing.s200),
               ],
               tab.content,
