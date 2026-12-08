@@ -1,0 +1,67 @@
+name: Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  no-material:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Block Material and Cupertino imports outside the opt-in library
+        run: |
+          # lib/material.dart is the opt-in interop library and the only exception.
+          found=$(grep -rnE "^\s*(import|export) .*package:flutter/(material|cupertino)\.dart" lib example/lib | grep -v '^lib/material.dart:' | grep -v '^example/lib/docs/examples/material/' || true)
+          if [ -n "$found" ]; then
+            echo "Material or Cupertino import found:"
+            echo "$found"
+            exit 1
+          fi
+          echo "No Material or Cupertino imports."
+
+  analyze-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: flutter test
+      - name: Analyze the docs site
+        working-directory: example
+        run: flutter pub get && flutter analyze
+      - name: Test the lint plugin
+        working-directory: tool/nds_lints
+        run: dart pub get && dart test
+
+  tokens-in-sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Regenerate tokens and icons from the latest NDS packages
+        run: |
+          mkdir -p /tmp/nds && cd /tmp/nds
+          npm pack @nigerian-design-system/tokens @nigerian-design-system/icons
+          for f in *.tgz; do mkdir "${f%.tgz}"; tar xzf "$f" -C "${f%.tgz}"; done
+          cd "$GITHUB_WORKSPACE"
+          python3 tool/gen_type.py /tmp/nds/nigerian-design-system-tokens-*/package/dist/tokens.css lib/src/foundation/typography.g.dart
+          python3 tool/gen_icons.py /tmp/nds/nigerian-design-system-icons-*/package/dist/sprite.svg lib/src/foundation/nds_icons.dart
+      - name: Fail if generated files changed
+        run: git diff --exit-code -- lib/src/foundation || (echo "NDS published new tokens or icons. Regenerate and review." && exit 1)
+
+  docs-and-skill-in-sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Regenerate the docs registry and the skill's component pages
+        run: python3 example/tool/gen_docs.py --check
+      - name: Fail if the docs registry changed
+        run: git diff --exit-code -- example/lib/docs/components.dart
