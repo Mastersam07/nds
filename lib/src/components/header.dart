@@ -9,6 +9,7 @@ import '../foundation/theme.dart';
 import '../foundation/tokens.dart';
 import 'button.dart';
 import 'content.dart';
+import 'lockup.dart';
 import 'popover.dart';
 
 /// How a navigation item's links are shown.
@@ -66,11 +67,12 @@ class NdsNavItem {
   bool get hasSubMenu => links.isNotEmpty;
 }
 
-/// The site masthead: the [lockup], optional search, primary navigation, an
-/// optional ReportGov button and the Naija Green brand rule.
+/// The site masthead: the [lockup], optional search, primary navigation and
+/// an optional ReportGov button.
 ///
 /// Desktop shows the navigation inline. Phones show a Menu button and a
-/// search button, and open the navigation under the header. Put the official
+/// search button, and open the navigation under the header. Escape closes
+/// the menu and returns focus to the Menu button. Put the official
 /// [NdsBanner] above it, and one header on each screen.
 ///
 /// Design guidance: https://www.design.gov.ng/components/header/
@@ -87,12 +89,13 @@ class NdsHeader extends StatefulWidget {
     this.device,
     this.mobileMenu = .drillDown,
     this.loading = false,
-    this.brandRule = true,
+    this.brandRule = false,
     this.navLabel = 'Main',
     this.menuLabel = 'Menu',
     this.closeLabel = 'Close',
     this.searchLabel = 'Search',
     this.backLabel = 'Back',
+    this.backSemanticLabel,
   });
 
   /// Usually an [NdsLockup].
@@ -115,16 +118,25 @@ class NdsHeader extends StatefulWidget {
   final NdsDevice? device;
   final NdsHeaderMobileMenu mobileMenu;
 
-  /// Shows grey placeholders while the site's identity and menu load.
+  /// Shows grey placeholders while the site's identity and menu load. An
+  /// [NdsLockup] with a coat of arms keeps its arms and divider; only the
+  /// name lines become placeholders.
   final bool loading;
 
-  /// The 4px Naija Green line under the header.
+  /// The 4px Naija Green line under the header. Off by default: NDS 1.2.0
+  /// hides it and marks the current section on the navigation's bottom edge
+  /// instead.
   final bool brandRule;
   final String navLabel;
   final String menuLabel;
   final String closeLabel;
   final String searchLabel;
   final String backLabel;
+
+  /// The accessible name of the Back row in a drill-down menu, given the
+  /// section's name. Defaults to "[backLabel] from Services": pass this when
+  /// translating.
+  final String Function(String section)? backSemanticLabel;
 
   @override
   State<NdsHeader> createState() => _NdsHeaderState();
@@ -136,8 +148,32 @@ class _NdsHeaderState extends State<NdsHeader> {
   bool _searchOpen = false;
   int? _drillIndex;
   final Set<int> _expanded = {};
+  final FocusNode _menuButton = FocusNode(debugLabel: 'NdsHeader menu');
+  final FocusNode _backRow = FocusNode(debugLabel: 'NdsHeader back');
+  final FocusNode _mobileMenuNode = FocusNode(debugLabel: 'NdsHeader mobile menu', canRequestFocus: false);
+  final Map<int, FocusNode> _sectionRows = {};
+
+  FocusNode _sectionRow(int i) => _sectionRows.putIfAbsent(i, () => FocusNode(debugLabel: 'NdsHeader section $i'));
+
+  @override
+  void dispose() {
+    _menuButton.dispose();
+    _backRow.dispose();
+    _mobileMenuNode.dispose();
+    for (final node in _sectionRows.values) {
+      node.dispose();
+    }
+    super.dispose();
+  }
+
+  /// Focuses [node] after this frame, once the row it belongs to is built.
+  void _focusLater(FocusNode node) => WidgetsBinding.instance.addPostFrameCallback((_) {
+    if (mounted && node.context != null) node.requestFocus();
+  });
 
   void _go(VoidCallback? action) {
+    // A link in the mobile menu closes it: keep focus in the header.
+    if (_mobileMenuNode.hasFocus) _focusLater(_menuButton);
     setState(() {
       _openIndex = null;
       _menuOpen = false;
@@ -145,6 +181,15 @@ class _NdsHeaderState extends State<NdsHeader> {
       _expanded.clear();
     });
     action?.call();
+  }
+
+  void _closeMenu() {
+    setState(() {
+      _menuOpen = false;
+      _drillIndex = null;
+      _expanded.clear();
+    });
+    _menuButton.requestFocus();
   }
 
   @override
@@ -158,32 +203,36 @@ class _NdsHeaderState extends State<NdsHeader> {
       (false, true) => _mobile(context),
       (false, false) => _desktop(context),
     };
+    final menuShown = !widget.loading && mobile && _menuOpen;
     return Semantics(
       container: true,
       explicitChildNodes: true,
       label: widget.loading ? 'Loading' : null,
-      child: ColoredBox(
-        color: c.surfaceCanvas,
-        child: Column(
-          crossAxisAlignment: .stretch,
-          mainAxisSize: .min,
-          children: [
-            NdsContainer(child: rows.identity),
-            divider,
-            NdsContainer(child: rows.nav),
-            divider,
-            if (widget.onSearch case final onSearch? when !widget.loading && mobile && _searchOpen) ...[
-              Padding(
-                padding: const .symmetric(vertical: NdsSpacing.s150),
-                child: NdsContainer(
-                  child: NdsSearchField(placeholder: widget.searchPlaceholder, onSubmitted: onSearch),
-                ),
-              ),
+      child: CallbackShortcuts(
+        bindings: {if (menuShown) const SingleActivator(.escape): _closeMenu},
+        child: ColoredBox(
+          color: c.surfaceCanvas,
+          child: Column(
+            crossAxisAlignment: .stretch,
+            mainAxisSize: .min,
+            children: [
+              NdsContainer(child: rows.identity),
               divider,
+              NdsContainer(child: rows.nav),
+              divider,
+              if (widget.onSearch case final onSearch? when !widget.loading && mobile && _searchOpen) ...[
+                Padding(
+                  padding: const .symmetric(vertical: NdsSpacing.s150),
+                  child: NdsContainer(
+                    child: NdsSearchField(placeholder: widget.searchPlaceholder, onSubmitted: onSearch),
+                  ),
+                ),
+                divider,
+              ],
+              if (menuShown) _mobileMenu(context),
+              if (widget.brandRule) Container(height: NdsSpacing.s050, color: c.staticNaijaGreen),
             ],
-            if (!widget.loading && mobile && _menuOpen) _mobileMenu(context),
-            if (widget.brandRule) Container(height: NdsSpacing.s050, color: c.staticNaijaGreen),
-          ],
+          ),
         ),
       ),
     );
@@ -272,6 +321,7 @@ class _NdsHeaderState extends State<NdsHeader> {
         _searchOpen = false;
         _drillIndex = null;
       }),
+      focusNode: _menuButton,
       expanded: _menuOpen,
       semanticLabel: _menuOpen ? widget.closeLabel : widget.menuLabel,
       excludeChildSemantics: true,
@@ -345,8 +395,14 @@ class _NdsHeaderState extends State<NdsHeader> {
       (.drillDown, final drill?) => [
         _MobileRow(
           label: widget.backLabel,
+          semanticLabel:
+              widget.backSemanticLabel?.call(items[drill].label) ?? '${widget.backLabel} from ${items[drill].label}',
+          focusNode: _backRow,
           leading: RotatedBox(quarterTurns: 1, child: NdsIcon(NdsIcons.caret, size: NdsIconSize.sm)),
-          onPressed: () => setState(() => _drillIndex = null),
+          onPressed: () {
+            setState(() => _drillIndex = null);
+            _focusLater(_sectionRow(drill));
+          },
         ),
         _MobileGroupLabel(items[drill].subMenuHeading ?? items[drill].label),
         for (final link in items[drill].links) _MobileRow(label: link.label, onPressed: () => _go(link.onPressed)),
@@ -355,6 +411,7 @@ class _NdsHeaderState extends State<NdsHeader> {
         for (final (i, item) in items.indexed) ...[
           _MobileRow(
             label: item.label,
+            focusNode: _sectionRow(i),
             current: item.current,
             trailing: switch ((item.hasSubMenu, widget.mobileMenu)) {
               (false, _) => null,
@@ -368,21 +425,29 @@ class _NdsHeaderState extends State<NdsHeader> {
             expanded: item.hasSubMenu && widget.mobileMenu == .dropdown ? _expanded.contains(i) : null,
             onPressed: !item.hasSubMenu
                 ? () => _go(item.onPressed)
-                : () => setState(() {
-                    if (widget.mobileMenu == .drillDown) {
-                      _drillIndex = i;
-                    } else if (!_expanded.remove(i)) {
-                      _expanded.add(i);
-                    }
-                  }),
+                : () {
+                    setState(() {
+                      if (widget.mobileMenu == .drillDown) {
+                        _drillIndex = i;
+                      } else if (!_expanded.remove(i)) {
+                        _expanded.add(i);
+                      }
+                    });
+                    if (widget.mobileMenu == .drillDown) _focusLater(_backRow);
+                  },
           ),
           if (widget.mobileMenu == .dropdown && _expanded.contains(i)) _MobileSublinks(links: item.links, onGo: _go),
         ],
       ],
     };
-    return DecoratedBox(
-      decoration: BoxDecoration(color: c.surfaceCanvas),
-      child: Column(crossAxisAlignment: .stretch, mainAxisSize: .min, children: rows),
+    return Focus(
+      focusNode: _mobileMenuNode,
+      skipTraversal: true,
+      includeSemantics: false,
+      child: DecoratedBox(
+        decoration: BoxDecoration(color: c.surfaceCanvas),
+        child: Column(crossAxisAlignment: .stretch, mainAxisSize: .min, children: rows),
+      ),
     );
   }
 
@@ -393,13 +458,29 @@ class _NdsHeaderState extends State<NdsHeader> {
       height: height,
       decoration: BoxDecoration(color: c.surfaceMuted, borderRadius: .all(.circular(radius))),
     );
+    final coatSize = mobile ? const Size(47, 40) : const Size(66, 56);
+    // NDS keeps the lockup's coat of arms and divider while loading: only the
+    // name lines become placeholders. Other lockups keep a grey box.
+    final mark = switch (widget.lockup) {
+      NdsLockup(type: .ministry || .agency || .logoWithName, :final coatOfArms?) => [
+        SizedBox.fromSize(
+          size: coatSize,
+          child: FittedBox(fit: .contain, child: coatOfArms),
+        ),
+        SizedBox(width: mobile ? NdsSpacing.s150 : NdsSpacing.s200),
+        Container(width: NdsBorderWidth.thin, height: mobile ? 36 : 48, color: c.borderDivider),
+        SizedBox(width: mobile ? NdsSpacing.s150 : NdsSpacing.s200),
+      ],
+      _ => [bone(coatSize.width, coatSize.height), const SizedBox(width: NdsSpacing.s200)],
+    };
     final identity = Padding(
       padding: .symmetric(vertical: mobile ? NdsSpacing.s150 : NdsSpacing.s200),
       child: LayoutBuilder(
         builder: (context, constraints) => Row(
           children: [
-            bone(mobile ? 47 : 66, mobile ? 40 : 56),
-            const SizedBox(width: NdsSpacing.s200),
+            ExcludeSemantics(
+              child: Row(mainAxisSize: .min, children: mark),
+            ),
             Expanded(
               child: Column(
                 crossAxisAlignment: .start,
@@ -603,6 +684,8 @@ class _MobileRow extends StatelessWidget {
   const _MobileRow({
     required this.label,
     required this.onPressed,
+    this.semanticLabel,
+    this.focusNode,
     this.current = false,
     this.leading,
     this.trailing,
@@ -610,6 +693,8 @@ class _MobileRow extends StatelessWidget {
   });
 
   final String label;
+  final String? semanticLabel;
+  final FocusNode? focusNode;
   final VoidCallback onPressed;
   final bool current;
   final Widget? leading;
@@ -623,10 +708,11 @@ class _MobileRow extends StatelessWidget {
     final fg = current ? c.primary.base : c.textPrimary;
     return NdsPressable(
       onPressed: onPressed,
+      focusNode: focusNode,
       isLink: trailing == null && leading == null,
       expanded: expanded,
       selected: current ? true : null,
-      semanticLabel: label,
+      semanticLabel: semanticLabel ?? label,
       excludeChildSemantics: true,
       builder: (context, s) => NdsFocusRing(
         visible: s.focusVisible,

@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 
 import '../foundation/theme.dart';
 import '../foundation/tokens.dart';
+import 'field.dart';
 
 /// The text-editing core under every NDS field: [EditableText] plus selection
 /// gestures, handles and a context menu, with no Material or Cupertino.
@@ -35,6 +36,7 @@ class NdsEditable extends StatefulWidget {
     this.onEditingComplete,
     this.onTap,
     this.semanticLabel,
+    this.semanticsExpanded,
     this.scrollPadding = const .all(20),
   });
 
@@ -62,6 +64,9 @@ class NdsEditable extends StatefulWidget {
   final VoidCallback? onEditingComplete;
   final VoidCallback? onTap;
   final String? semanticLabel;
+
+  /// Whether a list this field controls is open, as a combo box sets it.
+  final bool? semanticsExpanded;
   final EdgeInsets scrollPadding;
 
   @override
@@ -161,9 +166,14 @@ class _NdsEditableState extends State<NdsEditable> implements TextSelectionGestu
       );
     }
 
+    // The hint or error under the field describes it, like aria-describedby.
+    final description = NdsFieldDescription.maybeOf(context);
+    final hint = [?description?.semanticHint, ?placeholder].join(', ');
     return Semantics(
       label: widget.semanticLabel,
-      hint: placeholder,
+      hint: hint.isEmpty ? null : hint,
+      validationResult: description?.validationResult ?? .none,
+      expanded: widget.semanticsExpanded,
       child: MouseRegion(
         cursor: widget.enabled ? SystemMouseCursors.text : SystemMouseCursors.forbidden,
         child: _gestures.buildGestureDetector(

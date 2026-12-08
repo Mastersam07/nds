@@ -21,7 +21,8 @@ class NdsLanguage {
 /// current language; the menu lists every language on offer.
 ///
 /// List English first, then the rest in alphabetical order of their own
-/// names.
+/// names. Escape, a tap outside, choosing a language or tabbing past the last
+/// one closes the menu.
 ///
 /// Design guidance: https://www.design.gov.ng/components/language-switcher/
 class NdsLanguageSwitcher extends StatefulWidget {
@@ -63,10 +64,12 @@ class _NdsLanguageSwitcherState extends State<NdsLanguageSwitcher> {
   bool _triggerFocusVisible = false;
   bool _keyboardOpened = false;
   final FocusNode _trigger = FocusNode(debugLabel: 'NdsLanguageSwitcher');
+  final FocusNode _currentItem = FocusNode(debugLabel: 'NdsLanguageSwitcher current');
 
   @override
   void dispose() {
     _trigger.dispose();
+    _currentItem.dispose();
     super.dispose();
   }
 
@@ -92,6 +95,13 @@ class _NdsLanguageSwitcherState extends State<NdsLanguageSwitcher> {
           ? () => setState(() {
               _open = !_open;
               _keyboardOpened = _open && _triggerFocusVisible;
+              // Autofocus would not move focus off the trigger: request it
+              // once the list is built.
+              if (_keyboardOpened) {
+                WidgetsBinding.instance.addPostFrameCallback((_) {
+                  if (mounted && _currentItem.context != null) _currentItem.requestFocus();
+                });
+              }
             })
           : null,
       focusNode: _trigger,
@@ -146,8 +156,9 @@ class _NdsLanguageSwitcherState extends State<NdsLanguageSwitcher> {
       panel: _LanguageMenu(
         languages: widget.languages,
         current: current.code,
+        // ignore: deprecated_member_use_from_same_package
         header: widget.menuHeader,
-        focusCurrent: _keyboardOpened,
+        currentNode: _currentItem,
         onSelect: (language) {
           _close(refocus: _keyboardOpened);
           if (language.code != widget.current) widget.onChanged?.call(language);
@@ -162,13 +173,14 @@ class _LanguageMenu extends StatelessWidget {
     required this.languages,
     required this.current,
     required this.onSelect,
-    required this.focusCurrent,
+    required this.currentNode,
     this.header,
   });
 
-  /// Move focus to the current language: only when the menu was opened from
-  /// the keyboard, so pointer users never see a focus ring.
-  final bool focusCurrent;
+  /// The current language's focus node: the switcher moves focus to it
+  /// when the menu opens from the keyboard, so pointer users never see a
+  /// focus ring.
+  final FocusNode currentNode;
 
   final List<NdsLanguage> languages;
   final String current;
@@ -209,7 +221,7 @@ class _LanguageMenu extends StatelessWidget {
               for (final language in languages)
                 NdsPressable(
                   onPressed: () => onSelect(language),
-                  autofocus: focusCurrent && language.code == current,
+                  focusNode: language.code == current ? currentNode : null,
                   isLink: true,
                   selected: language.code == current,
                   semanticLabel: language.name,

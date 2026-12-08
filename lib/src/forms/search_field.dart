@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import '../foundation/icon.dart';
@@ -58,6 +59,19 @@ class _NdsSearchFieldState extends State<NdsSearchField> with NdsTextFieldOwner<
 
   void _submit() => widget.onSubmitted(controller.text);
 
+  void _clear() {
+    controller.clear();
+    widget.onChanged?.call('');
+    focusNode.requestFocus();
+  }
+
+  /// Escape clears the field, as a browser search box does.
+  KeyEventResult _onKey(FocusNode _, KeyEvent event) {
+    if (event is! KeyDownEvent || event.logicalKey != .escape || controller.text.isEmpty) return .ignored;
+    _clear();
+    return .handled;
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = NdsTheme.of(context);
@@ -85,17 +99,22 @@ class _NdsSearchFieldState extends State<NdsSearchField> with NdsTextFieldOwner<
                   padding: const .only(left: NdsSpacing.s150, right: NdsSpacing.s100),
                   child: Align(
                     alignment: .centerStart,
-                    child: NdsEditable(
-                      controller: controller,
-                      focusNode: focusNode,
-                      enabled: widget.enabled,
-                      placeholder: widget.placeholder,
-                      placeholderColor: c.textMuted,
-                      keyboardType: .text,
-                      textInputAction: .search,
-                      onChanged: widget.onChanged,
-                      onSubmitted: (_) => _submit(),
-                      semanticLabel: widget.label,
+                    child: Focus(
+                      canRequestFocus: false,
+                      skipTraversal: true,
+                      onKeyEvent: _onKey,
+                      child: NdsEditable(
+                        controller: controller,
+                        focusNode: focusNode,
+                        enabled: widget.enabled,
+                        placeholder: widget.placeholder,
+                        placeholderColor: c.textMuted,
+                        keyboardType: .text,
+                        textInputAction: .search,
+                        onChanged: widget.onChanged,
+                        onSubmitted: (_) => _submit(),
+                        semanticLabel: widget.label,
+                      ),
                     ),
                   ),
                 ),
@@ -108,11 +127,7 @@ class _NdsSearchFieldState extends State<NdsSearchField> with NdsTextFieldOwner<
                     child: Padding(
                       padding: const .only(right: NdsSpacing.s050),
                       child: NdsPressable(
-                        onPressed: () {
-                          controller.clear();
-                          widget.onChanged?.call('');
-                          focusNode.requestFocus();
-                        },
+                        onPressed: _clear,
                         semanticLabel: widget.clearLabel,
                         excludeChildSemantics: true,
                         builder: (context, s) => NdsFocusRing(

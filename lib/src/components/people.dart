@@ -28,7 +28,8 @@ class NdsPersonCard extends StatelessWidget {
   /// Full name with title, up to two lines. The link's accessible name.
   final String name;
 
-  /// Job title in plain words, up to three lines.
+  /// Job title in plain words, up to three lines. Read out as the link's
+  /// hint, after the name.
   final String role;
 
   /// Opens the person's profile.
@@ -51,94 +52,100 @@ class NdsPersonCard extends StatelessWidget {
     final m = mobile ?? theme.layout.isMobile;
     const radius = BorderRadius.all(.circular(NdsRadius.r050));
 
-    return NdsPressable(
-      onPressed: onPressed,
-      isLink: true,
-      semanticLabel: '$name. $role',
-      excludeChildSemantics: true,
-      builder: (context, s) {
-        final nameText = Text(
-          name,
-          maxLines: 2,
-          overflow: .ellipsis,
-          style: theme
-              .font((m ? t.titleMedium : t.titleSmall).copyWith(fontWeight: .w600))
-              .copyWith(
-                color: c.textPrimary,
-                decoration: s.hovered ? .underline : null,
-                decorationColor: c.textPrimary,
-              ),
-        );
-        final header = Column(
-          crossAxisAlignment: .start,
-          mainAxisSize: .min,
-          children: [
-            if (badgeLabel case final badgeLabel?) ...[
-              NdsBadge(label: badgeLabel),
-              const SizedBox(height: NdsSpacing.s100),
-            ],
-            nameText,
-          ],
-        );
-        final roleText = Text(
-          role,
-          maxLines: 3,
-          overflow: .ellipsis,
-          style: t.bodySmall.copyWith(color: c.textSecondary),
-        );
-        final picture = AspectRatio(
-          aspectRatio: 1,
-          child: ClipRRect(
-            borderRadius: m ? .zero : radius,
-            child: ColoredBox(
-              color: c.surfaceMuted,
-              child: switch (photo) {
-                final photo? => FittedBox(fit: .cover, clipBehavior: .hardEdge, child: photo),
-                null => null,
-              },
-            ),
-          ),
-        );
-        final body = switch (m) {
-          true => ClipRRect(
-            borderRadius: radius,
-            child: IntrinsicHeight(
-              child: Row(
-                crossAxisAlignment: .stretch,
-                children: [
-                  Expanded(child: picture),
-                  Expanded(
-                    child: Padding(
-                      padding: const .all(NdsSpacing.s200),
-                      child: Column(
-                        crossAxisAlignment: .start,
-                        mainAxisAlignment: .spaceBetween,
-                        children: [
-                          header,
-                          const SizedBox(height: NdsSpacing.s100),
-                          roleText,
-                        ],
-                      ),
-                    ),
+    // The name alone is the link's accessible name; the role is its hint.
+    return MergeSemantics(
+      child: Semantics(
+        hint: role,
+        child: NdsPressable(
+          onPressed: onPressed,
+          isLink: true,
+          semanticLabel: name,
+          excludeChildSemantics: true,
+          builder: (context, s) {
+            final nameText = Text(
+              name,
+              maxLines: 2,
+              overflow: .ellipsis,
+              style: theme
+                  .font((m ? t.titleMedium : t.titleSmall).copyWith(fontWeight: .w600))
+                  .copyWith(
+                    color: c.textPrimary,
+                    decoration: s.hovered ? .underline : null,
+                    decorationColor: c.textPrimary,
                   ),
+            );
+            final header = Column(
+              crossAxisAlignment: .start,
+              mainAxisSize: .min,
+              children: [
+                if (badgeLabel case final badgeLabel?) ...[
+                  NdsBadge(label: badgeLabel),
+                  const SizedBox(height: NdsSpacing.s100),
+                ],
+                nameText,
+              ],
+            );
+            final roleText = Text(
+              role,
+              maxLines: 3,
+              overflow: .ellipsis,
+              style: t.bodySmall.copyWith(color: c.textSecondary),
+            );
+            final picture = AspectRatio(
+              aspectRatio: 1,
+              child: ClipRRect(
+                borderRadius: m ? .zero : radius,
+                child: ColoredBox(
+                  color: c.surfaceMuted,
+                  child: switch (photo) {
+                    final photo? => FittedBox(fit: .cover, clipBehavior: .hardEdge, child: photo),
+                    null => null,
+                  },
+                ),
+              ),
+            );
+            final body = switch (m) {
+              true => ClipRRect(
+                borderRadius: radius,
+                child: IntrinsicHeight(
+                  child: Row(
+                    crossAxisAlignment: .stretch,
+                    children: [
+                      Expanded(child: picture),
+                      Expanded(
+                        child: Padding(
+                          padding: const .all(NdsSpacing.s200),
+                          child: Column(
+                            crossAxisAlignment: .start,
+                            mainAxisAlignment: .spaceBetween,
+                            children: [
+                              header,
+                              const SizedBox(height: NdsSpacing.s100),
+                              roleText,
+                            ],
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              false => Column(
+                crossAxisAlignment: .stretch,
+                mainAxisSize: .min,
+                children: [
+                  picture,
+                  const SizedBox(height: NdsSpacing.s200),
+                  header,
+                  const SizedBox(height: NdsSpacing.s100),
+                  roleText,
                 ],
               ),
-            ),
-          ),
-          false => Column(
-            crossAxisAlignment: .stretch,
-            mainAxisSize: .min,
-            children: [
-              picture,
-              const SizedBox(height: NdsSpacing.s200),
-              header,
-              const SizedBox(height: NdsSpacing.s100),
-              roleText,
-            ],
-          ),
-        };
-        return NdsFocusRing(visible: s.focusVisible, borderRadius: radius, child: body);
-      },
+            };
+            return NdsFocusRing(visible: s.focusVisible, borderRadius: radius, child: body);
+          },
+        ),
+      ),
     );
   }
 }
@@ -165,7 +172,7 @@ class NdsMeetTheLeadership extends StatefulWidget {
     this.view = .preview,
     this.lead,
     this.onViewAll,
-    this.viewAllLabel = 'View all',
+    this.viewAllLabel = 'View all leadership',
     this.searchLabel = 'Search by name or role',
     this.emptyHint = 'Check the spelling, or try a different name or role.',
   });

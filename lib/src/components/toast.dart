@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/semantics.dart';
 import 'package:flutter/widgets.dart';
 
 import '../forms/groups.dart';
@@ -10,7 +11,26 @@ import '../foundation/nds_icons.dart';
 import '../foundation/theme.dart';
 import '../foundation/tokens.dart';
 
+/// The hidden word a status message starts with, unless [title] already
+/// starts with it.
+String? _statusWord(NdsStatus status, String? title, String? override) {
+  final word =
+      override ??
+      switch (status) {
+        .error => 'Error:',
+        .warning => 'Warning:',
+        .success => 'Success:',
+        .info => 'Information:',
+      };
+  final bare = word.replaceAll(RegExp(r'[:\s]+$'), '').toLowerCase();
+  final starts = title?.trimLeft().toLowerCase().startsWith(bare) ?? false;
+  return starts ? null : word;
+}
+
 /// A short, temporary message that confirms an action or reports a change.
+///
+/// Screen readers hear a status word first ("Error:", "Warning:",
+/// "Success:", "Information:") unless the title already starts with it.
 ///
 /// Design guidance: https://www.design.gov.ng/components/toast/
 class NdsToast extends StatelessWidget {
@@ -20,7 +40,8 @@ class NdsToast extends StatelessWidget {
     this.title,
     required this.message,
     this.onClose,
-    this.closeLabel = 'Close',
+    this.closeLabel = 'Close notification',
+    this.statusLabel,
   });
 
   final NdsStatus status;
@@ -29,19 +50,38 @@ class NdsToast extends StatelessWidget {
   final VoidCallback? onClose;
   final String closeLabel;
 
-  /// Shows a toast from the nearest [NdsToastHost] (provided by [NdsApp]).
+  /// Replaces the hidden status word, such as "Error:", for other languages.
+  final String? statusLabel;
+
+  /// What a screen reader hears: status word, title, then message.
+  String get semanticText => [?_statusWord(status, title, statusLabel), ?title, message].join(' ');
+
+  /// Shows a toast from the nearest [NdsToastHost] (provided by [NdsApp]),
+  /// replacing any toast already showing.
+  ///
+  /// Info and success toasts close after [duration]. Warnings and errors stay
+  /// until closed, so people have time to read and act on them.
   static void show(
     BuildContext context, {
     NdsStatus status = .info,
     String? title,
     required String message,
     Duration duration = const Duration(seconds: 5),
-  }) {
-    NdsToastHost.of(context).show(status: status, title: title, message: message, duration: duration);
-  }
+    String closeLabel = 'Close notification',
+    String? statusLabel,
+  }) => NdsToastHost.of(context).show(
+    status: status,
+    title: title,
+    message: message,
+    duration: duration,
+    closeLabel: closeLabel,
+    statusLabel: statusLabel,
+  );
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => _build(context, liveRegion: true);
+
+  Widget _build(BuildContext context, {required bool liveRegion}) {
     final theme = NdsTheme.of(context);
     final c = theme.colors;
     final t = theme.typography;
@@ -56,7 +96,7 @@ class NdsToast extends StatelessWidget {
     };
     return Semantics(
       container: true,
-      liveRegion: true,
+      liveRegion: liveRegion,
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 400),
         child: Container(
@@ -92,16 +132,20 @@ class NdsToast extends StatelessWidget {
               ),
               const SizedBox(width: NdsSpacing.s150),
               Expanded(
-                child: Column(
-                  crossAxisAlignment: .start,
-                  mainAxisSize: .min,
-                  children: [
-                    if (title case final title?) ...[
-                      Text(title, style: t.labelMedium.copyWith(color: c.textPrimary)),
-                      const SizedBox(height: NdsSpacing.s050),
+                child: Semantics(
+                  label: semanticText,
+                  excludeSemantics: true,
+                  child: Column(
+                    crossAxisAlignment: .start,
+                    mainAxisSize: .min,
+                    children: [
+                      if (title case final title?) ...[
+                        Text(title, style: t.labelMedium.copyWith(color: c.textPrimary)),
+                        const SizedBox(height: NdsSpacing.s050),
+                      ],
+                      Text(message, style: t.bodySmall.copyWith(color: c.textSecondary)),
                     ],
-                    Text(message, style: t.bodySmall.copyWith(color: c.textSecondary)),
-                  ],
+                  ),
                 ),
               ),
               if (onClose != null) ...[
@@ -134,18 +178,36 @@ class NdsToast extends StatelessWidget {
   }
 }
 
-class _ToastEntry {
-  _ToastEntry(this.id, this.status, this.title, this.message);
+/// A toast the host announces itself, so it is not also a live region.
+class _AnnouncedToast extends NdsToast {
+  const _AnnouncedToast({
+    super.status,
+    super.title,
+    required super.message,
+    super.onClose,
+    super.closeLabel,
+    super.statusLabel,
+  });
 
-  final int id;
-  final NdsStatus status;
-  final String? title;
-  final String message;
-  Timer? timer;
+  @override
+  Widget build(BuildContext context) => _build(context, liveRegion: false);
 }
 
-/// Shows toasts above the app: bottom-centre on phones, bottom-right on
-/// wider screens. Newest at the bottom; at most three at once.
+typedef _ToastEntry = ({
+  int id,
+  NdsStatus status,
+  String? title,
+  String message,
+  String closeLabel,
+  String? statusLabel,
+});
+
+/// Shows one toast at a time above the app: top right, 16px in, on wider
+/// screens; across the top between 16px margins on phones. A new toast
+/// replaces the one showing.
+///
+/// Errors and warnings are announced assertively and stay until closed; info
+/// and success are announced politely and close after their duration.
 class NdsToastHost extends StatefulWidget {
   const NdsToastHost({super.key, required this.child});
 
@@ -160,7 +222,8 @@ class NdsToastHost extends StatefulWidget {
 }
 
 class NdsToastHostState extends State<NdsToastHost> {
-  final List<_ToastEntry> _toasts = [];
+  _ToastEntry? _toast;
+  Timer? _timer;
   int _next = 0;
 
   void show({
@@ -168,76 +231,102 @@ class NdsToastHostState extends State<NdsToastHost> {
     String? title,
     required String message,
     Duration duration = const Duration(seconds: 5),
+    String closeLabel = 'Close notification',
+    String? statusLabel,
   }) {
-    final entry = _ToastEntry(_next++, status, title, message);
-    entry.timer = Timer(duration, () => dismiss(entry.id));
-    setState(() {
-      _toasts.add(entry);
-      while (_toasts.length > 3) {
-        _toasts.removeAt(0).timer?.cancel();
-      }
-    });
+    final id = _next++;
+    _timer?.cancel();
+    final urgent = status == .error || status == .warning;
+    _timer = urgent ? null : Timer(duration, () => dismiss(id));
+    setState(
+      () => _toast = (
+        id: id,
+        status: status,
+        title: title,
+        message: message,
+        closeLabel: closeLabel,
+        statusLabel: statusLabel,
+      ),
+    );
+    if (MediaQuery.maybeSupportsAnnounceOf(context) ?? false) {
+      final text = NdsToast(status: status, title: title, message: message, statusLabel: statusLabel).semanticText;
+      unawaited(
+        SemanticsService.sendAnnouncement(
+          View.of(context),
+          text,
+          Directionality.of(context),
+          assertiveness: urgent ? .assertive : .polite,
+        ),
+      );
+    }
   }
 
   void dismiss(int id) {
-    if (!mounted) return;
-    setState(() {
-      _toasts.removeWhere((e) {
-        if (e.id != id) return false;
-        e.timer?.cancel();
-        return true;
-      });
-    });
+    if (!mounted || _toast?.id != id) return;
+    _timer?.cancel();
+    _timer = null;
+    setState(() => _toast = null);
   }
 
   @override
   void dispose() {
-    for (final e in _toasts) {
-      e.timer?.cancel();
-    }
+    _timer?.cancel();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     final theme = NdsTheme.of(context);
-    final wide = theme.layout.isWide;
+    final mobile = theme.layout.isMobile;
     final duration = ndsDuration(context, NdsMotion.normal);
+    final announced = MediaQuery.maybeSupportsAnnounceOf(context) ?? false;
     return Stack(
       children: [
         widget.child,
-        Positioned(
-          left: wide ? null : 0,
-          right: 0,
-          bottom: 0,
-          child: SafeArea(
-            top: false,
-            child: Padding(
-              padding: const .all(NdsSpacing.s200),
-              child: Column(
-                mainAxisSize: .min,
-                crossAxisAlignment: wide ? .end : .center,
-                children: [
-                  for (final _ToastEntry(:id, :status, :title, :message) in _toasts)
-                    Padding(
-                      key: ValueKey(id),
-                      padding: const .only(top: NdsSpacing.s100),
-                      child: TweenAnimationBuilder<double>(
-                        tween: Tween(begin: 0, end: 1),
-                        duration: duration,
-                        curve: Curves.easeOutCubic,
-                        builder: (context, v, child) => Opacity(
-                          opacity: v,
-                          child: Transform.translate(offset: Offset(0, (1 - v) * 12), child: child),
-                        ),
-                        child: NdsToast(status: status, title: title, message: message, onClose: () => dismiss(id)),
-                      ),
+        if (_toast case (:final id, :final status, :final title, :final message, :final closeLabel, :final statusLabel))
+          Positioned(
+            top: 0,
+            left: mobile ? 0 : null,
+            right: 0,
+            child: SafeArea(
+              bottom: false,
+              child: Padding(
+                padding: const .all(NdsSpacing.s200),
+                child: Align(
+                  alignment: mobile ? .topCenter : .topRight,
+                  widthFactor: mobile ? null : 1,
+                  heightFactor: 1,
+                  child: TweenAnimationBuilder<double>(
+                    key: ValueKey(id),
+                    tween: Tween(begin: 0, end: 1),
+                    duration: duration,
+                    curve: Curves.easeOutCubic,
+                    builder: (context, v, child) => Opacity(
+                      opacity: v,
+                      child: Transform.translate(offset: Offset(0, (v - 1) * 12), child: child),
                     ),
-                ],
+                    child: announced
+                        ? _AnnouncedToast(
+                            status: status,
+                            title: title,
+                            message: message,
+                            closeLabel: closeLabel,
+                            statusLabel: statusLabel,
+                            onClose: () => dismiss(id),
+                          )
+                        : NdsToast(
+                            status: status,
+                            title: title,
+                            message: message,
+                            closeLabel: closeLabel,
+                            statusLabel: statusLabel,
+                            onClose: () => dismiss(id),
+                          ),
+                  ),
+                ),
               ),
             ),
           ),
-        ),
       ],
     );
   }

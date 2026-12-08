@@ -68,31 +68,35 @@ class _NdsAccordionState extends State<NdsAccordion> {
       (false, false) => c.surfaceCanvas,
     };
 
-    final header = NdsPressable(
-      onPressed: _toggle,
-      expanded: open,
-      semanticLabel: widget.title,
-      excludeChildSemantics: true,
-      onFocusChange: (focused) => setState(() {
-        _focusVisible = focused && FocusManager.instance.highlightMode == .traditional;
-      }),
-      builder: (context, s) => Row(
-        children: [
-          Expanded(
-            child: Semantics(
-              header: true,
-              child: Text(
-                widget.title,
-                style: (widget.emphasized ? t.labelMediumEmphasized : t.labelMedium).copyWith(color: c.textPrimary),
+    // The pressable leaves out its children's semantics, so the heading flag
+    // goes on a merged node with the button and its expanded state.
+    final header = MergeSemantics(
+      child: Semantics(
+        header: true,
+        child: NdsPressable(
+          onPressed: _toggle,
+          expanded: open,
+          semanticLabel: widget.title,
+          excludeChildSemantics: true,
+          onFocusChange: (focused) => setState(() {
+            _focusVisible = focused && FocusManager.instance.highlightMode == .traditional;
+          }),
+          builder: (context, s) => Row(
+            children: [
+              Expanded(
+                child: Text(
+                  widget.title,
+                  style: (widget.emphasized ? t.labelMediumEmphasized : t.labelMedium).copyWith(color: c.textPrimary),
+                ),
               ),
-            ),
+              const SizedBox(width: NdsSpacing.s100),
+              SizedBox.square(
+                dimension: NdsSpacing.s300,
+                child: Center(child: NdsIcon(open ? NdsIcons.minusSmall : NdsIcons.plusSmall, color: c.textSecondary)),
+              ),
+            ],
           ),
-          const SizedBox(width: NdsSpacing.s100),
-          SizedBox.square(
-            dimension: NdsSpacing.s300,
-            child: Center(child: NdsIcon(open ? NdsIcons.minusSmall : NdsIcons.plusSmall, color: c.textSecondary)),
-          ),
-        ],
+        ),
       ),
     );
 
@@ -172,7 +176,9 @@ class NdsTab {
 
 /// Two to five tabs. The 4px bar, not the colour, shows which tab is open.
 ///
-/// Arrow keys move between tabs and open them as they arrive (automatic
+/// Only the open tab is a Tab stop (roving tab stop): Tab moves on from it to
+/// the panel. Left and Right move between tabs and wrap, Home and End go to
+/// the first and last, and a tab opens as focus reaches it (automatic
 /// activation).
 ///
 /// Design guidance: https://www.design.gov.ng/components/tabs/
@@ -264,51 +270,48 @@ class _NdsTabsState extends State<NdsTabs> {
             child: Row(
               children: [
                 for (final (i, item) in widget.tabs.indexed)
-                  FocusTraversalOrder(
-                    order: NumericFocusOrder(i == current ? 0 : 1),
-                    child: NdsPressable(
-                      onPressed: () => _select(i),
-                      focusNode: _nodes[i],
-                      selected: i == current,
-                      semanticLabel: '${item.label}, tab ${i + 1} of ${widget.tabs.length}',
-                      excludeChildSemantics: true,
-                      builder: (context, s) {
-                        final selected = i == current;
-                        return NdsFocusRing(
-                          visible: s.focusVisible,
-                          inset: true,
-                          borderRadius: const .vertical(top: .circular(NdsRadius.r050)),
-                          child: Stack(
-                            children: [
-                              NdsAnimatedBox(
-                                padding: const .fromLTRB(
-                                  NdsSpacing.s200,
-                                  NdsSpacing.s150,
-                                  NdsSpacing.s200,
-                                  NdsSpacing.s150 + NdsSpacing.s050,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: s.hovered ? c.tertiary.hover : c.tertiary.hover.withValues(alpha: 0),
-                                  borderRadius: const .vertical(top: .circular(NdsRadius.r050)),
-                                ),
-                                child: Text(
-                                  item.label,
-                                  style: t.labelMedium.copyWith(color: selected ? c.textPrimary : c.textSecondary),
-                                ),
+                  NdsPressable(
+                    onPressed: () => _select(i),
+                    focusNode: _nodes[i]..skipTraversal = i != current,
+                    selected: i == current,
+                    semanticLabel: '${item.label}, tab ${i + 1} of ${widget.tabs.length}',
+                    excludeChildSemantics: true,
+                    builder: (context, s) {
+                      final selected = i == current;
+                      return NdsFocusRing(
+                        visible: s.focusVisible,
+                        inset: true,
+                        borderRadius: const .vertical(top: .circular(NdsRadius.r050)),
+                        child: Stack(
+                          children: [
+                            NdsAnimatedBox(
+                              padding: const .fromLTRB(
+                                NdsSpacing.s200,
+                                NdsSpacing.s150,
+                                NdsSpacing.s200,
+                                NdsSpacing.s150 + NdsSpacing.s050,
                               ),
-                              if (selected)
-                                Positioned(
-                                  left: 0,
-                                  right: 0,
-                                  bottom: 0,
-                                  height: NdsSpacing.s050,
-                                  child: ColoredBox(color: c.primary.base),
-                                ),
-                            ],
-                          ),
-                        );
-                      },
-                    ),
+                              decoration: BoxDecoration(
+                                color: s.hovered ? c.tertiary.hover : c.tertiary.hover.withValues(alpha: 0),
+                                borderRadius: const .vertical(top: .circular(NdsRadius.r050)),
+                              ),
+                              child: Text(
+                                item.label,
+                                style: t.labelMedium.copyWith(color: selected ? c.textPrimary : c.textSecondary),
+                              ),
+                            ),
+                            if (selected)
+                              Positioned(
+                                left: 0,
+                                right: 0,
+                                bottom: 0,
+                                height: NdsSpacing.s050,
+                                child: ColoredBox(color: c.primary.base),
+                              ),
+                          ],
+                        ),
+                      );
+                    },
                   ),
               ],
             ),

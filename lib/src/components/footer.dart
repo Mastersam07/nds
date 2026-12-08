@@ -30,10 +30,14 @@ enum NdsFooterLayout {
 
 /// A link in the footer: in a group, or in the legal row.
 class NdsFooterLink {
-  const NdsFooterLink({required this.label, required this.onPressed});
+  const NdsFooterLink({required this.label, required this.onPressed, this.isButton = false});
 
   final String label;
   final VoidCallback? onPressed;
+
+  /// Announces the entry as a button, still styled as a link. Set it on
+  /// "Cookie settings", which opens the cookie choices on the same page.
+  final bool isButton;
 }
 
 /// Up to six links under one heading.
@@ -117,6 +121,7 @@ class NdsFooter extends StatelessWidget {
     this.social = const [],
     this.socialLabel = 'Follow us',
     this.maxWidth,
+    this.semanticLabel = 'Site footer',
   });
 
   final NdsFooterLayout layout;
@@ -152,6 +157,9 @@ class NdsFooter extends StatelessWidget {
 
   /// Caps the content width, centred. Null uses the full width.
   final double? maxWidth;
+
+  /// The accessible name of the footer region.
+  final String semanticLabel;
 
   @override
   Widget build(BuildContext context) {
@@ -205,7 +213,7 @@ class NdsFooter extends StatelessWidget {
             ],
           ),
         };
-        return Semantics(container: true, explicitChildNodes: true, child: result);
+        return Semantics(container: true, explicitChildNodes: true, label: semanticLabel, child: result);
       },
     );
   }
@@ -535,7 +543,7 @@ class _FooterLinkView extends StatelessWidget {
     final c = theme.colors;
     return NdsPressable(
       onPressed: link.onPressed,
-      isLink: true,
+      isLink: !link.isButton,
       semanticLabel: link.label,
       excludeChildSemantics: true,
       behavior: .translucent,

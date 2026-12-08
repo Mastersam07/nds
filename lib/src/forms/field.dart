@@ -1,3 +1,4 @@
+import 'package:flutter/semantics.dart';
 import 'package:flutter/widgets.dart';
 
 import '../foundation/icon.dart';
@@ -73,10 +74,14 @@ class NdsFieldHint extends StatelessWidget {
 ///
 /// Design guidance: https://www.design.gov.ng/components/form-field/
 class NdsFieldError extends StatelessWidget {
-  const NdsFieldError(this.text, {super.key, this.showIcon = false});
+  const NdsFieldError(this.text, {super.key, this.showIcon = false, this.liveRegion = true});
 
   final String text;
   final bool showIcon;
+
+  /// False for messages that change as people type, such as a character
+  /// count, so a screen reader does not read every keystroke.
+  final bool liveRegion;
 
   @override
   Widget build(BuildContext context) {
@@ -84,7 +89,7 @@ class NdsFieldError extends StatelessWidget {
     final color = theme.colors.error.surface;
     final message = Text(text, style: theme.typography.bodySmallEmphasized.copyWith(color: color));
     return Semantics(
-      liveRegion: true,
+      liveRegion: liveRegion,
       child: showIcon
           ? Row(
               crossAxisAlignment: .start,
@@ -149,6 +154,8 @@ class NdsFieldLayout extends StatelessWidget {
     this.enabled = true,
     this.hint,
     this.error,
+    this.invalid = false,
+    this.announceError = true,
     required this.control,
   });
 
@@ -157,18 +164,36 @@ class NdsFieldLayout extends StatelessWidget {
   final bool optional;
   final bool enabled;
   final String? hint;
+
+  /// Shown in place of [hint], as the NDS templates do.
   final String? error;
+
+  /// Marks the control invalid without a message of its own, for parts of a
+  /// group that shares one error message.
+  final bool invalid;
+
+  /// False when [error] changes as people type, so it is not a live region.
+  final bool announceError;
   final Widget control;
 
   @override
   Widget build(BuildContext context) {
-    final children = <Widget>[
+    final outer = NdsFieldDescription.maybeOf(context);
+    final children = <Widget?>[
       if (label case final label?)
         NdsFieldLabel(label: label, required: required, optional: optional, enabled: enabled),
-      control,
-      if (hint case final hint?) error == null ? NdsFieldHint(hint) : ExcludeSemantics(child: NdsFieldHint(hint)),
-      if (error case final error?) NdsFieldError(error),
-    ];
+      NdsFieldDescription(
+        hint: hint ?? outer?.hint,
+        error: error ?? outer?.error,
+        invalid: invalid || (outer?.invalid ?? false),
+        child: control,
+      ),
+      switch ((hint, error)) {
+        (_, final error?) => NdsFieldError(error, liveRegion: announceError),
+        (final hint?, null) => NdsFieldHint(hint),
+        _ => null,
+      },
+    ].nonNulls.toList();
     return Column(
       crossAxisAlignment: .stretch,
       mainAxisSize: .min,
@@ -177,6 +202,58 @@ class NdsFieldLayout extends StatelessWidget {
       ],
     );
   }
+}
+
+/// The hint and error that describe the control below it, like
+/// `aria-describedby` and `aria-invalid`. [NdsFieldLayout] provides it and
+/// [NdsEditable] and the select controls read it into their semantics.
+class NdsFieldDescription extends InheritedWidget {
+  const NdsFieldDescription({super.key, this.hint, this.error, this.invalid = false, required super.child});
+
+  final String? hint;
+  final String? error;
+
+  /// Invalid without a message, when the message belongs to the group.
+  final bool invalid;
+
+  bool get hasError => invalid || error != null;
+
+  /// The error, prefixed so screen readers that ignore [validationResult]
+  /// still say it is an error, or else the hint.
+  String? get semanticHint => switch ((error, hint)) {
+    (final error?, _) => 'Error: $error',
+    (null, final hint?) => hint,
+    _ => null,
+  };
+
+  SemanticsValidationResult get validationResult => hasError ? .invalid : .none;
+
+  static NdsFieldDescription? maybeOf(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<NdsFieldDescription>();
+
+  @override
+  bool updateShouldNotify(NdsFieldDescription old) => old.hint != hint || old.error != error || old.invalid != invalid;
+}
+
+/// Gives the [NdsPressable] below it the hint and error of the enclosing
+/// [NdsFieldDescription], merged into its own semantics node.
+class NdsDescribedControl extends StatelessWidget {
+  const NdsDescribedControl({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => switch (NdsFieldDescription.maybeOf(context)) {
+    final d? when d.hasError || d.hint != null => MergeSemantics(
+      child: Semantics(hint: d.semanticHint, validationResult: d.validationResult, child: child),
+    ),
+    _ => child,
+  };
+}
+
+/// Says [message] politely through the platform screen reader.
+void ndsAnnounce(BuildContext context, String message) {
+  SemanticsService.sendAnnouncement(View.of(context), message, Directionality.maybeOf(context) ?? .ltr);
 }
 
 /// Tracks hover for a field box without making it a button.

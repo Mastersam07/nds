@@ -20,6 +20,9 @@ enum NdsModalType {
 /// Show it with [showNdsModal]. The main action names what it does, such as
 /// "Submit". Never "OK".
 ///
+/// Escape closes it: it calls [onClose] when set, and otherwise pops the
+/// dialog route it sits in.
+///
 /// Design guidance: https://www.design.gov.ng/components/modal/
 class NdsModal extends StatelessWidget {
   const NdsModal({
@@ -96,7 +99,7 @@ class NdsModal extends StatelessWidget {
       ),
     );
 
-    return LayoutBuilder(
+    final panel = LayoutBuilder(
       builder: (context, constraints) {
         final bounded = constraints.hasBoundedHeight;
         return Semantics(
@@ -167,27 +170,60 @@ class NdsModal extends StatelessWidget {
         );
       },
     );
+
+    return Shortcuts(
+      shortcuts: _escape,
+      child: Actions(actions: {DismissIntent: _CloseAction(context, onClose)}, child: panel),
+    );
   }
 }
 
-/// Shows [builder]'s modal over a 50% black scrim. Escape and a tap on the
-/// scrim close it when [dismissible].
+const _escape = <ShortcutActivator, Intent>{SingleActivator(.escape): DismissIntent()};
+
+/// Escape: [onClose] when set, else pops the dialog route around [context].
+///
+/// Off for an inline modal with no [onClose], so Escape carries on upwards.
+class _CloseAction extends Action<DismissIntent> {
+  _CloseAction(this.context, this.onClose);
+
+  final BuildContext context;
+  final VoidCallback? onClose;
+
+  @override
+  bool isEnabled(DismissIntent intent) => onClose != null || ModalRoute.of(context) is PopupRoute;
+
+  @override
+  void invoke(DismissIntent intent) => switch (onClose) {
+    final onClose? => onClose(),
+    null => Navigator.of(context).pop(),
+  };
+}
+
+/// Shows [builder]'s modal over a 50% black scrim.
+///
+/// Focus moves to the first control in the modal. Escape always closes the
+/// topmost modal: an [NdsModal] calls its `onClose`, anything else is popped
+/// with null. A tap on the scrim closes it only when [dismissible], which is
+/// off by default as NDS asks, so a stray tap cannot lose someone's work.
 Future<T?> showNdsModal<T>({
   required BuildContext context,
   required WidgetBuilder builder,
-  bool dismissible = true,
+  bool dismissible = false,
   String barrierLabel = 'Close',
 }) {
   final theme = NdsTheme.of(context);
   return showGeneralDialog<T>(
     context: context,
+    // Flutter ties the route's own Escape to this; _ModalFocus handles Escape.
     barrierDismissible: dismissible,
     barrierLabel: barrierLabel,
     barrierColor: theme.colors.scrim,
     transitionDuration: ndsDuration(context, NdsMotion.normal),
-    pageBuilder: (context, animation, secondary) => SafeArea(
-      child: Center(
-        child: Padding(padding: const .all(NdsSpacing.s200), child: builder(context)),
+    pageBuilder: (context, animation, secondary) => _ModalFocus(
+      child: SafeArea(
+        child: Center(
+          child: Padding(padding: const .all(NdsSpacing.s200), child: builder(context)),
+        ),
       ),
     ),
     transitionBuilder: (context, animation, secondary, child) {
@@ -197,5 +233,48 @@ Future<T?> showNdsModal<T>({
         child: ScaleTransition(scale: Tween(begin: 0.97, end: 1.0).animate(curved), child: child),
       );
     },
+  );
+}
+
+/// Moves focus into a modal route as it opens and closes it on Escape.
+class _ModalFocus extends StatefulWidget {
+  const _ModalFocus({required this.child});
+
+  final Widget child;
+
+  @override
+  State<_ModalFocus> createState() => _ModalFocusState();
+}
+
+class _ModalFocusState extends State<_ModalFocus> {
+  final _node = FocusNode(debugLabel: 'NdsModal', skipTraversal: true);
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final first = FocusTraversalGroup.maybeOf(context)?.findFirstFocus(_node, ignoreCurrentFocus: true);
+      final target = switch (first) {
+        final first? when first != _node && first.ancestors.contains(_node) => first,
+        _ => _node,
+      };
+      target.requestFocus();
+    });
+  }
+
+  @override
+  void dispose() {
+    _node.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => Shortcuts(
+    shortcuts: _escape,
+    child: Actions(
+      actions: {DismissIntent: CallbackAction<DismissIntent>(onInvoke: (_) => Navigator.of(context).pop())},
+      child: Focus(focusNode: _node, child: widget.child),
+    ),
   );
 }

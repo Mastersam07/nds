@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
@@ -188,6 +190,7 @@ class _NdsTextInputState extends State<NdsTextInput> with NdsTextFieldOwner<NdsT
       enabled: widget.enabled,
       hint: widget.hint,
       error: widget.errorText,
+      invalid: widget.hasError,
       control: widget.width == null ? control : Align(alignment: .centerStart, child: control),
     );
   }
@@ -195,7 +198,9 @@ class _NdsTextInputState extends State<NdsTextInput> with NdsTextFieldOwner<NdsT
 
 /// Multi-line NDS field. Starts at [rows] lines, grows to 12, then scrolls.
 ///
-/// With [maxLength] set, the hint becomes a live character countdown.
+/// With [maxLength] set, the hint becomes a character countdown, read out
+/// once typing pauses. Input past the limit is kept, so people can edit it
+/// down; the count then shows as an error and the field turns red.
 ///
 /// Design guidance: https://www.design.gov.ng/components/textarea/
 class NdsTextarea extends StatefulWidget {
@@ -248,11 +253,45 @@ class _NdsTextareaState extends State<NdsTextarea> with NdsTextFieldOwner<NdsTex
     ownerDidUpdate(oldWidget.focusNode);
   }
 
+  Timer? _countTimer;
+
+  static String countText(int left) => switch (left) {
+    1 => 'You have 1 character remaining',
+    -1 => 'You have 1 character too many',
+    < 0 => 'You have ${-left} characters too many',
+    _ => 'You have $left characters remaining',
+  };
+
+  void _onChanged(String value) {
+    widget.onChanged?.call(value);
+    final max = widget.maxLength;
+    if (max == null) return;
+    // Polite, and only once typing pauses, so each keystroke is not read.
+    _countTimer?.cancel();
+    _countTimer = Timer(const Duration(seconds: 1), () {
+      if (mounted) ndsAnnounce(context, countText(max - controller.text.characters.length));
+    });
+  }
+
   @override
-  Widget build(BuildContext context) {
+  void dispose() {
+    _countTimer?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => switch (widget.maxLength) {
+    final max? => ValueListenableBuilder<TextEditingValue>(
+      valueListenable: controller,
+      builder: (context, value, _) => _build(context, max - value.text.characters.length),
+    ),
+    null => _build(context, null),
+  };
+
+  Widget _build(BuildContext context, int? left) {
     final theme = NdsTheme.of(context);
-    final hasError = widget.errorText != null;
-    final maxLength = widget.maxLength;
+    final over = left != null && left < 0;
+    final hasError = widget.errorText != null || over;
 
     final control = NdsHoverRegion(
       builder: (context, hovered) {
@@ -272,36 +311,31 @@ class _NdsTextareaState extends State<NdsTextarea> with NdsTextFieldOwner<NdsTex
             placeholder: widget.placeholder,
             maxLines: 12,
             minLines: widget.rows,
-            maxLength: maxLength,
             textCapitalization: .sentences,
-            onChanged: widget.onChanged,
+            onChanged: _onChanged,
             semanticLabel: widget.label,
           ),
         );
       },
     );
 
-    Widget layout(String? hint) => NdsFieldLayout(
+    final count = switch (left) {
+      final left? => countText(left),
+      null => null,
+    };
+    return NdsFieldLayout(
       label: widget.label,
       required: widget.required,
       optional: widget.optional,
       enabled: widget.enabled,
-      hint: hint,
-      error: widget.errorText,
-      control: control,
-    );
-
-    if (maxLength == null) return layout(widget.hint);
-    return ValueListenableBuilder<TextEditingValue>(
-      valueListenable: controller,
-      builder: (context, value, _) {
-        final left = maxLength - value.text.characters.length;
-        final count = left == 1 ? 'You have 1 character remaining' : 'You have $left characters remaining';
-        return layout(switch (widget.hint) {
-          final hint? => '$hint $count',
-          null => count,
-        });
+      hint: switch ((widget.hint, count)) {
+        (final hint?, final count?) when !over => '$hint $count',
+        (_, final count?) when !over => count,
+        (final hint, _) => hint,
       },
+      error: widget.errorText ?? (over ? count : null),
+      announceError: widget.errorText != null,
+      control: control,
     );
   }
 }

@@ -16,8 +16,29 @@ enum NdsAlertLayout {
   compact,
 }
 
+/// The hidden word a status message starts with, unless [title] already
+/// starts with it.
+String? _statusWord(NdsStatus status, String? title, String? override) {
+  final word =
+      override ??
+      switch (status) {
+        .error => 'Error:',
+        .warning => 'Warning:',
+        .success => 'Success:',
+        .info => 'Information:',
+      };
+  final bare = word.replaceAll(RegExp(r'[:\s]+$'), '').toLowerCase();
+  final starts = title?.trimLeft().toLowerCase().startsWith(bare) ?? false;
+  return starts ? null : word;
+}
+
 /// A message about the screen or form people are on: an 8px status strip,
 /// tinted panel, optional title, message, reference number, links and action.
+///
+/// Every status is a live region. Screen readers hear a status word first
+/// ("Error:", "Warning:", "Success:", "Information:") unless the title
+/// already starts with it. Give a [focusNode] to move focus to the alert, for
+/// example after a failed submit.
 ///
 /// Design guidance: https://www.design.gov.ng/components/alert/
 class NdsAlert extends StatelessWidget {
@@ -30,6 +51,8 @@ class NdsAlert extends StatelessWidget {
     this.reference,
     this.links = const [],
     this.action,
+    this.focusNode,
+    this.statusLabel,
   });
 
   final NdsStatus status;
@@ -43,6 +66,12 @@ class NdsAlert extends StatelessWidget {
   final String? reference;
   final List<NdsAlertLink> links;
   final Widget? action;
+
+  /// Makes the alert focusable, so an app can call `requestFocus` on it.
+  final FocusNode? focusNode;
+
+  /// Replaces the hidden status word, such as "Error:", for other languages.
+  final String? statusLabel;
 
   @override
   Widget build(BuildContext context) {
@@ -72,10 +101,9 @@ class NdsAlert extends StatelessWidget {
         ),
       if (action case final action?) action,
     ];
-    final urgent = status == .error || status == .warning;
-    return Semantics(
+    final alert = Semantics(
       container: true,
-      liveRegion: urgent,
+      liveRegion: true,
       child: ClipRRect(
         borderRadius: const .all(.circular(NdsRadius.r050)),
         child: IntrinsicHeight(
@@ -97,12 +125,15 @@ class NdsAlert extends StatelessWidget {
                       bottom: BorderSide(color: sc.border),
                     ),
                   ),
-                  child: Column(
-                    crossAxisAlignment: .start,
-                    mainAxisSize: .min,
-                    children: [
-                      for (final (i, child) in children.indexed) ...[if (i > 0) SizedBox(height: gap), child],
-                    ],
+                  child: Semantics(
+                    label: _statusWord(status, title, statusLabel),
+                    child: Column(
+                      crossAxisAlignment: .start,
+                      mainAxisSize: .min,
+                      children: [
+                        for (final (i, child) in children.indexed) ...[if (i > 0) SizedBox(height: gap), child],
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -111,6 +142,10 @@ class NdsAlert extends StatelessWidget {
         ),
       ),
     );
+    return switch (focusNode) {
+      final node? => Focus(focusNode: node, child: alert),
+      null => alert,
+    };
   }
 }
 
@@ -241,16 +276,20 @@ class NdsBanner extends StatelessWidget {
     this.onLink,
     this.onDismiss,
     this.dismissLabel = 'Dismiss announcement',
+    this.semanticLabel = 'Site announcement',
   }) : type = NdsBannerType.siteWide,
        knowText = 'How you know',
        onKnow = null,
-       officialText = '';
+       officialText = '',
+       officialTextShort = '';
 
   const NdsBanner.official({
     super.key,
-    this.officialText = 'An official website of the Federal Republic of Nigeria',
+    this.officialText = 'An official website of the Federal Government of Nigeria',
+    this.officialTextShort = 'Official government website',
     this.knowText = 'How you know',
     this.onKnow,
+    this.semanticLabel = 'Official website',
   }) : type = NdsBannerType.official,
        message = null,
        linkText = null,
@@ -264,7 +303,15 @@ class NdsBanner extends StatelessWidget {
   final VoidCallback? onLink;
   final VoidCallback? onDismiss;
   final String dismissLabel;
+
+  /// Shown from the tablet breakpoint up.
   final String officialText;
+
+  /// Shown on phones in place of [officialText].
+  final String officialTextShort;
+
+  /// Names the banner region: "Site announcement" or "Official website".
+  final String semanticLabel;
   final String knowText;
   final VoidCallback? onKnow;
 
@@ -277,7 +324,7 @@ class NdsBanner extends StatelessWidget {
 
     if (type == .official) {
       final style = (wide ? t.labelMedium : t.labelSmall).copyWith(color: c.textPrimary);
-      return Container(
+      final official = Container(
         width: .infinity,
         color: c.surfaceContainer,
         padding: .symmetric(vertical: NdsSpacing.s100, horizontal: wide ? NdsSpacing.s500 : NdsSpacing.s200),
@@ -287,7 +334,7 @@ class NdsBanner extends StatelessWidget {
           runSpacing: NdsSpacing.s050,
           children: [
             NdsIcon(NdsIcons.shieldCheck, size: NdsSpacing.s200, color: c.staticNaijaGreen),
-            Text(officialText, style: style),
+            Text(wide ? officialText : officialTextShort, style: style),
             if (onKnow != null)
               NdsPressable(
                 onPressed: onKnow,
@@ -308,12 +355,14 @@ class NdsBanner extends StatelessWidget {
           ],
         ),
       );
+      return Semantics(container: true, label: semanticLabel, child: official);
     }
 
     final white = c.textWhite;
     final messageStyle = t.bodySmallEmphasized.copyWith(color: white);
     return Semantics(
       container: true,
+      label: semanticLabel,
       child: Container(
         width: .infinity,
         color: c.staticNaijaGreen,

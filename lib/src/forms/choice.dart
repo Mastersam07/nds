@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import '../foundation/interaction.dart';
@@ -137,6 +138,7 @@ class NdsRadio<T> extends StatelessWidget {
     required this.groupValue,
     required this.onChanged,
     this.hasError = false,
+    this.focusNode,
   });
 
   final String label;
@@ -144,6 +146,9 @@ class NdsRadio<T> extends StatelessWidget {
   final T? groupValue;
   final ValueChanged<T>? onChanged;
   final bool hasError;
+
+  /// [NdsRadioGroup] uses this to make the group a single Tab stop.
+  final FocusNode? focusNode;
 
   @override
   Widget build(BuildContext context) {
@@ -158,6 +163,7 @@ class NdsRadio<T> extends StatelessWidget {
         null => null,
       },
       isButton: false,
+      focusNode: focusNode,
       checked: selected,
       mutuallyExclusive: true,
       semanticLabel: label,
@@ -219,6 +225,12 @@ class NdsChoiceGroup extends StatelessWidget {
     return Semantics(
       container: true,
       label: legend,
+      // The fieldset's aria-describedby: hint, or the error that replaces it.
+      hint: switch ((errorText, hint)) {
+        (final error?, _) => 'Error: $error',
+        (null, final hint) => hint,
+      },
+      validationResult: errorText == null ? .none : .invalid,
       child: Column(
         crossAxisAlignment: .start,
         mainAxisSize: .min,
@@ -251,8 +263,11 @@ class NdsRadioOption<T> {
 
 /// Radios that choose exactly one answer from a short list.
 ///
+/// The group is one Tab stop: Tab lands on the chosen radio, or the first,
+/// and arrow keys move to the next or previous radio and choose it.
+///
 /// Design guidance: https://www.design.gov.ng/components/radio/
-class NdsRadioGroup<T> extends StatelessWidget {
+class NdsRadioGroup<T> extends StatefulWidget {
   const NdsRadioGroup({
     super.key,
     required this.legend,
@@ -273,22 +288,92 @@ class NdsRadioGroup<T> extends StatelessWidget {
   final Axis direction;
 
   @override
-  Widget build(BuildContext context) => NdsChoiceGroup(
-    legend: legend,
-    hint: hint,
-    errorText: errorText,
-    direction: direction,
-    children: [
-      for (final o in options)
-        NdsRadio<T>(
-          label: o.label,
-          value: o.value,
-          groupValue: value,
-          hasError: errorText != null,
-          onChanged: o.enabled ? onChanged : null,
-        ),
-    ],
-  );
+  State<NdsRadioGroup<T>> createState() => _NdsRadioGroupState<T>();
+}
+
+class _NdsRadioGroupState<T> extends State<NdsRadioGroup<T>> {
+  final List<FocusNode> _nodes = [];
+
+  bool _usable(int i) => widget.onChanged != null && widget.options[i].enabled;
+
+  void _syncNodes() {
+    final count = widget.options.length;
+    while (_nodes.length < count) {
+      _nodes.add(FocusNode());
+    }
+    while (_nodes.length > count) {
+      _nodes.removeLast().dispose();
+    }
+    final chosen = widget.options.indexWhere((o) => o.value == widget.value);
+    final stop = switch (chosen) {
+      final i when i >= 0 && _usable(i) => i,
+      _ => [
+        for (var i = 0; i < count; i++)
+          if (_usable(i)) i,
+      ].firstOrNull,
+    };
+    for (final (i, node) in _nodes.indexed) {
+      node.skipTraversal = i != stop;
+    }
+  }
+
+  KeyEventResult _onKey(FocusNode _, KeyEvent event) {
+    if (event is! KeyDownEvent && event is! KeyRepeatEvent) return .ignored;
+    final rtl = Directionality.maybeOf(context) == .rtl;
+    final int? step = switch (event.logicalKey) {
+      .arrowDown => 1,
+      .arrowUp => -1,
+      .arrowRight => rtl ? -1 : 1,
+      .arrowLeft => rtl ? 1 : -1,
+      _ => null,
+    };
+    final current = _nodes.indexWhere((n) => n.hasFocus);
+    if (step == null || current < 0) return .ignored;
+    final count = _nodes.length;
+    for (var i = 1; i < count; i++) {
+      final next = (current + step * i) % count;
+      if (!_usable(next)) continue;
+      _nodes[next].requestFocus();
+      widget.onChanged?.call(widget.options[next].value);
+      break;
+    }
+    return .handled;
+  }
+
+  @override
+  void dispose() {
+    for (final node in _nodes) {
+      node.dispose();
+    }
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    _syncNodes();
+    return Focus(
+      canRequestFocus: false,
+      skipTraversal: true,
+      onKeyEvent: _onKey,
+      child: NdsChoiceGroup(
+        legend: widget.legend,
+        hint: widget.hint,
+        errorText: widget.errorText,
+        direction: widget.direction,
+        children: [
+          for (final (i, o) in widget.options.indexed)
+            NdsRadio<T>(
+              label: o.label,
+              value: o.value,
+              groupValue: widget.value,
+              hasError: widget.errorText != null,
+              focusNode: _nodes[i],
+              onChanged: o.enabled ? widget.onChanged : null,
+            ),
+        ],
+      ),
+    );
+  }
 }
 
 class NdsCheckboxOption<T> {
@@ -393,12 +478,8 @@ class NdsToggle extends StatelessWidget {
         return Row(
           children: [
             Expanded(
-              child: Text(
-                label,
-                maxLines: 1,
-                overflow: .ellipsis,
-                style: t.bodyMedium.copyWith(color: textColor),
-              ),
+              // Long labels wrap rather than being cut off.
+              child: Text(label, style: t.bodyMedium.copyWith(color: textColor)),
             ),
             const SizedBox(width: NdsSpacing.s150),
             _controlRing(

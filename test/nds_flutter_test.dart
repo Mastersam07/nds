@@ -73,7 +73,8 @@ void main() {
         ),
       );
       expect(find.textContaining('Full name', findRichText: true), findsOneWidget);
-      expect(find.text('As on your NIN slip'), findsOneWidget);
+      // The error replaces the hint, as in the NDS template.
+      expect(find.text('As on your NIN slip'), findsNothing);
       expect(find.text('Enter your full name'), findsOneWidget);
     });
 

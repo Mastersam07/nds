@@ -25,8 +25,8 @@ class NdsCookieBanner extends StatefulWidget {
     required this.onPrivacy,
     this.title = 'We use cookies to improve this website',
     this.messageLead =
-        'We use essential cookies to make this service work, and optional cookies to understand how '
-        'people use it. Read more in our ',
+        'We’d like to use cookies to understand how people use this site and improve it. You can accept or '
+        'reject them. Read our ',
     this.privacyLinkText = 'Privacy Policy',
     this.messageTail = '.',
     this.acceptLabel = 'Accept',
@@ -130,8 +130,19 @@ class _NdsCookieBannerState extends State<NdsCookieBanner> {
 
 /// Pins a [banner] over [child], 16px from the bottom corner: 360px wide on
 /// tablets and desktops, the full width between 16px margins on phones.
-class NdsCookieBannerLayer extends StatelessWidget {
-  const NdsCookieBannerLayer({super.key, required this.child, required this.banner, this.placement = .bottomRight});
+///
+/// The banner comes first in keyboard order, before the page, though it is
+/// painted on top. When people choose and [banner] becomes null while focus
+/// is inside it, focus moves to [onDecidedFocus], or to the page if that is
+/// null, so the next Tab starts at the top of the page.
+class NdsCookieBannerLayer extends StatefulWidget {
+  const NdsCookieBannerLayer({
+    super.key,
+    required this.child,
+    required this.banner,
+    this.placement = .bottomRight,
+    this.onDecidedFocus,
+  });
 
   final Widget child;
 
@@ -139,25 +150,78 @@ class NdsCookieBannerLayer extends StatelessWidget {
   final Widget? banner;
   final NdsCookieBannerPlacement placement;
 
+  /// Takes focus after people accept or reject, if focus was in the banner.
+  final FocusNode? onDecidedFocus;
+
+  @override
+  State<NdsCookieBannerLayer> createState() => _NdsCookieBannerLayerState();
+}
+
+class _NdsCookieBannerLayerState extends State<NdsCookieBannerLayer> {
+  final FocusNode _page = FocusNode(debugLabel: 'NdsCookieBannerLayer page');
+  final FocusNode _banner = FocusNode(debugLabel: 'NdsCookieBannerLayer banner', canRequestFocus: false);
+
+  @override
+  void didUpdateWidget(NdsCookieBannerLayer oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.banner != null && widget.banner == null && _banner.hasFocus) {
+      // The banner's buttons are still mounted: move focus once they are gone.
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) (widget.onDecidedFocus ?? _page).requestFocus();
+      });
+    }
+  }
+
+  @override
+  void dispose() {
+    _page.dispose();
+    _banner.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     final mobile = NdsTheme.of(context).layout.isMobile;
     const inset = NdsSpacing.s200;
-    final left = placement == .bottomLeft || mobile;
-    final right = placement == .bottomRight || mobile;
-    return Stack(
-      fit: .passthrough,
-      children: [
-        child,
-        if (banner case final banner?)
-          Positioned(
-            left: left ? inset : null,
-            right: right ? inset : null,
-            bottom: inset,
-            width: mobile ? null : 360,
-            child: SafeArea(top: false, child: banner),
+    final left = widget.placement == .bottomLeft || mobile;
+    final right = widget.placement == .bottomRight || mobile;
+    // Each side keeps the app's own order inside it.
+    final inner = FocusTraversalGroup.maybeOf(context) ?? ReadingOrderTraversalPolicy();
+    return FocusTraversalGroup(
+      policy: OrderedTraversalPolicy(secondary: inner),
+      child: Stack(
+        fit: .passthrough,
+        children: [
+          FocusTraversalOrder(
+            order: const NumericFocusOrder(1),
+            child: Focus(
+              focusNode: _page,
+              skipTraversal: true,
+              includeSemantics: false,
+              child: FocusTraversalGroup(policy: inner, child: widget.child),
+            ),
           ),
-      ],
+          if (widget.banner case final banner?)
+            Positioned(
+              left: left ? inset : null,
+              right: right ? inset : null,
+              bottom: inset,
+              width: mobile ? null : 360,
+              child: FocusTraversalOrder(
+                order: const NumericFocusOrder(0),
+                child: Focus(
+                  focusNode: _banner,
+                  skipTraversal: true,
+                  includeSemantics: false,
+                  child: FocusTraversalGroup(
+                    policy: inner,
+                    child: SafeArea(top: false, child: banner),
+                  ),
+                ),
+              ),
+            ),
+        ],
+      ),
     );
   }
 }

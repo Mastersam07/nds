@@ -104,6 +104,13 @@ class NdsLink extends StatelessWidget {
 /// An inline link inside running text, for use in [Text.rich].
 ///
 /// The caller owns [recognizer] and must dispose it.
+///
+/// A [TextSpan] cannot take keyboard focus in Flutter: people can tap or
+/// click it, and screen readers list it as a link, but Tab skips it. When a
+/// keyboard user must reach the link, use an [NdsLink] instead, either on its
+/// own or inside the text as
+/// `WidgetSpan(alignment: .baseline, baseline: .alphabetic, child: NdsLink(...))`.
+/// A widget span does not wrap across lines, so keep such links short.
 TextSpan ndsLinkSpan(
   BuildContext context, {
   required String text,

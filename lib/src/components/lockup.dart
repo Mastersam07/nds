@@ -63,10 +63,12 @@ class NdsLockup extends StatelessWidget {
   final Widget? logo;
   final Widget? seal;
 
-  /// Goes to the home page.
+  /// Goes to the home page. Null shows the lockup as plain content, not a
+  /// link.
   final VoidCallback? onPressed;
 
-  /// Defaults to the full name followed by ", home".
+  /// Defaults to the full name followed by ", home", or the full name alone
+  /// when [onPressed] is null.
   final String? semanticLabel;
 
   /// Mobile sizes: a smaller mark and a name that wraps within 249px. Null
@@ -102,94 +104,104 @@ class NdsLockup extends StatelessWidget {
     };
     final fullName = type == .ministry ? '$prefix $name' : name;
 
+    Widget content(NdsStates s) {
+      final nameStyle = theme
+          .font(
+            theme.typography.titleSmall.copyWith(
+              fontSize: nameSize,
+              height: nameLine / nameSize,
+              letterSpacing: tracking,
+              fontWeight: .w700,
+            ),
+          )
+          .copyWith(
+            color: c.textPrimary,
+            decoration: s.hovered ? .underline : .none,
+            decorationColor: c.textPrimary,
+            decorationThickness: 1,
+          );
+      final prefixStyle = theme
+          .font(theme.typography.labelSmall.copyWith(fontSize: 10, height: 12 / 10, fontWeight: .w700))
+          .copyWith(color: c.textSecondary);
+
+      Widget mark(Widget child, Size size) => SizedBox.fromSize(
+        size: size,
+        child: FittedBox(fit: .contain, child: child),
+      );
+      final divider = Container(width: NdsBorderWidth.thin, height: dividerHeight, color: c.borderDivider);
+      Widget text({bool withPrefix = false}) => Flexible(
+        child: ConstrainedBox(
+          constraints: BoxConstraints(maxWidth: nameMax),
+          child: Column(
+            crossAxisAlignment: .start,
+            mainAxisSize: .min,
+            children: [
+              if (withPrefix) ...[
+                Text(prefix.toUpperCase(), style: prefixStyle),
+                const SizedBox(height: NdsSpacing.s050),
+              ],
+              Text(name, style: nameStyle),
+            ],
+          ),
+        ),
+      );
+      Widget logoBox(Widget logo) => SizedBox(
+        height: logoHeight,
+        child: FittedBox(fit: .contain, alignment: .centerLeft, child: logo),
+      );
+
+      final children = switch ((type, coatOfArms, logo, seal)) {
+        (.ministry, final arms?, _, _) => [
+          mark(arms, coatSize),
+          SizedBox(width: gap),
+          divider,
+          SizedBox(width: gap),
+          text(withPrefix: true),
+        ],
+        (.agency, final arms?, _, _) => [
+          mark(arms, coatSize),
+          SizedBox(width: gap),
+          divider,
+          SizedBox(width: gap),
+          text(),
+        ],
+        (.logoWithName, final arms?, final logo?, _) => [
+          mark(arms, coatSize),
+          SizedBox(width: gap),
+          divider,
+          SizedBox(width: gap),
+          logoBox(logo),
+        ],
+        (.sealName, _, _, final seal?) => [mark(seal, .square(sealSize)), SizedBox(width: gap), text()],
+        (.governmentService, _, final logo?, _) => [logoBox(logo)],
+        (final type, _, _, _) => throw FlutterError(
+          'NdsLockup: a ${type.name} lockup is missing its artwork. Ministry, agency and logo-with-name lockups '
+          'need coatOfArms, logo-with-name and government-service lockups need logo, and seal + name lockups '
+          'need seal.',
+        ),
+      };
+      return NdsFocusRing(
+        visible: s.focusVisible,
+        borderRadius: const .all(.circular(NdsRadius.r025)),
+        child: Row(mainAxisSize: .min, children: children),
+      );
+    }
+
+    // Without a home link it is an image of the name, not a control.
+    if (onPressed == null) {
+      return Semantics(
+        container: true,
+        label: semanticLabel ?? fullName,
+        excludeSemantics: true,
+        child: content(const NdsStates(disabled: true)),
+      );
+    }
     return NdsPressable(
       onPressed: onPressed,
       isLink: true,
       semanticLabel: semanticLabel ?? '$fullName, home',
       excludeChildSemantics: true,
-      mouseCursor: onPressed == null ? .defer : null,
-      builder: (context, s) {
-        final nameStyle = theme
-            .font(
-              theme.typography.titleSmall.copyWith(
-                fontSize: nameSize,
-                height: nameLine / nameSize,
-                letterSpacing: tracking,
-                fontWeight: .w700,
-              ),
-            )
-            .copyWith(
-              color: c.textPrimary,
-              decoration: s.hovered ? .underline : .none,
-              decorationColor: c.textPrimary,
-              decorationThickness: 1,
-            );
-        final prefixStyle = theme
-            .font(theme.typography.labelSmall.copyWith(fontSize: 10, height: 12 / 10, fontWeight: .w700))
-            .copyWith(color: c.textSecondary);
-
-        Widget mark(Widget child, Size size) => SizedBox.fromSize(
-          size: size,
-          child: FittedBox(fit: .contain, child: child),
-        );
-        final divider = Container(width: NdsBorderWidth.thin, height: dividerHeight, color: c.borderDivider);
-        Widget text({bool withPrefix = false}) => Flexible(
-          child: ConstrainedBox(
-            constraints: BoxConstraints(maxWidth: nameMax),
-            child: Column(
-              crossAxisAlignment: .start,
-              mainAxisSize: .min,
-              children: [
-                if (withPrefix) ...[
-                  Text(prefix.toUpperCase(), style: prefixStyle),
-                  const SizedBox(height: NdsSpacing.s050),
-                ],
-                Text(name, style: nameStyle),
-              ],
-            ),
-          ),
-        );
-        Widget logoBox(Widget logo) => SizedBox(
-          height: logoHeight,
-          child: FittedBox(fit: .contain, alignment: .centerLeft, child: logo),
-        );
-
-        final children = switch ((type, coatOfArms, logo, seal)) {
-          (.ministry, final arms?, _, _) => [
-            mark(arms, coatSize),
-            SizedBox(width: gap),
-            divider,
-            SizedBox(width: gap),
-            text(withPrefix: true),
-          ],
-          (.agency, final arms?, _, _) => [
-            mark(arms, coatSize),
-            SizedBox(width: gap),
-            divider,
-            SizedBox(width: gap),
-            text(),
-          ],
-          (.logoWithName, final arms?, final logo?, _) => [
-            mark(arms, coatSize),
-            SizedBox(width: gap),
-            divider,
-            SizedBox(width: gap),
-            logoBox(logo),
-          ],
-          (.sealName, _, _, final seal?) => [mark(seal, .square(sealSize)), SizedBox(width: gap), text()],
-          (.governmentService, _, final logo?, _) => [logoBox(logo)],
-          (final type, _, _, _) => throw FlutterError(
-            'NdsLockup: a ${type.name} lockup is missing its artwork. Ministry, agency and logo-with-name lockups '
-            'need coatOfArms, logo-with-name and government-service lockups need logo, and seal + name lockups '
-            'need seal.',
-          ),
-        };
-        return NdsFocusRing(
-          visible: s.focusVisible,
-          borderRadius: const .all(.circular(NdsRadius.r025)),
-          child: Row(mainAxisSize: .min, children: children),
-        );
-      },
+      builder: (context, s) => content(s),
     );
   }
 }

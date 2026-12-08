@@ -220,7 +220,8 @@ enum NdsMapEmbedState {
 /// screen too: the map supports it, it never replaces it.
 ///
 /// The package draws the frame and states; the map itself comes from your
-/// app through [map].
+/// app through [map]. An interactive map stays out of the Tab order, so the
+/// keyboard moves straight on to the directions link.
 ///
 /// Design guidance: https://www.design.gov.ng/patterns/office-location/
 class NdsMapEmbed extends StatelessWidget {
@@ -231,6 +232,7 @@ class NdsMapEmbed extends StatelessWidget {
     this.state = .interactive,
     this.map,
     this.directionsLabel = 'Get directions in Google Maps',
+    this.directionsSemanticLabel = ' (opens in your maps app)',
     this.loadingText = 'Loading map…',
     this.unavailableTitle = 'The map could not be loaded',
     this.unavailableHint = 'Use the address and the directions link instead.',
@@ -247,6 +249,10 @@ class NdsMapEmbed extends StatelessWidget {
   final NdsMapEmbedState state;
   final Widget? map;
   final String directionsLabel;
+
+  /// Hidden text read after [directionsLabel], and after [title] on a static
+  /// map: says the link leaves the app.
+  final String directionsSemanticLabel;
   final String loadingText;
   final String unavailableTitle;
   final String unavailableHint;
@@ -267,12 +273,20 @@ class NdsMapEmbed extends StatelessWidget {
     final frame = switch (state) {
       .interactive => Semantics(
         label: title,
-        child: Container(height: height, decoration: decoration, clipBehavior: .antiAlias, child: map),
+        child: Container(
+          height: height,
+          decoration: decoration,
+          clipBehavior: .antiAlias,
+          child: switch (map) {
+            final map? => ExcludeFocus(child: map),
+            null => null,
+          },
+        ),
       ),
       .static => NdsPressable(
         onPressed: onDirections,
         isLink: true,
-        semanticLabel: title,
+        semanticLabel: '$title$directionsSemanticLabel',
         excludeChildSemantics: true,
         builder: (context, s) => NdsFocusRing(
           visible: s.focusVisible,
@@ -338,7 +352,22 @@ class NdsMapEmbed extends StatelessWidget {
           const SizedBox(height: NdsSpacing.s200),
           Align(
             alignment: .centerStart,
-            child: NdsLink(label: directionsLabel, onPressed: onDirections, trailingIcon: NdsIcons.externalLink),
+            // One link node: the visible label, then the hidden note.
+            child: MergeSemantics(
+              child: Row(
+                mainAxisSize: .min,
+                children: [
+                  Flexible(
+                    child: NdsLink(
+                      label: directionsLabel,
+                      onPressed: onDirections,
+                      trailingIcon: NdsIcons.externalLink,
+                    ),
+                  ),
+                  Semantics(container: true, label: directionsSemanticLabel.trim(), child: const SizedBox.shrink()),
+                ],
+              ),
+            ),
           ),
         ],
       ],

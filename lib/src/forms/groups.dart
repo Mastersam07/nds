@@ -54,18 +54,47 @@ class NdsInputGroup extends StatelessWidget {
   }
 }
 
+/// One box of an [NdsDateInput].
+enum NdsDatePart { day, month, year }
+
 /// A typed date as three boxes: Day, Month, Year.
 @immutable
 class NdsDateParts {
   const NdsDateParts({this.day = '', this.month = '', this.year = ''});
 
   final String day;
+
+  /// A number, or a month name or its first three letters, such as "Feb".
   final String month;
   final String year;
 
+  static const List<String> _months = [
+    'january',
+    'february',
+    'march',
+    'april',
+    'may',
+    'june',
+    'july',
+    'august',
+    'september',
+    'october',
+    'november',
+    'december',
+  ];
+
+  /// The month as 1 to 12: "3", "mar" and "March" all give 3.
+  int? get monthNumber {
+    final text = month.trim().toLowerCase();
+    if (int.tryParse(text) case final number?) return number;
+    if (text.length < 3) return null;
+    final index = _months.indexWhere((name) => name.startsWith(text));
+    return index < 0 ? null : index + 1;
+  }
+
   /// Null unless all three parts make a real calendar date.
   DateTime? get date {
-    if ((int.tryParse(day), int.tryParse(month), int.tryParse(year)) case (
+    if ((int.tryParse(day), monthNumber, int.tryParse(year)) case (
       final d?,
       final m?,
       final y?,
@@ -94,6 +123,8 @@ class NdsDateInput extends StatefulWidget {
     this.enabled = true,
     this.initialValue,
     this.onChanged,
+    this.errorParts,
+    this.autofill = true,
   });
 
   final String legend;
@@ -103,6 +134,14 @@ class NdsDateInput extends StatefulWidget {
   final bool enabled;
   final DateTime? initialValue;
   final ValueChanged<NdsDateParts>? onChanged;
+
+  /// The boxes [errorText] is about, such as only the year. Null or empty
+  /// marks all three.
+  final Set<NdsDatePart>? errorParts;
+
+  /// Offers birthday autofill (bday-day, bday-month, bday-year). Turn off for
+  /// dates that are not a date of birth.
+  final bool autofill;
 
   @override
   State<NdsDateInput> createState() => _NdsDateInputState();
@@ -137,20 +176,40 @@ class _NdsDateInputState extends State<NdsDateInput> {
     widget.onChanged?.call(NdsDateParts(day: _day.text, month: _month.text, year: _year.text));
   }
 
-  Widget _part(String label, TextEditingController controller, double width, int length) => SizedBox(
-    width: width,
-    child: NdsTextInput(
-      label: label,
-      controller: controller,
-      type: .number,
-      maxLength: length,
-      enabled: widget.enabled,
-      hasError: widget.errorText != null,
-      textInputAction: .next,
-      autofillHints: const [],
-      onChanged: (_) => _emit(),
-    ),
-  );
+  bool _inError(NdsDatePart part) => switch ((widget.errorText, widget.errorParts)) {
+    (null, _) => false,
+    (_, final parts?) when parts.isNotEmpty => parts.contains(part),
+    _ => true,
+  };
+
+  Widget _part(NdsDatePart part, String label, TextEditingController controller, double width) {
+    final error = _inError(part);
+    final (type, length, autofill) = switch (part) {
+      .day => (NdsTextInputType.number, 2, AutofillHints.birthdayDay),
+      // Letters too, so "Feb" or "February" work.
+      .month => (NdsTextInputType.text, 9, AutofillHints.birthdayMonth),
+      .year => (NdsTextInputType.number, 4, AutofillHints.birthdayYear),
+    };
+    return SizedBox(
+      width: width,
+      // Each box is described by the hint, and by the error when it is wrong.
+      child: NdsFieldDescription(
+        hint: widget.hint,
+        error: error ? widget.errorText : null,
+        child: NdsTextInput(
+          label: label,
+          controller: controller,
+          type: type,
+          maxLength: length,
+          enabled: widget.enabled,
+          hasError: error,
+          textInputAction: .next,
+          autofillHints: widget.autofill ? [autofill] : const [],
+          onChanged: (_) => _emit(),
+        ),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -188,11 +247,12 @@ class _NdsDateInputState extends State<NdsDateInput> {
           Row(
             crossAxisAlignment: .start,
             children: [
-              _part('Day', _day, NdsSpacing.s500 + NdsSpacing.s300, 2),
+              // Widths from _date-input.scss: 64, 64 and 72.
+              _part(.day, 'Day', _day, NdsSpacing.s500 + NdsSpacing.s300),
               const SizedBox(width: NdsSpacing.s100),
-              _part('Month', _month, NdsSpacing.s500 + NdsSpacing.s300, 2),
+              _part(.month, 'Month', _month, NdsSpacing.s500 + NdsSpacing.s300),
               const SizedBox(width: NdsSpacing.s100),
-              _part('Year', _year, NdsSpacing.s500 + NdsSpacing.s400, 4),
+              _part(.year, 'Year', _year, NdsSpacing.s500 + NdsSpacing.s400),
             ],
           ),
         ],
@@ -214,7 +274,10 @@ class NdsUploadedFile {
 /// and so on): wire [onChoose] to it and pass the result back in [files].
 ///
 /// Design guidance: https://www.design.gov.ng/components/file-upload/
-class NdsFileUpload extends StatelessWidget {
+///
+/// After Remove, focus moves to the Choose file button. A newly chosen file
+/// is announced politely, such as "passport.jpg selected".
+class NdsFileUpload extends StatefulWidget {
   const NdsFileUpload({
     super.key,
     required this.label,
@@ -226,9 +289,10 @@ class NdsFileUpload extends StatelessWidget {
     this.required = false,
     this.multiple = false,
     this.chooseLabel = 'Choose file',
-    this.changeLabel = 'Change',
+    this.changeLabel = 'Change file',
     this.removeLabel = 'Remove',
     this.emptyText = 'No file chosen',
+    this.selectedAnnouncement = defaultSelectedAnnouncement,
   });
 
   final String label;
@@ -244,8 +308,58 @@ class NdsFileUpload extends StatelessWidget {
   final String removeLabel;
   final String emptyText;
 
+  /// The polite announcement when a file is chosen.
+  final String Function(NdsUploadedFile file) selectedAnnouncement;
+
+  static String defaultSelectedAnnouncement(NdsUploadedFile file) => '${file.name} selected';
+
+  @override
+  State<NdsFileUpload> createState() => _NdsFileUploadState();
+}
+
+class _NdsFileUploadState extends State<NdsFileUpload> {
+  /// The Choose file or Change file button; only one shows at a time.
+  final FocusNode _chooseFocus = FocusNode();
+
+  @override
+  void didUpdateWidget(NdsFileUpload oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    final before = {for (final f in oldWidget.files) f.name};
+    for (final f in widget.files) {
+      if (!before.contains(f.name)) ndsAnnounce(context, widget.selectedAnnouncement(f));
+    }
+  }
+
+  void _remove(ValueChanged<NdsUploadedFile> onRemove, NdsUploadedFile file) {
+    onRemove(file);
+    // The row and its Remove button are gone; keep focus in the field.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _chooseFocus.requestFocus();
+    });
+  }
+
+  @override
+  void dispose() {
+    _chooseFocus.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
+    final NdsFileUpload(
+      :label,
+      :files,
+      :onChoose,
+      :onRemove,
+      :hint,
+      :errorText,
+      :required,
+      :multiple,
+      :chooseLabel,
+      :changeLabel,
+      :removeLabel,
+      :emptyText,
+    ) = widget;
     final theme = NdsTheme.of(context);
     final c = theme.colors;
     final t = theme.typography;
@@ -258,6 +372,7 @@ class NdsFileUpload extends StatelessWidget {
 
     Widget smallButton(String text, VoidCallback? onPressed) => NdsPressable(
       onPressed: onPressed,
+      focusNode: _chooseFocus,
       builder: (context, s) => NdsFocusRing(
         visible: s.focusVisible,
         child: Container(
@@ -298,7 +413,7 @@ class NdsFileUpload extends StatelessWidget {
         if (onRemove case final onRemove?) ...[
           const SizedBox(width: NdsSpacing.s150),
           NdsPressable(
-            onPressed: enabled ? () => onRemove(f) : null,
+            onPressed: enabled ? () => _remove(onRemove, f) : null,
             semanticLabel: '$removeLabel ${f.name}',
             excludeChildSemantics: true,
             builder: (context, s) => NdsFocusRing(

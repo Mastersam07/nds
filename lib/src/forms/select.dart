@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/services.dart';
@@ -103,10 +104,8 @@ class _NdsOptionMenuState<T> extends State<NdsOptionMenu<T>> {
           if (widget.emptyText case final emptyText? when options.isEmpty)
             Padding(
               padding: const .symmetric(horizontal: NdsSpacing.s150, vertical: NdsSpacing.s150),
-              child: Semantics(
-                liveRegion: true,
-                child: Text(emptyText, style: t.bodyMedium.copyWith(color: c.textSecondary)),
-              ),
+              // The combo box announces the match count, so this is not live.
+              child: Text(emptyText, style: t.bodyMedium.copyWith(color: c.textSecondary)),
             ),
           if (options.isNotEmpty)
             SizedBox(
@@ -215,10 +214,43 @@ class _NdsSelectState<T> extends State<NdsSelect<T>> {
     _focus.requestFocus();
   }
 
+  static final RegExp _printable = RegExp(r'^[\p{L}\p{N}]$', unicode: true);
+  String _typed = '';
+  Timer? _typedTimer;
+
+  /// Type-ahead, as a native select does: letters jump to the next option
+  /// that starts with them. Highlights when open, chooses when closed.
+  bool _typeAhead(String? character) {
+    if (character == null || !_printable.hasMatch(character)) return false;
+    final options = widget.options;
+    if (options.isEmpty) return true;
+    _typedTimer?.cancel();
+    _typedTimer = Timer(const Duration(milliseconds: 600), () => _typed = '');
+    final repeat = _typed.length == 1 && _typed == character.toLowerCase();
+    _typed = repeat ? _typed : _typed + character.toLowerCase();
+    final current = _open ? _highlight : _selectedIndex;
+    // A new or repeated single letter moves past the current option; a longer
+    // prefix may match the current option itself.
+    final start = _typed.length == 1 ? current + 1 : math.max(current, 0);
+    for (var i = 0; i < options.length; i++) {
+      final index = (start + i) % options.length;
+      final option = options[index];
+      if (!option.label.toLowerCase().startsWith(_typed)) continue;
+      if (_open) {
+        setState(() => _highlight = index);
+      } else if (index != _selectedIndex) {
+        widget.onChanged?.call(option.value);
+      }
+      break;
+    }
+    return true;
+  }
+
   KeyEventResult _onKey(FocusNode node, KeyEvent event) {
     if (event is! KeyDownEvent && event is! KeyRepeatEvent) return .ignored;
     final key = event.logicalKey;
     final count = widget.options.length;
+    if (key != .space && _enabled && _typeAhead(event.character)) return .handled;
     if (!_open) {
       if (key case .arrowDown || .arrowUp || .enter || .space) {
         _setOpen(true);
@@ -250,6 +282,7 @@ class _NdsSelectState<T> extends State<NdsSelect<T>> {
 
   @override
   void dispose() {
+    _typedTimer?.cancel();
     _ownFocus?.dispose();
     super.dispose();
   }
@@ -269,49 +302,51 @@ class _NdsSelectState<T> extends State<NdsSelect<T>> {
         if (!f && _open) _setOpen(false);
         setState(() {});
       },
-      child: NdsPressable(
-        onPressed: _enabled ? () => _setOpen(!_open) : null,
-        focusNode: _focus,
-        expanded: _open,
-        semanticLabel: '${widget.label}, ${selected?.label ?? widget.placeholder}',
-        excludeChildSemantics: true,
-        builder: (context, s) {
-          final state = ndsResolveFieldState(
-            enabled: _enabled,
-            hasError: hasError,
-            active: _open || s.focused,
-            hovered: s.hovered,
-          );
-          return Container(
-            height: NdsSpacing.s500,
-            decoration: ndsFieldDecoration(theme, state),
-            padding: const .symmetric(horizontal: NdsSpacing.s150),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    selected?.label ?? widget.placeholder,
-                    maxLines: 1,
-                    overflow: .ellipsis,
-                    style: theme.typography.bodyMedium.copyWith(
-                      color: switch ((_enabled, selected)) {
-                        (false, _) => c.textDisabled,
-                        (_, null) => c.textSecondary,
-                        _ => c.textPrimary,
-                      },
+      child: NdsDescribedControl(
+        child: NdsPressable(
+          onPressed: _enabled ? () => _setOpen(!_open) : null,
+          focusNode: _focus,
+          expanded: _open,
+          semanticLabel: '${widget.label}, ${selected?.label ?? widget.placeholder}',
+          excludeChildSemantics: true,
+          builder: (context, s) {
+            final state = ndsResolveFieldState(
+              enabled: _enabled,
+              hasError: hasError,
+              active: _open || s.focused,
+              hovered: s.hovered,
+            );
+            return Container(
+              height: NdsSpacing.s500,
+              decoration: ndsFieldDecoration(theme, state),
+              padding: const .symmetric(horizontal: NdsSpacing.s150),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      selected?.label ?? widget.placeholder,
+                      maxLines: 1,
+                      overflow: .ellipsis,
+                      style: theme.typography.bodyMedium.copyWith(
+                        color: switch ((_enabled, selected)) {
+                          (false, _) => c.textDisabled,
+                          (_, null) => c.textSecondary,
+                          _ => c.textPrimary,
+                        },
+                      ),
                     ),
                   ),
-                ),
-                const SizedBox(width: NdsSpacing.s100),
-                AnimatedRotation(
-                  turns: _open ? 0.5 : 0,
-                  duration: ndsDuration(context, const Duration(milliseconds: 150)),
-                  child: NdsIcon(NdsIcons.caret, color: _enabled ? c.textPrimary : c.textDisabled),
-                ),
-              ],
-            ),
-          );
-        },
+                  const SizedBox(width: NdsSpacing.s100),
+                  AnimatedRotation(
+                    turns: _open ? 0.5 : 0,
+                    duration: ndsDuration(context, const Duration(milliseconds: 150)),
+                    child: NdsIcon(NdsIcons.caret, color: _enabled ? c.textPrimary : c.textDisabled),
+                  ),
+                ],
+              ),
+            );
+          },
+        ),
       ),
     );
 
@@ -366,7 +401,11 @@ class NdsComboBox<T> extends StatefulWidget {
     this.hint,
     this.errorText,
     this.required = false,
+    this.optional = false,
+    this.focusNode,
     this.emptyText = 'No results found',
+    this.emptyTextBuilder,
+    this.matchesAnnouncement = defaultMatchesAnnouncement,
     this.filter,
   });
 
@@ -378,8 +417,26 @@ class NdsComboBox<T> extends StatefulWidget {
   final String? hint;
   final String? errorText;
   final bool required;
+  final bool optional;
+  final FocusNode? focusNode;
+
+  /// Shown when nothing matches. [emptyTextBuilder] wins when set.
   final String emptyText;
+
+  /// Builds the no-match message from the query, such as
+  /// `(q) => 'No matches for ‘$q’'`.
+  final String Function(String query)? emptyTextBuilder;
+
+  /// What screen readers hear, politely, once the list stops filtering.
+  final String Function(int count, String query) matchesAnnouncement;
   final bool Function(NdsOption<T> option, String query)? filter;
+
+  /// "No matches", "1 match" or "3 matches".
+  static String defaultMatchesAnnouncement(int count, String query) => switch (count) {
+    0 => 'No matches',
+    1 => '1 match',
+    _ => '$count matches',
+  };
 
   @override
   State<NdsComboBox<T>> createState() => _NdsComboBoxState<T>();
@@ -387,7 +444,9 @@ class NdsComboBox<T> extends StatefulWidget {
 
 class _NdsComboBoxState<T> extends State<NdsComboBox<T>> {
   final TextEditingController _controller = TextEditingController();
-  final FocusNode _focus = FocusNode();
+  FocusNode? _ownFocus;
+  FocusNode get _focus => widget.focusNode ?? (_ownFocus ??= FocusNode());
+  Timer? _announceTimer;
   bool _open = false;
   int _highlight = -1;
   String _query = '';
@@ -419,21 +478,55 @@ class _NdsComboBoxState<T> extends State<NdsComboBox<T>> {
   @override
   void didUpdateWidget(NdsComboBox<T> oldWidget) {
     super.didUpdateWidget(oldWidget);
+    final oldFocus = oldWidget.focusNode ?? _ownFocus;
+    if (oldFocus != _focus) {
+      oldFocus?.removeListener(_onFocus);
+      _focus.addListener(_onFocus);
+    }
     if (oldWidget.value != widget.value && !_focus.hasFocus) {
-      _controller.text = _selected?.label ?? '';
+      final oldLabel = oldWidget.options.where((o) => o.value == oldWidget.value).firstOrNull?.label ?? '';
+      // A value cleared because the typed text matched nothing keeps that text.
+      if (widget.value != null || _controller.text == oldLabel) _controller.text = _selected?.label ?? '';
     }
   }
 
   void _onFocus() {
-    if (!_focus.hasFocus) {
-      _controller.text = _selected?.label ?? '';
-      setState(() {
-        _open = false;
-        _query = '';
-      });
+    if (_focus.hasFocus) return setState(() {});
+    // Text people typed stays on blur, as in the NDS "error with value
+    // retained" example. An exact label match is chosen; anything else
+    // clears the value, since only listed values are accepted.
+    final text = _controller.text.trim();
+    final selected = _selected;
+    if (_query.isNotEmpty) {
+      final exact = widget.options.where((o) => o.label.toLowerCase() == text.toLowerCase()).firstOrNull;
+      if (exact != null) {
+        if (exact.value != widget.value) widget.onChanged?.call(exact.value);
+        _controller.text = exact.label;
+      } else if (selected != null && text != selected.label) {
+        widget.onChanged?.call(null);
+      }
     } else {
-      setState(() {});
+      _controller.text = selected?.label ?? '';
     }
+    _announceTimer?.cancel();
+    setState(() {
+      _open = false;
+      _query = '';
+    });
+  }
+
+  void _filterChanged(String q) {
+    setState(() {
+      _query = q;
+      _open = true;
+      _highlight = -1;
+      if (q.isEmpty) widget.onChanged?.call(null);
+    });
+    // Polite, and only once typing pauses.
+    _announceTimer?.cancel();
+    _announceTimer = Timer(const Duration(milliseconds: 500), () {
+      if (mounted && _focus.hasFocus) ndsAnnounce(context, widget.matchesAnnouncement(_filtered.length, _query));
+    });
   }
 
   void _choose(NdsOption<T> o) {
@@ -469,8 +562,9 @@ class _NdsComboBoxState<T> extends State<NdsComboBox<T>> {
 
   @override
   void dispose() {
+    _announceTimer?.cancel();
     _focus.removeListener(_onFocus);
-    _focus.dispose();
+    _ownFocus?.dispose();
     _controller.dispose();
     super.dispose();
   }
@@ -506,13 +600,9 @@ class _NdsComboBoxState<T> extends State<NdsComboBox<T>> {
                     enabled: _enabled,
                     placeholder: widget.placeholder,
                     semanticLabel: widget.label,
+                    semanticsExpanded: _open,
                     onTap: () => setState(() => _open = true),
-                    onChanged: (q) => setState(() {
-                      _query = q;
-                      _open = true;
-                      _highlight = -1;
-                      if (q.isEmpty) widget.onChanged?.call(null);
-                    }),
+                    onChanged: _filterChanged,
                   ),
                 ),
               ),
@@ -543,6 +633,7 @@ class _NdsComboBoxState<T> extends State<NdsComboBox<T>> {
       child: NdsFieldLayout(
         label: widget.label,
         required: widget.required,
+        optional: widget.optional,
         enabled: _enabled,
         hint: _open ? null : widget.hint,
         error: widget.errorText,
@@ -556,7 +647,7 @@ class _NdsComboBoxState<T> extends State<NdsComboBox<T>> {
                 options: _filtered,
                 selected: widget.value,
                 highlighted: _highlight,
-                emptyText: widget.emptyText,
+                emptyText: widget.emptyTextBuilder?.call(_query) ?? widget.emptyText,
                 onSelect: _choose,
               ),
           ],

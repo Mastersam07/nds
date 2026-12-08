@@ -6,7 +6,7 @@ import 'disclosure.dart';
 
 /// One question and its short answer.
 class NdsFaqItem {
-  const NdsFaqItem({required this.question, this.answer, this.child})
+  const NdsFaqItem({required this.question, this.answer, this.child, this.initiallyOpen = false})
     : assert(answer != null || child != null, 'Give an answer or a child.');
 
   final String question;
@@ -14,6 +14,9 @@ class NdsFaqItem {
 
   /// A richer answer, such as text with a link.
   final Widget? child;
+
+  /// Starts with the answer showing.
+  final bool initiallyOpen;
 }
 
 /// A topic tab and its questions.
@@ -65,7 +68,13 @@ class NdsFaq extends StatelessWidget {
       child: NdsAccordionGroup(
         children: [
           for (final item in list)
-            NdsAccordion(title: item.question, content: item.answer, emphasized: true, child: item.child),
+            NdsAccordion(
+              title: item.question,
+              content: item.answer,
+              emphasized: true,
+              initiallyOpen: item.initiallyOpen,
+              child: item.child,
+            ),
         ],
       ),
     );

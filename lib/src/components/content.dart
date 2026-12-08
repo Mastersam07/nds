@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'package:flutter/semantics.dart';
 import 'package:flutter/widgets.dart';
 
 import '../foundation/icon.dart';
@@ -380,14 +383,24 @@ class _NdsDataTableState<T> extends State<NdsDataTable<T>> {
   late int? _sortColumn = widget.initialSortColumn;
   bool _ascending = true;
 
+  /// Stable: rows with equal keys keep their original order either way.
   List<T> get _sorted {
     final key = switch (_sortColumn) {
       final col? => widget.columns[col].sortKey,
       null => null,
     };
     if (key == null) return widget.rows;
-    final list = [...widget.rows]..sort((a, b) => key(a).compareTo(key(b)));
-    return _ascending ? list : list.reversed.toList();
+    final rows = widget.rows;
+    final keys = [for (final row in rows) key(row)];
+    final sign = _ascending ? 1 : -1;
+    final order = [for (var i = 0; i < rows.length; i++) i]
+      ..sort(
+        (a, b) => switch (keys[a].compareTo(keys[b]) * sign) {
+          0 => a.compareTo(b),
+          final c => c,
+        },
+      );
+    return [for (final i in order) rows[i]];
   }
 
   ({String label, NdsIconData icon}) _sortState(int i) => switch ((_sortColumn == i, _ascending)) {
@@ -405,6 +418,10 @@ class _NdsDataTableState<T> extends State<NdsDataTable<T>> {
         _ascending = true;
       }
     });
+    if (MediaQuery.maybeSupportsAnnounceOf(context) ?? false) {
+      final label = 'Sorted by ${widget.columns[i].label}, ${_ascending ? 'ascending' : 'descending'}';
+      unawaited(SemanticsService.sendAnnouncement(View.of(context), label, Directionality.of(context)));
+    }
   }
 
   @override
@@ -413,57 +430,72 @@ class _NdsDataTableState<T> extends State<NdsDataTable<T>> {
     final c = theme.colors;
     final t = theme.typography;
     final rows = _sorted;
-    final line = BorderSide(color: c.borderDivider);
+    final line = BorderSide(color: c.borderDefault);
+    const cellPadding = EdgeInsets.symmetric(horizontal: NdsSpacing.s200, vertical: NdsSpacing.s150);
 
-    Widget cellBox(Widget child, NdsTableColumn<T> col) => Expanded(
+    Widget cellBox(Widget child, NdsTableColumn<T> col, {EdgeInsets padding = cellPadding}) => Expanded(
       flex: col.flex,
       child: Padding(
-        padding: const .symmetric(horizontal: NdsSpacing.s150, vertical: NdsSpacing.s150),
+        padding: padding,
         child: Align(alignment: col.numeric ? .centerEnd : .centerStart, child: child),
       ),
     );
 
+    // The first column holds row headers; its header is Label/large.
+    TextStyle headerStyle(int i) =>
+        (i == 0 ? t.labelLargeEmphasized : t.labelMediumEmphasized).copyWith(color: c.textPrimary);
+
     final header = Container(
       decoration: BoxDecoration(
-        color: c.surfaceSubtle,
-        border: Border(bottom: BorderSide(color: c.borderDefault)),
+        border: Border(
+          bottom: BorderSide(color: c.borderDark, width: NdsBorderWidth.thick),
+        ),
       ),
       child: Row(
+        crossAxisAlignment: .end,
         children: [
           for (final (i, column) in widget.columns.indexed)
-            cellBox(switch (column.sortKey) {
-              null => Text(column.label, style: t.labelMediumEmphasized.copyWith(color: c.textPrimary)),
-              _ => NdsPressable(
-                onPressed: () => _sort(i),
-                semanticLabel:
-                    '${column.label}, '
-                    '${_sortState(i).label}',
-                excludeChildSemantics: true,
-                builder: (context, s) => NdsFocusRing(
-                  visible: s.focusVisible,
-                  child: Row(
-                    mainAxisSize: .min,
-                    children: [
-                      Flexible(
-                        child: Text(
-                          column.label,
-                          style: t.labelMediumEmphasized.copyWith(
-                            color: c.textPrimary,
-                            decoration: s.hovered ? .underline : null,
+            switch (column.sortKey) {
+              null => cellBox(Text(column.label, style: headerStyle(i)), column),
+              _ => Expanded(
+                flex: column.flex,
+                child: NdsPressable(
+                  onPressed: () => _sort(i),
+                  semanticLabel: '${column.label}, ${_sortState(i).label}',
+                  excludeChildSemantics: true,
+                  builder: (context, s) => NdsFocusRing(
+                    visible: s.focusVisible,
+                    borderRadius: const .all(.circular(NdsRadius.r025)),
+                    child: NdsAnimatedBox(
+                      padding: cellPadding,
+                      decoration: BoxDecoration(
+                        color: s.hovered ? c.tertiary.hover : c.tertiary.hover.withValues(alpha: 0),
+                        borderRadius: const .all(.circular(NdsRadius.r025)),
+                      ),
+                      child: Row(
+                        mainAxisAlignment: column.numeric ? .end : .start,
+                        children: [
+                          Flexible(
+                            child: Text(
+                              column.label,
+                              style: headerStyle(
+                                i,
+                              ).copyWith(decoration: s.hovered ? .underline : null, decorationColor: c.textPrimary),
+                            ),
                           ),
-                        ),
+                          const SizedBox(width: NdsSpacing.s100),
+                          NdsIcon(
+                            _sortState(i).icon,
+                            size: NdsSpacing.s200,
+                            color: _sortColumn == i ? c.textPrimary : c.textSecondary,
+                          ),
+                        ],
                       ),
-                      const SizedBox(width: NdsSpacing.s050),
-                      NdsIcon(
-                        _sortState(i).icon,
-                        size: NdsSpacing.s200,
-                        color: _sortColumn == i ? c.textPrimary : c.textSecondary,
-                      ),
-                    ],
+                    ),
                   ),
                 ),
               ),
-            }, column),
+            },
         ],
       ),
     );
@@ -478,11 +510,11 @@ class _NdsDataTableState<T> extends State<NdsDataTable<T>> {
             decoration: BoxDecoration(border: Border(bottom: line)),
             child: Row(
               children: [
-                for (final col in widget.columns)
+                for (final (i, col) in widget.columns.indexed)
                   cellBox(
                     Text(
                       col.cell(row),
-                      style: t.bodySmall.copyWith(
+                      style: (i == 0 ? t.bodyMediumEmphasized : t.bodyMedium).copyWith(
                         color: c.textPrimary,
                         fontFeatures: col.numeric ? const [FontFeature.tabularFigures()] : null,
                       ),
@@ -502,8 +534,8 @@ class _NdsDataTableState<T> extends State<NdsDataTable<T>> {
         crossAxisAlignment: .stretch,
         mainAxisSize: .min,
         children: [
-          Text(widget.caption, style: t.titleSmall.copyWith(color: c.textPrimary)),
-          const SizedBox(height: NdsSpacing.s150),
+          Text(widget.caption, style: t.titleMedium.copyWith(color: c.textPrimary)),
+          const SizedBox(height: NdsSpacing.s200),
           LayoutBuilder(
             builder: (context, constraints) {
               if (constraints.maxWidth >= widget.minWidth) return table;

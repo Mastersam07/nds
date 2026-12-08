@@ -53,15 +53,32 @@ class NdsBreadcrumb extends StatefulWidget {
 class _NdsBreadcrumbState extends State<NdsBreadcrumb> {
   bool _expanded = false;
 
+  /// The first crumb the ellipsis reveals, focused after expanding.
+  final _revealed = FocusNode();
+
+  @override
+  void dispose() {
+    _revealed.dispose();
+    super.dispose();
+  }
+
+  void _expand() {
+    setState(() => _expanded = true);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _revealed.requestFocus();
+    });
+  }
+
   Widget _caret(Color color, double size, double turns) => RotatedBox(
     quarterTurns: (turns * 4).round(),
     child: NdsIcon(NdsIcons.caret, size: size, color: color),
   );
 
-  Widget _link(NdsThemeData theme, NdsCrumb crumb, TextStyle style) {
+  Widget _link(NdsThemeData theme, NdsCrumb crumb, TextStyle style, {FocusNode? focusNode}) {
     final c = theme.colors;
     return NdsPressable(
       onPressed: crumb.onPressed,
+      focusNode: focusNode,
       isLink: true,
       builder: (context, s) => NdsFocusRing(
         visible: s.focusVisible,
@@ -123,10 +140,11 @@ class _NdsBreadcrumbState extends State<NdsBreadcrumb> {
     final linkStyle = t.utilityCaption.copyWith(color: c.textSecondary);
     final collapsed = widget.collapse && !_expanded && items.length > 3;
     final crumbs = <Widget>[
-      for (final item in collapsed ? [items.first] : items) _link(theme, item, linkStyle),
+      for (final (i, item) in (collapsed ? [items.first] : items).indexed)
+        _link(theme, item, linkStyle, focusNode: i == 1 ? _revealed : null),
       if (collapsed)
         NdsPressable(
-          onPressed: () => setState(() => _expanded = true),
+          onPressed: _expand,
           semanticLabel: widget.expandLabel,
           excludeChildSemantics: true,
           builder: (context, s) => NdsFocusRing(
@@ -204,11 +222,23 @@ class NdsPagination extends StatelessWidget {
   final String semanticLabel;
 
   /// Pages to show, with null for an ellipsis.
+  ///
+  /// With [siblings] of 1 or more and seven pages or fewer, every page shows.
+  /// Otherwise the first and last pages and [siblings] pages either side of
+  /// [current] show. An ellipsis only stands for two or more pages; a gap of
+  /// one shows that page instead.
   static List<int?> pageWindow(int current, int total, {int siblings = 1}) {
-    if (total <= 5 + siblings * 2 - 2) return [for (var i = 1; i <= total; i++) i];
-    final start = (current - siblings).clamp(2, total - 1).toInt();
-    final end = (current + siblings).clamp(2, total - 1).toInt();
-    return [1, if (start > 2) null, for (var i = start; i <= end; i++) i, if (end < total - 1) null, total];
+    if (siblings > 0 && total <= 7) return [for (var i = 1; i <= total; i++) i];
+    final shown = {1, total, for (var i = current - siblings; i <= current + siblings; i++) i}
+      ..removeWhere((page) => page < 1 || page > total);
+    final pages = shown.toList()..sort();
+    return [
+      for (final (i, page) in pages.indexed) ...[
+        if (i > 0 && page - pages[i - 1] == 2) page - 1,
+        if (i > 0 && page - pages[i - 1] > 2) null,
+        page,
+      ],
+    ];
   }
 
   Widget _cell(
@@ -262,27 +292,32 @@ class NdsPagination extends StatelessWidget {
           : (hasPrev, previousLabel, NdsIcons.arrowLeft);
       final showLabel = wide || type == .prevNext;
       final icon = NdsIcon(arrow, color: c.textPrimary);
+      // A hidden arrow keeps its space but is out of focus, semantics and
+      // reach: NDS leaves Previous out on page 1 and Next on the last page.
       return Opacity(
         opacity: enabled ? 1 : 0,
         child: IgnorePointer(
           ignoring: !enabled,
-          child: ExcludeSemantics(
+          child: ExcludeFocus(
             excluding: !enabled,
-            child: _cell(
-              theme,
-              onPressed: () => onPageChanged(next ? currentPage + 1 : currentPage - 1),
-              semantic: '$label page',
-              child: Row(
-                mainAxisSize: .min,
-                children: next
-                    ? [
-                        if (showLabel) ...[Text(label, style: text), const SizedBox(width: NdsSpacing.s100)],
-                        icon,
-                      ]
-                    : [
-                        icon,
-                        if (showLabel) ...[const SizedBox(width: NdsSpacing.s100), Text(label, style: text)],
-                      ],
+            child: ExcludeSemantics(
+              excluding: !enabled,
+              child: _cell(
+                theme,
+                onPressed: enabled ? () => onPageChanged(next ? currentPage + 1 : currentPage - 1) : null,
+                semantic: '$label page',
+                child: Row(
+                  mainAxisSize: .min,
+                  children: next
+                      ? [
+                          if (showLabel) ...[Text(label, style: text), const SizedBox(width: NdsSpacing.s100)],
+                          icon,
+                        ]
+                      : [
+                          icon,
+                          if (showLabel) ...[const SizedBox(width: NdsSpacing.s100), Text(label, style: text)],
+                        ],
+                ),
               ),
             ),
           ),
