@@ -9,7 +9,7 @@ jobs:
   no-material:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Block Material and Cupertino imports outside the opt-in library
         run: |
           # lib/material.dart is the opt-in interop library and the only exception.
@@ -24,7 +24,7 @@ jobs:
   analyze-and-test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
@@ -42,10 +42,10 @@ jobs:
   tokens-in-sync:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version: 24
       - name: Regenerate tokens and icons from the latest NDS packages
         run: |
           mkdir -p /tmp/nds && cd /tmp/nds
@@ -60,7 +60,7 @@ jobs:
   docs-and-skill-in-sync:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Regenerate the docs registry and the skill's component pages
         run: python3 example/tool/gen_docs.py --check
       - name: Fail if the docs registry changed
