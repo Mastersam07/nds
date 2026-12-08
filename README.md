@@ -112,7 +112,7 @@ The docs site's theme editor (Customise, in the header) changes the brand, font,
 
 ## Agent skill
 
-`skills/nds-flutter/` is an [Agent Skill](https://docs.claude.com/en/docs/agents-and-tools/agent-skills/overview): `SKILL.md` holds the rules for writing NDS code, `guides/` covers installation, theming, forms, content, accessibility, Material interop and common mistakes, and `components/` has one page per component, generated from the docs site so its examples are the code that runs. Copy the folder into your agent's skills directory. `CLAUDE.md` holds working notes for anyone, or any agent, changing this repo.
+`skills/nds-flutter/` is an [Agent Skill](https://docs.claude.com/en/docs/agents-and-tools/agent-skills/overview): `SKILL.md` holds the rules for writing NDS code, `guides/` covers installation, theming, forms, content, accessibility, Material interop and common mistakes, and `components/` has one page per component, generated from the docs site so its examples are the code that runs. Copy the folder into your agent's skills directory.
 
 ## Docs site
 
