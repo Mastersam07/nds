@@ -12,3 +12,9 @@ linter:
     require_trailing_commas: false
     always_declare_return_types: true
     avoid_print: true
+
+plugins:
+  nds_lints:
+    path: tool/nds_lints
+    diagnostics:
+      prefer_dot_shorthands: true
