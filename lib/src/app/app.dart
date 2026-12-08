@@ -137,16 +137,15 @@ class NdsScrollBehavior extends ScrollBehavior {
   }
 
   @override
-  Widget buildScrollbar(BuildContext context, Widget child, ScrollableDetails details) {
-    return switch (getPlatform(context)) {
-      .linux || .macOS || .windows => RawScrollbar(
-        controller: details.controller,
-        thumbColor: NdsTheme.of(context).colors.textMuted,
-        radius: const .circular(NdsRadius.r050),
-        thickness: NdsSpacing.s075,
-        child: child,
-      ),
-      .android || .fuchsia || .iOS => child,
-    };
-  }
+  Widget buildScrollbar(BuildContext context, Widget child, ScrollableDetails details) =>
+      switch (getPlatform(context)) {
+        .linux || .macOS || .windows => RawScrollbar(
+          controller: details.controller,
+          thumbColor: NdsTheme.of(context).colors.textMuted,
+          radius: const .circular(NdsRadius.r050),
+          thickness: NdsSpacing.s075,
+          child: child,
+        ),
+        .android || .fuchsia || .iOS => child,
+      };
 }

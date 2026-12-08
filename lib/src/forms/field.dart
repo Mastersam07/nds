@@ -162,10 +162,11 @@ class NdsFieldLayout extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final children = <Widget>[
-      if (label != null) NdsFieldLabel(label: label!, required: required, optional: optional, enabled: enabled),
+      if (label case final label?)
+        NdsFieldLabel(label: label, required: required, optional: optional, enabled: enabled),
       control,
-      if (hint != null) error == null ? NdsFieldHint(hint!) : ExcludeSemantics(child: NdsFieldHint(hint!)),
-      if (error != null) NdsFieldError(error!),
+      if (hint case final hint?) error == null ? NdsFieldHint(hint) : ExcludeSemantics(child: NdsFieldHint(hint)),
+      if (error case final error?) NdsFieldError(error),
     ];
     return Column(
       crossAxisAlignment: .stretch,
@@ -192,14 +193,12 @@ class _NdsHoverRegionState extends State<NdsHoverRegion> {
   bool _hovered = false;
 
   @override
-  Widget build(BuildContext context) {
-    return MouseRegion(
-      cursor: widget.cursor,
-      onEnter: (_) => setState(() => _hovered = true),
-      onExit: (_) => setState(() => _hovered = false),
-      child: widget.builder(context, _hovered),
-    );
-  }
+  Widget build(BuildContext context) => MouseRegion(
+    cursor: widget.cursor,
+    onEnter: (_) => setState(() => _hovered = true),
+    onExit: (_) => setState(() => _hovered = false),
+    child: widget.builder(context, _hovered),
+  );
 }
 
 /// Owns a [TextEditingController] and [FocusNode] when the caller does not.

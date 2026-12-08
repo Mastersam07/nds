@@ -37,22 +37,20 @@ class _RadioGroupExampleState extends State<RadioGroupExample> {
   String? _contact;
 
   @override
-  Widget build(BuildContext context) {
-    return ConstrainedBox(
-      constraints: const BoxConstraints(maxWidth: 480),
-      child: NdsRadioGroup<String>(
-        legend: 'How should we contact you?',
-        options: const [
-          NdsRadioOption(value: 'email', label: 'Email'),
-          NdsRadioOption(value: 'sms', label: 'Text message'),
-          NdsRadioOption(value: 'post', label: 'Post', enabled: false),
-        ],
-        value: _contact,
-        errorText: _contact == null ? 'Select how we should contact you' : null,
-        onChanged: (v) => setState(() => _contact = v),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => ConstrainedBox(
+    constraints: const BoxConstraints(maxWidth: 480),
+    child: NdsRadioGroup<String>(
+      legend: 'How should we contact you?',
+      options: const [
+        NdsRadioOption(value: 'email', label: 'Email'),
+        NdsRadioOption(value: 'sms', label: 'Text message'),
+        NdsRadioOption(value: 'post', label: 'Post', enabled: false),
+      ],
+      value: _contact,
+      errorText: _contact == null ? 'Select how we should contact you' : null,
+      onChanged: (v) => setState(() => _contact = v),
+    ),
+  );
 }
 ```
 
@@ -75,17 +73,15 @@ class _RadioInlineExampleState extends State<RadioInlineExample> {
   bool? _yes;
 
   @override
-  Widget build(BuildContext context) {
-    return NdsRadioGroup<bool>(
-      legend: 'Have you applied before?',
-      direction: .horizontal,
-      options: const [
-        NdsRadioOption(value: true, label: 'Yes'),
-        NdsRadioOption(value: false, label: 'No'),
-      ],
-      value: _yes,
-      onChanged: (v) => setState(() => _yes = v),
-    );
-  }
+  Widget build(BuildContext context) => NdsRadioGroup<bool>(
+    legend: 'Have you applied before?',
+    direction: .horizontal,
+    options: const [
+      NdsRadioOption(value: true, label: 'Yes'),
+      NdsRadioOption(value: false, label: 'No'),
+    ],
+    value: _yes,
+    onChanged: (v) => setState(() => _yes = v),
+  );
 }
 ```

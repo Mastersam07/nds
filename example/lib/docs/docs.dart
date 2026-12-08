@@ -124,9 +124,9 @@ class CodeBlock extends StatelessWidget {
         ),
       ),
     );
-    if (maxHeight != null) {
+    if (maxHeight case final maxHeight?) {
       content = ConstrainedBox(
-        constraints: BoxConstraints(maxHeight: maxHeight!),
+        constraints: BoxConstraints(maxHeight: maxHeight),
         child: content,
       );
     }
@@ -167,22 +167,20 @@ class _AssetCodeBlockState extends State<_AssetCodeBlock> {
   }
 
   @override
-  Widget build(BuildContext context) {
-    return FutureBuilder<String>(
-      future: _code,
-      builder: (context, snapshot) {
-        if (snapshot.hasError) {
-          return CodeBlock(
-            code: '// Missing source asset: ${widget.assetPath}\n// Add its folder to the example pubspec assets.',
-          );
-        }
-        if (!snapshot.hasData) {
-          return const SizedBox(height: 120, child: Center(child: NdsSpinner()));
-        }
-        return CodeBlock(code: snapshot.data!);
-      },
-    );
-  }
+  Widget build(BuildContext context) => FutureBuilder<String>(
+    future: _code,
+    builder: (context, snapshot) {
+      if (snapshot.hasError) {
+        return CodeBlock(
+          code: '// Missing source asset: ${widget.assetPath}\n// Add its folder to the example pubspec assets.',
+        );
+      }
+      if (!snapshot.hasData) {
+        return const SizedBox(height: 120, child: Center(child: NdsSpinner()));
+      }
+      return CodeBlock(code: snapshot.data!);
+    },
+  );
 }
 
 class _CopyButton extends StatefulWidget {
@@ -198,38 +196,32 @@ class _CopyButtonState extends State<_CopyButton> {
   bool _copied = false;
 
   @override
-  Widget build(BuildContext context) {
-    return NdsPressable(
-      semanticLabel: _copied ? 'Copied' : 'Copy code',
-      excludeChildSemantics: true,
-      onPressed: () async {
-        await Clipboard.setData(ClipboardData(text: widget.code));
-        if (!mounted) return;
-        setState(() => _copied = true);
-        Future<void>.delayed(const Duration(milliseconds: 1500), () {
-          if (mounted) setState(() => _copied = false);
-        });
-      },
-      builder: (context, s) => NdsFocusRing(
-        visible: s.focusVisible,
-        gapColor: CodeBlock.background,
-        child: Container(
-          width: 32,
-          height: 32,
-          decoration: BoxDecoration(
-            color: s.hovered ? const Color(0x1FFFFFFF) : null,
-            borderRadius: const .all(.circular(NdsRadius.r050)),
-          ),
-          alignment: .center,
-          child: NdsIcon(
-            _copied ? NdsIcons.check : NdsIcons.copy,
-            size: NdsIconSize.sm,
-            color: const Color(0xFFD4D4D8),
-          ),
+  Widget build(BuildContext context) => NdsPressable(
+    semanticLabel: _copied ? 'Copied' : 'Copy code',
+    excludeChildSemantics: true,
+    onPressed: () async {
+      await Clipboard.setData(ClipboardData(text: widget.code));
+      if (!mounted) return;
+      setState(() => _copied = true);
+      Future<void>.delayed(const Duration(milliseconds: 1500), () {
+        if (mounted) setState(() => _copied = false);
+      });
+    },
+    builder: (context, s) => NdsFocusRing(
+      visible: s.focusVisible,
+      gapColor: CodeBlock.background,
+      child: Container(
+        width: 32,
+        height: 32,
+        decoration: BoxDecoration(
+          color: s.hovered ? const Color(0x1FFFFFFF) : null,
+          borderRadius: const .all(.circular(NdsRadius.r050)),
         ),
+        alignment: .center,
+        child: NdsIcon(_copied ? NdsIcons.check : NdsIcons.copy, size: NdsIconSize.sm, color: const Color(0xFFD4D4D8)),
       ),
-    );
-  }
+    ),
+  );
 }
 
 /// Splits `backtick` spans out as inline code.
@@ -518,14 +510,12 @@ class DesignGuidanceLink extends StatelessWidget {
   final String url;
 
   @override
-  Widget build(BuildContext context) {
-    return Align(
-      alignment: .centerLeft,
-      child: NdsLink(
-        label: 'Read the guidance on design.gov.ng',
-        trailingIcon: NdsIcons.externalLink,
-        onPressed: () => launchUrl(.parse(url)),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => Align(
+    alignment: .centerLeft,
+    child: NdsLink(
+      label: 'Read the guidance on design.gov.ng',
+      trailingIcon: NdsIcons.externalLink,
+      onPressed: () => launchUrl(.parse(url)),
+    ),
+  );
 }

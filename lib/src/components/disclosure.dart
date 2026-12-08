@@ -147,15 +147,13 @@ class NdsAccordionGroup extends StatelessWidget {
   final List<Widget> children;
 
   @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: .stretch,
-      mainAxisSize: .min,
-      children: [
-        for (var i = 0; i < children.length; i++) ...[if (i > 0) const SizedBox(height: NdsSpacing.s100), children[i]],
-      ],
-    );
-  }
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: .stretch,
+    mainAxisSize: .min,
+    children: [
+      for (var i = 0; i < children.length; i++) ...[if (i > 0) const SizedBox(height: NdsSpacing.s100), children[i]],
+    ],
+  );
 }
 
 class NdsTab {

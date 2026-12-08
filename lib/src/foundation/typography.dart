@@ -159,49 +159,44 @@ class NdsTypography {
     utilityOverline,
   ];
 
-  static NdsTypography _fromList(List<TextStyle> s) {
-    return NdsTypography(
-      displayLarge: s[0],
-      displayMedium: s[1],
-      displaySmall: s[2],
-      headlineLarge: s[3],
-      headlineMedium: s[4],
-      headlineSmall: s[5],
-      titleLarge: s[6],
-      titleLargeRegular: s[7],
-      titleMedium: s[8],
-      titleMediumRegular: s[9],
-      titleSmall: s[10],
-      titleSmallRegular: s[11],
-      bodyLarge: s[12],
-      bodyLargeEmphasized: s[13],
-      bodyMedium: s[14],
-      bodyMediumEmphasized: s[15],
-      bodySmall: s[16],
-      bodySmallEmphasized: s[17],
-      labelLarge: s[18],
-      labelLargeRegular: s[19],
-      labelLargeEmphasized: s[20],
-      labelMedium: s[21],
-      labelMediumRegular: s[22],
-      labelMediumEmphasized: s[23],
-      labelSmall: s[24],
-      labelSmallRegular: s[25],
-      labelSmallEmphasized: s[26],
-      utilityCaption: s[27],
-      utilityOverline: s[28],
-    );
-  }
+  static NdsTypography _fromList(List<TextStyle> s) => NdsTypography(
+    displayLarge: s[0],
+    displayMedium: s[1],
+    displaySmall: s[2],
+    headlineLarge: s[3],
+    headlineMedium: s[4],
+    headlineSmall: s[5],
+    titleLarge: s[6],
+    titleLargeRegular: s[7],
+    titleMedium: s[8],
+    titleMediumRegular: s[9],
+    titleSmall: s[10],
+    titleSmallRegular: s[11],
+    bodyLarge: s[12],
+    bodyLargeEmphasized: s[13],
+    bodyMedium: s[14],
+    bodyMediumEmphasized: s[15],
+    bodySmall: s[16],
+    bodySmallEmphasized: s[17],
+    labelLarge: s[18],
+    labelLargeRegular: s[19],
+    labelLargeEmphasized: s[20],
+    labelMedium: s[21],
+    labelMediumRegular: s[22],
+    labelMediumEmphasized: s[23],
+    labelSmall: s[24],
+    labelSmallRegular: s[25],
+    labelSmallEmphasized: s[26],
+    utilityCaption: s[27],
+    utilityOverline: s[28],
+  );
 
-  NdsTypography apply({String? fontFamily, List<String>? fontFamilyFallback}) {
-    return _fromList([
-      for (final style in _all) style.copyWith(fontFamily: fontFamily, fontFamilyFallback: fontFamilyFallback),
-    ]);
-  }
+  NdsTypography apply({String? fontFamily, List<String>? fontFamilyFallback}) => _fromList([
+    for (final style in _all) style.copyWith(fontFamily: fontFamily, fontFamilyFallback: fontFamilyFallback),
+  ]);
 
-  NdsTypography map(TextStyle Function(TextStyle style) transform) {
-    return _fromList([for (final style in _all) transform(style)]);
-  }
+  NdsTypography map(TextStyle Function(TextStyle style) transform) =>
+      _fromList([for (final style in _all) transform(style)]);
 
   static NdsTypography lerp(NdsTypography a, NdsTypography b, double t) {
     final xs = a._all;

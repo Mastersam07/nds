@@ -36,20 +36,18 @@ class ButtonVariantsExample extends StatelessWidget {
   const ButtonVariantsExample({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return Wrap(
-      spacing: NdsSpacing.s200,
-      runSpacing: NdsSpacing.s200,
-      alignment: .center,
-      children: [
-        NdsButton(label: 'Continue', onPressed: () {}),
-        NdsButton(label: 'Learn more', variant: .secondary, onPressed: () {}),
-        NdsButton(label: 'Save draft', variant: .tertiary, onPressed: () {}),
-        NdsButton(label: 'Cancel', variant: .outline, onPressed: () {}),
-        NdsButton(label: 'Report to ReportGov', variant: .special, onPressed: () {}),
-      ],
-    );
-  }
+  Widget build(BuildContext context) => Wrap(
+    spacing: NdsSpacing.s200,
+    runSpacing: NdsSpacing.s200,
+    alignment: .center,
+    children: [
+      NdsButton(label: 'Continue', onPressed: () {}),
+      NdsButton(label: 'Learn more', variant: .secondary, onPressed: () {}),
+      NdsButton(label: 'Save draft', variant: .tertiary, onPressed: () {}),
+      NdsButton(label: 'Cancel', variant: .outline, onPressed: () {}),
+      NdsButton(label: 'Report to ReportGov', variant: .special, onPressed: () {}),
+    ],
+  );
 }
 ```
 
@@ -65,17 +63,15 @@ class ButtonSizesExample extends StatelessWidget {
   const ButtonSizesExample({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return Wrap(
-      spacing: NdsSpacing.s200,
-      runSpacing: NdsSpacing.s200,
-      crossAxisAlignment: .center,
-      children: [
-        NdsButton(label: 'Small', size: .sm, onPressed: () {}),
-        NdsButton(label: 'Medium', onPressed: () {}),
-      ],
-    );
-  }
+  Widget build(BuildContext context) => Wrap(
+    spacing: NdsSpacing.s200,
+    runSpacing: NdsSpacing.s200,
+    crossAxisAlignment: .center,
+    children: [
+      NdsButton(label: 'Small', size: .sm, onPressed: () {}),
+      NdsButton(label: 'Medium', onPressed: () {}),
+    ],
+  );
 }
 ```
 
@@ -91,18 +87,16 @@ class ButtonIconsExample extends StatelessWidget {
   const ButtonIconsExample({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return Wrap(
-      spacing: NdsSpacing.s200,
-      runSpacing: NdsSpacing.s200,
-      crossAxisAlignment: .center,
-      children: [
-        NdsButton(label: 'Continue', trailingIcon: NdsIcons.arrowRight, onPressed: () {}),
-        NdsButton(label: 'Download form', leadingIcon: NdsIcons.download, variant: .tertiary, onPressed: () {}),
-        NdsButton.icon(icon: NdsIcons.arrowRight, semanticLabel: 'Continue', onPressed: () {}),
-      ],
-    );
-  }
+  Widget build(BuildContext context) => Wrap(
+    spacing: NdsSpacing.s200,
+    runSpacing: NdsSpacing.s200,
+    crossAxisAlignment: .center,
+    children: [
+      NdsButton(label: 'Continue', trailingIcon: NdsIcons.arrowRight, onPressed: () {}),
+      NdsButton(label: 'Download form', leadingIcon: NdsIcons.download, variant: .tertiary, onPressed: () {}),
+      NdsButton.icon(icon: NdsIcons.arrowRight, semanticLabel: 'Continue', onPressed: () {}),
+    ],
+  );
 }
 ```
 
@@ -118,18 +112,16 @@ class ButtonFullWidthExample extends StatelessWidget {
   const ButtonFullWidthExample({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return ConstrainedBox(
-      constraints: const BoxConstraints(maxWidth: 375),
-      child: Column(
-        mainAxisSize: .min,
-        children: [
-          NdsButton(label: 'Submit application', fullWidth: true, onPressed: () {}),
-          const SizedBox(height: NdsSpacing.s200),
-          const NdsButton(label: 'Unavailable', fullWidth: true, onPressed: null),
-        ],
-      ),
-    );
-  }
+  Widget build(BuildContext context) => ConstrainedBox(
+    constraints: const BoxConstraints(maxWidth: 375),
+    child: Column(
+      mainAxisSize: .min,
+      children: [
+        NdsButton(label: 'Submit application', fullWidth: true, onPressed: () {}),
+        const SizedBox(height: NdsSpacing.s200),
+        const NdsButton(label: 'Unavailable', fullWidth: true, onPressed: null),
+      ],
+    ),
+  );
 }
 ```

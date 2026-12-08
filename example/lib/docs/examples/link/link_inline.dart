@@ -20,18 +20,16 @@ class _LinkInlineExampleState extends State<LinkInlineExample> {
   }
 
   @override
-  Widget build(BuildContext context) {
-    return ConstrainedBox(
-      constraints: const BoxConstraints(maxWidth: 480),
-      child: Text.rich(
-        TextSpan(
-          children: [
-            const TextSpan(text: 'Before you apply, read the '),
-            ndsLinkSpan(context, text: 'eligibility rules', recognizer: _recognizer),
-            const TextSpan(text: ' so you have the right documents ready.'),
-          ],
-        ),
+  Widget build(BuildContext context) => ConstrainedBox(
+    constraints: const BoxConstraints(maxWidth: 480),
+    child: Text.rich(
+      TextSpan(
+        children: [
+          const TextSpan(text: 'Before you apply, read the '),
+          ndsLinkSpan(context, text: 'eligibility rules', recognizer: _recognizer),
+          const TextSpan(text: ' so you have the right documents ready.'),
+        ],
       ),
-    );
-  }
+    ),
+  );
 }

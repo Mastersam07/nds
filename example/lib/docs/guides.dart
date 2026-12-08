@@ -162,12 +162,10 @@ class DocProse extends StatelessWidget {
   final List<Widget> children;
 
   @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: .stretch,
-      children: [
-        for (var i = 0; i < children.length; i++) ...[if (i > 0) const SizedBox(height: 40), children[i]],
-      ],
-    );
-  }
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: .stretch,
+    children: [
+      for (var i = 0; i < children.length; i++) ...[if (i > 0) const SizedBox(height: 40), children[i]],
+    ],
+  );
 }

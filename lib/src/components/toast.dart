@@ -96,8 +96,8 @@ class NdsToast extends StatelessWidget {
                   crossAxisAlignment: .start,
                   mainAxisSize: .min,
                   children: [
-                    if (title != null) ...[
-                      Text(title!, style: t.labelMedium.copyWith(color: c.textPrimary)),
+                    if (title case final title?) ...[
+                      Text(title, style: t.labelMedium.copyWith(color: c.textPrimary)),
                       const SizedBox(height: NdsSpacing.s050),
                     ],
                     Text(message, style: t.bodySmall.copyWith(color: c.textSecondary)),

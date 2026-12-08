@@ -5,15 +5,13 @@ class ButtonSizesExample extends StatelessWidget {
   const ButtonSizesExample({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return Wrap(
-      spacing: NdsSpacing.s200,
-      runSpacing: NdsSpacing.s200,
-      crossAxisAlignment: .center,
-      children: [
-        NdsButton(label: 'Small', size: .sm, onPressed: () {}),
-        NdsButton(label: 'Medium', onPressed: () {}),
-      ],
-    );
-  }
+  Widget build(BuildContext context) => Wrap(
+    spacing: NdsSpacing.s200,
+    runSpacing: NdsSpacing.s200,
+    crossAxisAlignment: .center,
+    children: [
+      NdsButton(label: 'Small', size: .sm, onPressed: () {}),
+      NdsButton(label: 'Medium', onPressed: () {}),
+    ],
+  );
 }

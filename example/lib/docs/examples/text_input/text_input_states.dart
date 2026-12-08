@@ -5,25 +5,23 @@ class TextInputStatesExample extends StatelessWidget {
   const TextInputStatesExample({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return ConstrainedBox(
-      constraints: BoxConstraints(maxWidth: 400),
-      child: Column(
-        mainAxisSize: .min,
-        crossAxisAlignment: .stretch,
-        children: [
-          NdsTextInput(
-            label: 'National Identification Number (NIN)',
-            initialValue: '1234',
-            type: .number,
-            errorText: 'Enter your NIN as 11 digits',
-          ),
-          SizedBox(height: NdsSpacing.s300),
-          NdsTextInput(label: 'Reference number', initialValue: 'NDS-2026-0042', enabled: false),
-          SizedBox(height: NdsSpacing.s300),
-          NdsTextInput(label: 'Postcode', width: 120, hint: 'For example, 100001'),
-        ],
-      ),
-    );
-  }
+  Widget build(BuildContext context) => ConstrainedBox(
+    constraints: BoxConstraints(maxWidth: 400),
+    child: Column(
+      mainAxisSize: .min,
+      crossAxisAlignment: .stretch,
+      children: [
+        NdsTextInput(
+          label: 'National Identification Number (NIN)',
+          initialValue: '1234',
+          type: .number,
+          errorText: 'Enter your NIN as 11 digits',
+        ),
+        SizedBox(height: NdsSpacing.s300),
+        NdsTextInput(label: 'Reference number', initialValue: 'NDS-2026-0042', enabled: false),
+        SizedBox(height: NdsSpacing.s300),
+        NdsTextInput(label: 'Postcode', width: 120, hint: 'For example, 100001'),
+      ],
+    ),
+  );
 }

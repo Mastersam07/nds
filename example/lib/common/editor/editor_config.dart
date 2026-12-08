@@ -80,16 +80,14 @@ class EditorConfig {
     double? textScale,
     NdsDevice? Function()? device,
     bool? reduceMotion,
-  }) {
-    return EditorConfig(
-      brand: brand ?? this.brand,
-      customSeed: customSeed ?? this.customSeed,
-      font: font ?? this.font,
-      textScale: textScale ?? this.textScale,
-      device: device != null ? device() : this.device,
-      reduceMotion: reduceMotion ?? this.reduceMotion,
-    );
-  }
+  }) => EditorConfig(
+    brand: brand ?? this.brand,
+    customSeed: customSeed ?? this.customSeed,
+    font: font ?? this.font,
+    textScale: textScale ?? this.textScale,
+    device: device != null ? device() : this.device,
+    reduceMotion: reduceMotion ?? this.reduceMotion,
+  );
 
   /// The Dart that reproduces this theme in an app.
   String toDart() {
@@ -106,7 +104,7 @@ class EditorConfig {
     ];
     final theme = lines.isEmpty ? 'NdsThemeData()' : 'NdsThemeData(\n${lines.join('\n')}\n)';
     final app = StringBuffer('final theme = $theme;\n\nNdsApp(\n  theme: theme,\n');
-    if (device != null) app.write('  device: NdsDevice.${device!.name},\n');
+    if (device case final device?) app.write('  device: NdsDevice.${device.name},\n');
     app.write('  home: const HomePage(),\n);');
     return app.toString();
   }

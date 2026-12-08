@@ -12,20 +12,18 @@ class _RadioGroupExampleState extends State<RadioGroupExample> {
   String? _contact;
 
   @override
-  Widget build(BuildContext context) {
-    return ConstrainedBox(
-      constraints: const BoxConstraints(maxWidth: 480),
-      child: NdsRadioGroup<String>(
-        legend: 'How should we contact you?',
-        options: const [
-          NdsRadioOption(value: 'email', label: 'Email'),
-          NdsRadioOption(value: 'sms', label: 'Text message'),
-          NdsRadioOption(value: 'post', label: 'Post', enabled: false),
-        ],
-        value: _contact,
-        errorText: _contact == null ? 'Select how we should contact you' : null,
-        onChanged: (v) => setState(() => _contact = v),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => ConstrainedBox(
+    constraints: const BoxConstraints(maxWidth: 480),
+    child: NdsRadioGroup<String>(
+      legend: 'How should we contact you?',
+      options: const [
+        NdsRadioOption(value: 'email', label: 'Email'),
+        NdsRadioOption(value: 'sms', label: 'Text message'),
+        NdsRadioOption(value: 'post', label: 'Post', enabled: false),
+      ],
+      value: _contact,
+      errorText: _contact == null ? 'Select how we should contact you' : null,
+      onChanged: (v) => setState(() => _contact = v),
+    ),
+  );
 }

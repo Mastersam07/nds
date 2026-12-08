@@ -6,6 +6,10 @@ analyzer:
     - build/**
     - web/**
 
+linter:
+  rules:
+    prefer_expression_function_bodies: true
+
 plugins:
   nds_lints:
     path: ../tool/nds_lints

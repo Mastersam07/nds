@@ -588,9 +588,9 @@ class _SubMenu extends StatelessWidget {
                                   .font(t.bodyMedium.copyWith(fontWeight: .w600))
                                   .copyWith(color: c.textPrimary),
                             ),
-                            if (link.description != null) ...[
+                            if (link.description case final description?) ...[
                               const SizedBox(height: NdsSpacing.s050),
-                              Text(link.description!, style: t.bodySmall.copyWith(color: c.textSecondary)),
+                              Text(description, style: t.bodySmall.copyWith(color: c.textSecondary)),
                             ],
                           ],
                         )
@@ -654,11 +654,11 @@ class _MobileRow extends StatelessWidget {
             style: TextStyle(color: fg),
             child: Row(
               children: [
-                if (leading != null) ...[leading!, const SizedBox(width: NdsSpacing.s100)],
+                if (leading case final leading?) ...[leading, const SizedBox(width: NdsSpacing.s100)],
                 Expanded(
                   child: Text(label, style: theme.typography.labelLarge.copyWith(color: fg)),
                 ),
-                if (trailing != null) ...[const SizedBox(width: NdsSpacing.s150), trailing!],
+                if (trailing case final trailing?) ...[const SizedBox(width: NdsSpacing.s150), trailing],
               ],
             ),
           ),

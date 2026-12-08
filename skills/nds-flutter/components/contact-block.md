@@ -31,26 +31,24 @@ class ContactBlockFullExample extends StatelessWidget {
   const ContactBlockFullExample({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return NdsContactBlock(
-      items: [
-        NdsContactItem.email('info@example.gov.ng', onPressed: () {}),
-        NdsContactItem.phone([
-          NdsContactLink(label: '0800 000 0000', onPressed: () {}),
-          NdsContactLink(label: '0800 000 0001', onPressed: () {}),
-        ]),
-        NdsContactItem.address(const [
-          NdsContactEntry(
-            region: 'Federal Capital Territory',
-            text: 'Federal Secretariat, Phase 1\nShehu Shagari Way, Abuja',
-          ),
-          NdsContactEntry(region: 'Lagos', text: 'Alausa Secretariat, Block 5\nIkeja'),
-          NdsContactEntry(region: 'Kano', text: 'Audu Bako Secretariat\nKano'),
-        ], label: 'Offices'),
-        NdsContactItem.hours('Monday to Friday, 8am to 4pm\nClosed on public holidays'),
-      ],
-    );
-  }
+  Widget build(BuildContext context) => NdsContactBlock(
+    items: [
+      NdsContactItem.email('info@example.gov.ng', onPressed: () {}),
+      NdsContactItem.phone([
+        NdsContactLink(label: '0800 000 0000', onPressed: () {}),
+        NdsContactLink(label: '0800 000 0001', onPressed: () {}),
+      ]),
+      NdsContactItem.address(const [
+        NdsContactEntry(
+          region: 'Federal Capital Territory',
+          text: 'Federal Secretariat, Phase 1\nShehu Shagari Way, Abuja',
+        ),
+        NdsContactEntry(region: 'Lagos', text: 'Alausa Secretariat, Block 5\nIkeja'),
+        NdsContactEntry(region: 'Kano', text: 'Audu Bako Secretariat\nKano'),
+      ], label: 'Offices'),
+      NdsContactItem.hours('Monday to Friday, 8am to 4pm\nClosed on public holidays'),
+    ],
+  );
 }
 ```
 
@@ -66,17 +64,15 @@ class ContactBlockCompactExample extends StatelessWidget {
   const ContactBlockCompactExample({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return NdsContactBlock(
-      type: .compact,
-      items: [
-        NdsContactItem.email('info@example.gov.ng', onPressed: () {}),
-        NdsContactItem.phone([NdsContactLink(label: '0800 000 0000', onPressed: () {})]),
-        NdsContactItem.address(const [
-          NdsContactEntry(region: 'Federal Capital Territory', text: 'Federal Secretariat, Phase 1, Abuja'),
-        ]),
-      ],
-    );
-  }
+  Widget build(BuildContext context) => NdsContactBlock(
+    type: .compact,
+    items: [
+      NdsContactItem.email('info@example.gov.ng', onPressed: () {}),
+      NdsContactItem.phone([NdsContactLink(label: '0800 000 0000', onPressed: () {})]),
+      NdsContactItem.address(const [
+        NdsContactEntry(region: 'Federal Capital Territory', text: 'Federal Secretariat, Phase 1, Abuja'),
+      ]),
+    ],
+  );
 }
 ```

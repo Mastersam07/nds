@@ -61,17 +61,15 @@ class StepperVerticalExample extends StatelessWidget {
   const StepperVerticalExample({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return const NdsStepper(
-      layout: .vertical,
-      semanticLabel: 'How it works',
-      steps: [
-        NdsStep(label: 'Apply online', description: 'Fill in the form and pay the fee.'),
-        NdsStep(label: 'Book an appointment', description: 'Choose an office and a time.'),
-        NdsStep(label: 'Capture', description: 'We take your photo and fingerprints.'),
-        NdsStep(label: 'Collect', description: 'Pick up your passport when we text you.'),
-      ],
-    );
-  }
+  Widget build(BuildContext context) => const NdsStepper(
+    layout: .vertical,
+    semanticLabel: 'How it works',
+    steps: [
+      NdsStep(label: 'Apply online', description: 'Fill in the form and pay the fee.'),
+      NdsStep(label: 'Book an appointment', description: 'Choose an office and a time.'),
+      NdsStep(label: 'Capture', description: 'We take your photo and fingerprints.'),
+      NdsStep(label: 'Collect', description: 'Pick up your passport when we text you.'),
+    ],
+  );
 }
 ```

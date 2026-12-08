@@ -41,8 +41,8 @@ class _ErrorSummaryFormExampleState extends State<ErrorSummaryFormExample> {
   @override
   Widget build(BuildContext context) {
     final errors = [
-      if (_nameError != null) NdsErrorItem(text: _nameError!, onTap: _nameFocus.requestFocus),
-      if (_phoneError != null) NdsErrorItem(text: _phoneError!, onTap: _phoneFocus.requestFocus),
+      if (_nameError case final nameError?) NdsErrorItem(text: nameError, onTap: _nameFocus.requestFocus),
+      if (_phoneError case final phoneError?) NdsErrorItem(text: phoneError, onTap: _phoneFocus.requestFocus),
     ];
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: 480),

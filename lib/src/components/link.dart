@@ -87,9 +87,9 @@ class NdsLink extends StatelessWidget {
               mainAxisSize: .min,
               children: [
                 Flexible(child: Text(label, style: style)),
-                if (trailingIcon != null) ...[
+                if (trailingIcon case final trailingIcon?) ...[
                   const SizedBox(width: NdsSpacing.s050),
-                  NdsIcon(trailingIcon!, size: NdsIconSize.sm, color: fg),
+                  NdsIcon(trailingIcon, size: NdsIconSize.sm, color: fg),
                 ],
               ],
             ),

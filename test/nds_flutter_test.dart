@@ -2,13 +2,11 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nds_flutter/nds_flutter.dart';
 
-Widget host(Widget child) {
-  return NdsApp(
-    home: SingleChildScrollView(
-      child: Padding(padding: const .all(16), child: child),
-    ),
-  );
-}
+Widget host(Widget child) => NdsApp(
+  home: SingleChildScrollView(
+    child: Padding(padding: const .all(16), child: child),
+  ),
+);
 
 void main() {
   group('tokens', () {

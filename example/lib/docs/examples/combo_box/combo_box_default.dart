@@ -35,16 +35,14 @@ class _ComboBoxDefaultExampleState extends State<ComboBoxDefaultExample> {
   ];
 
   @override
-  Widget build(BuildContext context) {
-    return ConstrainedBox(
-      constraints: const BoxConstraints(maxWidth: 400),
-      child: NdsComboBox<String>(
-        label: 'Local government area',
-        hint: 'Start typing, then choose from the list.',
-        options: [for (final l in _lgas) NdsOption(value: l, label: l)],
-        value: _lga,
-        onChanged: (v) => setState(() => _lga = v),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => ConstrainedBox(
+    constraints: const BoxConstraints(maxWidth: 400),
+    child: NdsComboBox<String>(
+      label: 'Local government area',
+      hint: 'Start typing, then choose from the list.',
+      options: [for (final l in _lgas) NdsOption(value: l, label: l)],
+      value: _lga,
+      onChanged: (v) => setState(() => _lga = v),
+    ),
+  );
 }

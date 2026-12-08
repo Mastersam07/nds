@@ -171,13 +171,13 @@ class _LanguageMenu extends StatelessWidget {
             crossAxisAlignment: .stretch,
             mainAxisSize: .min,
             children: [
-              if (header != null)
+              if (header case final header?)
                 Container(
                   height: NdsSpacing.s500,
                   color: c.surfaceMuted,
                   padding: const .symmetric(horizontal: NdsSpacing.s150),
                   alignment: .centerStart,
-                  child: Text(header!, style: t.bodyMedium.copyWith(color: c.textPrimary)),
+                  child: Text(header, style: t.bodyMedium.copyWith(color: c.textPrimary)),
                 ),
               for (var i = 0; i < languages.length; i++)
                 NdsPressable(

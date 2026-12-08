@@ -26,29 +26,27 @@ class DocsApp extends StatelessWidget {
   final EditorController editor;
 
   @override
-  Widget build(BuildContext context) {
-    return EditorScope(
-      controller: editor,
-      child: ListenableBuilder(
-        listenable: editor,
-        builder: (context, _) {
-          final config = editor.config;
-          return NdsApp(
-            title: 'Nigerian Design System for Flutter',
-            debugShowCheckedModeBanner: false,
-            theme: editor.theme,
-            device: config.device,
-            onGenerateRoute: docsRoute,
-            builder: (context, child) => MediaQuery(
-              data: MediaQuery.of(context).copyWith(
-                textScaler: .linear(config.textScale),
-                disableAnimations: config.reduceMotion || MediaQuery.of(context).disableAnimations,
-              ),
-              child: child!,
+  Widget build(BuildContext context) => EditorScope(
+    controller: editor,
+    child: ListenableBuilder(
+      listenable: editor,
+      builder: (context, _) {
+        final config = editor.config;
+        return NdsApp(
+          title: 'Nigerian Design System for Flutter',
+          debugShowCheckedModeBanner: false,
+          theme: editor.theme,
+          device: config.device,
+          onGenerateRoute: docsRoute,
+          builder: (context, child) => MediaQuery(
+            data: MediaQuery.of(context).copyWith(
+              textScaler: .linear(config.textScale),
+              disableAnimations: config.reduceMotion || MediaQuery.of(context).disableAnimations,
             ),
-          );
-        },
-      ),
-    );
-  }
+            child: child!,
+          ),
+        );
+      },
+    ),
+  );
 }

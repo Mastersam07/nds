@@ -28,20 +28,18 @@ class BadgeVariantsExample extends StatelessWidget {
   const BadgeVariantsExample({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return const Wrap(
-      spacing: NdsSpacing.s100,
-      runSpacing: NdsSpacing.s100,
-      alignment: .center,
-      children: [
-        NdsBadge(label: 'Draft'),
-        NdsBadge(label: 'In review', variant: .info),
-        NdsBadge(label: 'Approved', variant: .success),
-        NdsBadge(label: 'Action needed', variant: .warning),
-        NdsBadge(label: 'Rejected', variant: .error),
-      ],
-    );
-  }
+  Widget build(BuildContext context) => const Wrap(
+    spacing: NdsSpacing.s100,
+    runSpacing: NdsSpacing.s100,
+    alignment: .center,
+    children: [
+      NdsBadge(label: 'Draft'),
+      NdsBadge(label: 'In review', variant: .info),
+      NdsBadge(label: 'Approved', variant: .success),
+      NdsBadge(label: 'Action needed', variant: .warning),
+      NdsBadge(label: 'Rejected', variant: .error),
+    ],
+  );
 }
 ```
 
@@ -64,23 +62,21 @@ class _BadgeTypesExampleState extends State<BadgeTypesExample> {
   final Set<String> _filters = {'Lagos', 'Abuja'};
 
   @override
-  Widget build(BuildContext context) {
-    return Wrap(
-      spacing: NdsSpacing.s100,
-      runSpacing: NdsSpacing.s100,
-      crossAxisAlignment: .center,
-      alignment: .center,
-      children: [
-        NdsBadge(label: 'Verified', variant: .success, icon: NdsIcons.success),
-        const NdsBadge.numeric(count: 12, countLabel: 'unread messages', variant: .info),
-        for (final f in _filters)
-          NdsBadge.dismissible(
-            label: f,
-            removeLabel: 'Remove $f filter',
-            onRemove: () => setState(() => _filters.remove(f)),
-          ),
-      ],
-    );
-  }
+  Widget build(BuildContext context) => Wrap(
+    spacing: NdsSpacing.s100,
+    runSpacing: NdsSpacing.s100,
+    crossAxisAlignment: .center,
+    alignment: .center,
+    children: [
+      NdsBadge(label: 'Verified', variant: .success, icon: NdsIcons.success),
+      const NdsBadge.numeric(count: 12, countLabel: 'unread messages', variant: .info),
+      for (final f in _filters)
+        NdsBadge.dismissible(
+          label: f,
+          removeLabel: 'Remove $f filter',
+          onRemove: () => setState(() => _filters.remove(f)),
+        ),
+    ],
+  );
 }
 ```

@@ -63,15 +63,13 @@ class NdsThemeData {
     String? fontFamily,
     List<String>? fontFamilyFallback,
     TextStyle Function(TextStyle style)? fontBuilder,
-  }) {
-    return NdsThemeData(
-      colors: colors ?? this.colors,
-      device: device ?? this.device,
-      fontFamily: fontFamily ?? this.fontFamily,
-      fontFamilyFallback: fontFamilyFallback ?? this.fontFamilyFallback,
-      fontBuilder: fontBuilder ?? this.fontBuilder,
-    );
-  }
+  }) => NdsThemeData(
+    colors: colors ?? this.colors,
+    device: device ?? this.device,
+    fontFamily: fontFamily ?? this.fontFamily,
+    fontFamilyFallback: fontFamilyFallback ?? this.fontFamilyFallback,
+    fontBuilder: fontBuilder ?? this.fontBuilder,
+  );
 
   TextStyle get baseTextStyle => font(typography.bodyMedium).copyWith(
     color: colors.textPrimary,
@@ -98,9 +96,8 @@ class NdsTheme extends StatelessWidget {
     return scope!.data;
   }
 
-  static NdsThemeData? maybeOf(BuildContext context) {
-    return context.dependOnInheritedWidgetOfExactType<_NdsThemeScope>()?.data;
-  }
+  static NdsThemeData? maybeOf(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<_NdsThemeScope>()?.data;
 
   @override
   Widget build(BuildContext context) {

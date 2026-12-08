@@ -53,12 +53,10 @@ class NdsBreadcrumb extends StatefulWidget {
 class _NdsBreadcrumbState extends State<NdsBreadcrumb> {
   bool _expanded = false;
 
-  Widget _caret(Color color, double size, double turns) {
-    return RotatedBox(
-      quarterTurns: (turns * 4).round(),
-      child: NdsIcon(NdsIcons.caret, size: size, color: color),
-    );
-  }
+  Widget _caret(Color color, double size, double turns) => RotatedBox(
+    quarterTurns: (turns * 4).round(),
+    child: NdsIcon(NdsIcons.caret, size: size, color: color),
+  );
 
   Widget _link(NdsThemeData theme, NdsCrumb crumb, TextStyle style) {
     final c = theme.colors;
@@ -563,9 +561,9 @@ class NdsStepper extends StatelessWidget {
                         crossAxisAlignment: .start,
                         children: [
                           Text(steps[i].label, style: _labelStyle(theme, i, big: true)),
-                          if (steps[i].description != null) ...[
+                          if (steps[i].description case final description?) ...[
                             const SizedBox(height: NdsSpacing.s100),
-                            Text(steps[i].description!, style: t.bodyMedium.copyWith(color: c.textSecondary)),
+                            Text(description, style: t.bodyMedium.copyWith(color: c.textSecondary)),
                           ],
                         ],
                       ),
@@ -608,9 +606,9 @@ class NdsStepper extends StatelessWidget {
                           crossAxisAlignment: .start,
                           children: [
                             Text(steps[i].label, style: _labelStyle(theme, i, big: true)),
-                            if (steps[i].description != null) ...[
+                            if (steps[i].description case final description?) ...[
                               const SizedBox(height: NdsSpacing.s100),
-                              Text(steps[i].description!, style: t.bodyMedium.copyWith(color: c.textSecondary)),
+                              Text(description, style: t.bodyMedium.copyWith(color: c.textSecondary)),
                             ],
                           ],
                         ),

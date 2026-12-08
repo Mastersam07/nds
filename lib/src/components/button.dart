@@ -131,16 +131,16 @@ class NdsButton extends StatelessWidget {
             mainAxisSize: fullWidth ? .max : .min,
             mainAxisAlignment: .center,
             children: [
-              if (leadingIcon != null) ...[
-                NdsIcon(leadingIcon!, size: NdsIconSize.sm, color: colors.text),
+              if (leadingIcon case final leadingIcon?) ...[
+                NdsIcon(leadingIcon, size: NdsIconSize.sm, color: colors.text),
                 const SizedBox(width: NdsSpacing.s100),
               ],
               Flexible(
                 child: Text(label!, style: textStyle, textAlign: .center),
               ),
-              if (trailingIcon != null) ...[
+              if (trailingIcon case final trailingIcon?) ...[
                 const SizedBox(width: NdsSpacing.s100),
-                NdsIcon(trailingIcon!, size: NdsIconSize.sm, color: colors.text),
+                NdsIcon(trailingIcon, size: NdsIconSize.sm, color: colors.text),
               ],
             ],
           );

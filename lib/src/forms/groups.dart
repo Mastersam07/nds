@@ -34,7 +34,7 @@ class NdsInputGroup extends StatelessWidget {
         mainAxisSize: .min,
         children: [
           Text(legend, style: theme.typography.titleSmall.copyWith(color: theme.colors.textPrimary)),
-          if (hint != null) ...[const SizedBox(height: NdsSpacing.s100), NdsFieldHint(hint!)],
+          if (hint case final hint?) ...[const SizedBox(height: NdsSpacing.s100), NdsFieldHint(hint)],
           const SizedBox(height: NdsSpacing.s200),
           if (direction == .vertical)
             for (var i = 0; i < fields.length; i++) ...[if (i > 0) const SizedBox(height: NdsSpacing.s300), fields[i]]
@@ -132,22 +132,20 @@ class _NdsDateInputState extends State<NdsDateInput> {
     widget.onChanged?.call(NdsDateParts(day: _day.text, month: _month.text, year: _year.text));
   }
 
-  Widget _part(String label, TextEditingController controller, double width, int length) {
-    return SizedBox(
-      width: width,
-      child: NdsTextInput(
-        label: label,
-        controller: controller,
-        type: .number,
-        maxLength: length,
-        enabled: widget.enabled,
-        hasError: widget.errorText != null,
-        textInputAction: .next,
-        autofillHints: const [],
-        onChanged: (_) => _emit(),
-      ),
-    );
-  }
+  Widget _part(String label, TextEditingController controller, double width, int length) => SizedBox(
+    width: width,
+    child: NdsTextInput(
+      label: label,
+      controller: controller,
+      type: .number,
+      maxLength: length,
+      enabled: widget.enabled,
+      hasError: widget.errorText != null,
+      textInputAction: .next,
+      autofillHints: const [],
+      onChanged: (_) => _emit(),
+    ),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -176,8 +174,11 @@ class _NdsDateInputState extends State<NdsDateInput> {
               ],
             ),
           ),
-          if (widget.hint != null) ...[const SizedBox(height: NdsSpacing.s100), NdsFieldHint(widget.hint!)],
-          if (widget.errorText != null) ...[const SizedBox(height: NdsSpacing.s100), NdsFieldError(widget.errorText!)],
+          if (widget.hint case final hint?) ...[const SizedBox(height: NdsSpacing.s100), NdsFieldHint(hint)],
+          if (widget.errorText case final errorText?) ...[
+            const SizedBox(height: NdsSpacing.s100),
+            NdsFieldError(errorText),
+          ],
           const SizedBox(height: NdsSpacing.s100),
           Row(
             crossAxisAlignment: .start,
@@ -250,69 +251,65 @@ class NdsFileUpload extends StatelessWidget {
         ? NdsFieldState.error
         : NdsFieldState.idle;
 
-    Widget smallButton(String text, VoidCallback? onPressed) {
-      return NdsPressable(
-        onPressed: onPressed,
-        builder: (context, s) => NdsFocusRing(
-          visible: s.focusVisible,
-          child: Container(
-            height: NdsSpacing.s400,
-            padding: const .symmetric(horizontal: NdsSpacing.s150),
-            decoration: BoxDecoration(
-              color: !enabled
-                  ? c.tertiary.disabled
-                  : s.pressed
-                  ? c.tertiary.pressed
-                  : s.hovered
-                  ? c.tertiary.hover
-                  : c.tertiary.base,
-              borderRadius: const .all(.circular(NdsRadius.r050)),
-              border: .all(color: c.borderStrong),
-            ),
-            child: Center(
-              widthFactor: 1,
-              child: Text(text, style: t.labelMedium.copyWith(color: enabled ? c.tertiary.text : c.textDisabled)),
-            ),
+    Widget smallButton(String text, VoidCallback? onPressed) => NdsPressable(
+      onPressed: onPressed,
+      builder: (context, s) => NdsFocusRing(
+        visible: s.focusVisible,
+        child: Container(
+          height: NdsSpacing.s400,
+          padding: const .symmetric(horizontal: NdsSpacing.s150),
+          decoration: BoxDecoration(
+            color: !enabled
+                ? c.tertiary.disabled
+                : s.pressed
+                ? c.tertiary.pressed
+                : s.hovered
+                ? c.tertiary.hover
+                : c.tertiary.base,
+            borderRadius: const .all(.circular(NdsRadius.r050)),
+            border: .all(color: c.borderStrong),
+          ),
+          child: Center(
+            widthFactor: 1,
+            child: Text(text, style: t.labelMedium.copyWith(color: enabled ? c.tertiary.text : c.textDisabled)),
           ),
         ),
-      );
-    }
+      ),
+    );
 
-    Widget fileRow(NdsUploadedFile f, {required bool showChange}) {
-      return Row(
-        children: [
-          if (showChange) ...[smallButton(changeLabel, onChoose), const SizedBox(width: NdsSpacing.s150)],
-          NdsIcon(NdsIcons.file, color: c.textSecondary),
-          const SizedBox(width: NdsSpacing.s100),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: .start,
-              children: [
-                Text(f.name, style: t.bodyMediumEmphasized.copyWith(color: c.textPrimary)),
-                if (f.details != null) Text(f.details!, style: t.bodySmall.copyWith(color: c.textSecondary)),
-              ],
-            ),
+    Widget fileRow(NdsUploadedFile f, {required bool showChange}) => Row(
+      children: [
+        if (showChange) ...[smallButton(changeLabel, onChoose), const SizedBox(width: NdsSpacing.s150)],
+        NdsIcon(NdsIcons.file, color: c.textSecondary),
+        const SizedBox(width: NdsSpacing.s100),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: .start,
+            children: [
+              Text(f.name, style: t.bodyMediumEmphasized.copyWith(color: c.textPrimary)),
+              if (f.details case final details?) Text(details, style: t.bodySmall.copyWith(color: c.textSecondary)),
+            ],
           ),
-          if (onRemove != null) ...[
-            const SizedBox(width: NdsSpacing.s150),
-            NdsPressable(
-              onPressed: enabled ? () => onRemove!(f) : null,
-              semanticLabel: '$removeLabel ${f.name}',
-              excludeChildSemantics: true,
-              builder: (context, s) => NdsFocusRing(
-                visible: s.focusVisible,
-                child: SizedBox.square(
-                  dimension: NdsSpacing.s400,
-                  child: Center(
-                    child: NdsIcon(NdsIcons.close, size: NdsIconSize.sm, color: c.textPrimary),
-                  ),
+        ),
+        if (onRemove case final onRemove?) ...[
+          const SizedBox(width: NdsSpacing.s150),
+          NdsPressable(
+            onPressed: enabled ? () => onRemove(f) : null,
+            semanticLabel: '$removeLabel ${f.name}',
+            excludeChildSemantics: true,
+            builder: (context, s) => NdsFocusRing(
+              visible: s.focusVisible,
+              child: SizedBox.square(
+                dimension: NdsSpacing.s400,
+                child: Center(
+                  child: NdsIcon(NdsIcons.close, size: NdsIconSize.sm, color: c.textPrimary),
                 ),
               ),
             ),
-          ],
+          ),
         ],
-      );
-    }
+      ],
+    );
 
     final Widget body;
     if (files.isEmpty) {

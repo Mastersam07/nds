@@ -390,8 +390,8 @@ class _FooterIdentity extends StatelessWidget {
                 crossAxisAlignment: .start,
                 mainAxisSize: .min,
                 children: [
-                  if (footer.prefix != null)
-                    Text(footer.prefix!.toUpperCase(), style: t.utilityOverline.copyWith(color: c.textSecondary)),
+                  if (footer.prefix case final prefix?)
+                    Text(prefix.toUpperCase(), style: t.utilityOverline.copyWith(color: c.textSecondary)),
                   Text(
                     footer.name,
                     style: t.titleSmall.copyWith(
@@ -443,7 +443,7 @@ class _FooterSocial extends StatelessWidget {
       runSpacing: NdsSpacing.s100,
       crossAxisAlignment: .center,
       children: [
-        if (label != null) Text(label!, style: theme.typography.bodySmall.copyWith(color: c.textSecondary)),
+        if (label case final label?) Text(label, style: theme.typography.bodySmall.copyWith(color: c.textSecondary)),
         Wrap(
           spacing: NdsSpacing.s100,
           runSpacing: NdsSpacing.s100,
@@ -537,16 +537,14 @@ class _FooterGroup extends StatelessWidget {
   final NdsFooterGroup group;
 
   @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: .start,
-      mainAxisSize: .min,
-      children: [
-        _FooterHeading(group.heading),
-        for (final link in group.links) _FooterLinkView(link: link),
-      ],
-    );
-  }
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: .start,
+    mainAxisSize: .min,
+    children: [
+      _FooterHeading(group.heading),
+      for (final link in group.links) _FooterLinkView(link: link),
+    ],
+  );
 }
 
 class _FooterContactView extends StatelessWidget {
@@ -600,12 +598,12 @@ class _FooterContactView extends StatelessWidget {
     );
 
     final items = [
-      if (contact.email != null) item(NdsIcons.mail, 'Email', [valueLink(contact.email!, contact.onEmail)]),
-      if (contact.phone != null) item(NdsIcons.phone, 'Phone', [valueLink(contact.phone!, contact.onPhone)]),
-      if (contact.address != null)
+      if (contact.email case final email?) item(NdsIcons.mail, 'Email', [valueLink(email, contact.onEmail)]),
+      if (contact.phone case final phone?) item(NdsIcons.phone, 'Phone', [valueLink(phone, contact.onPhone)]),
+      if (contact.address case final address?)
         item(NdsIcons.mapPin, 'Address', [
-          if (contact.region != null) Text(contact.region!, style: value),
-          Text(contact.address!, style: value),
+          if (contact.region case final region?) Text(region, style: value),
+          Text(address, style: value),
         ]),
     ];
     return Column(

@@ -73,7 +73,10 @@ class NdsPersonCard extends StatelessWidget {
           crossAxisAlignment: .start,
           mainAxisSize: .min,
           children: [
-            if (badgeLabel != null) ...[NdsBadge(label: badgeLabel!), const SizedBox(height: NdsSpacing.s100)],
+            if (badgeLabel case final badgeLabel?) ...[
+              NdsBadge(label: badgeLabel),
+              const SizedBox(height: NdsSpacing.s100),
+            ],
             nameText,
           ],
         );
@@ -220,11 +223,11 @@ class _NdsMeetTheLeadershipState extends State<NdsMeetTheLeadership> {
           header: true,
           child: Text(widget.title, style: (wide ? t.headlineMedium : t.titleLarge).copyWith(color: c.textPrimary)),
         ),
-        if (widget.lead != null) ...[
+        if (widget.lead case final lead?) ...[
           const SizedBox(height: NdsSpacing.s100),
           ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 640),
-            child: Text(widget.lead!, style: (wide ? t.bodyMedium : t.bodySmall).copyWith(color: c.textSecondary)),
+            child: Text(lead, style: (wide ? t.bodyMedium : t.bodySmall).copyWith(color: c.textSecondary)),
           ),
         ],
       ],

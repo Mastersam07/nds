@@ -38,43 +38,41 @@ class HeaderDesktopExample extends StatelessWidget {
   const HeaderDesktopExample({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return NdsHeader(
-      device: .desktop,
-      lockup: NdsLockup(
-        type: .ministry,
-        name: 'Example Affairs',
-        coatOfArms: const ArmsStandIn(),
-        mobile: false,
-        onPressed: () {},
+  Widget build(BuildContext context) => NdsHeader(
+    device: .desktop,
+    lockup: NdsLockup(
+      type: .ministry,
+      name: 'Example Affairs',
+      coatOfArms: const ArmsStandIn(),
+      mobile: false,
+      onPressed: () {},
+    ),
+    onSearch: (query) {},
+    onReportGov: () {},
+    navigation: [
+      NdsNavItem(label: 'Home', onPressed: () {}),
+      NdsNavItem(
+        label: 'Services',
+        current: true,
+        links: [
+          NdsNavLink(label: 'Passports', onPressed: () {}),
+          NdsNavLink(label: 'Births and deaths', onPressed: () {}),
+          NdsNavLink(label: 'Fees and payments', onPressed: () {}),
+        ],
       ),
-      onSearch: (query) {},
-      onReportGov: () {},
-      navigation: [
-        NdsNavItem(label: 'Home', onPressed: () {}),
-        NdsNavItem(
-          label: 'Services',
-          current: true,
-          links: [
-            NdsNavLink(label: 'Passports', onPressed: () {}),
-            NdsNavLink(label: 'Births and deaths', onPressed: () {}),
-            NdsNavLink(label: 'Fees and payments', onPressed: () {}),
-          ],
-        ),
-        NdsNavItem(
-          label: 'About us',
-          subMenuType: .rich,
-          subMenuHeading: 'Who we are',
-          links: [
-            NdsNavLink(label: 'Our mandate', description: 'What the law asks us to do.', onPressed: () {}),
-            NdsNavLink(label: 'Leadership', description: 'The people who run the ministry.', onPressed: () {}),
-          ],
-        ),
-        NdsNavItem(label: 'News', onPressed: () {}),
-        NdsNavItem(label: 'Contact', onPressed: () {}),
-      ],
-    );
-  }
+      NdsNavItem(
+        label: 'About us',
+        subMenuType: .rich,
+        subMenuHeading: 'Who we are',
+        links: [
+          NdsNavLink(label: 'Our mandate', description: 'What the law asks us to do.', onPressed: () {}),
+          NdsNavLink(label: 'Leadership', description: 'The people who run the ministry.', onPressed: () {}),
+        ],
+      ),
+      NdsNavItem(label: 'News', onPressed: () {}),
+      NdsNavItem(label: 'Contact', onPressed: () {}),
+    ],
+  );
 }
 ```
 
@@ -91,35 +89,33 @@ class HeaderMobileExample extends StatelessWidget {
   const HeaderMobileExample({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      width: 375,
-      child: NdsHeader(
-        device: .mobile,
-        mobileMenu: .drillDown,
-        lockup: NdsLockup(
-          type: .agency,
-          name: 'Example Records Agency',
-          coatOfArms: const ArmsStandIn(),
-          mobile: true,
-          onPressed: () {},
-        ),
-        onSearch: (query) {},
-        onReportGov: () {},
-        navigation: [
-          NdsNavItem(label: 'Home', current: true, onPressed: () {}),
-          NdsNavItem(
-            label: 'Services',
-            links: [
-              NdsNavLink(label: 'Register a business', onPressed: () {}),
-              NdsNavLink(label: 'File annual returns', onPressed: () {}),
-            ],
-          ),
-          NdsNavItem(label: 'Contact', onPressed: () {}),
-        ],
+  Widget build(BuildContext context) => SizedBox(
+    width: 375,
+    child: NdsHeader(
+      device: .mobile,
+      mobileMenu: .drillDown,
+      lockup: NdsLockup(
+        type: .agency,
+        name: 'Example Records Agency',
+        coatOfArms: const ArmsStandIn(),
+        mobile: true,
+        onPressed: () {},
       ),
-    );
-  }
+      onSearch: (query) {},
+      onReportGov: () {},
+      navigation: [
+        NdsNavItem(label: 'Home', current: true, onPressed: () {}),
+        NdsNavItem(
+          label: 'Services',
+          links: [
+            NdsNavLink(label: 'Register a business', onPressed: () {}),
+            NdsNavLink(label: 'File annual returns', onPressed: () {}),
+          ],
+        ),
+        NdsNavItem(label: 'Contact', onPressed: () {}),
+      ],
+    ),
+  );
 }
 ```
 
@@ -135,21 +131,19 @@ class HeaderLoadingExample extends StatelessWidget {
   const HeaderLoadingExample({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return NdsHeader(
-      device: .desktop,
-      loading: true,
-      lockup: const SizedBox.shrink(),
-      onSearch: (query) {},
-      onReportGov: () {},
-      navigation: const [
-        NdsNavItem(label: 'Home'),
-        NdsNavItem(label: 'Services'),
-        NdsNavItem(label: 'About us'),
-        NdsNavItem(label: 'News'),
-        NdsNavItem(label: 'Contact'),
-      ],
-    );
-  }
+  Widget build(BuildContext context) => NdsHeader(
+    device: .desktop,
+    loading: true,
+    lockup: const SizedBox.shrink(),
+    onSearch: (query) {},
+    onReportGov: () {},
+    navigation: const [
+      NdsNavItem(label: 'Home'),
+      NdsNavItem(label: 'Services'),
+      NdsNavItem(label: 'About us'),
+      NdsNavItem(label: 'News'),
+      NdsNavItem(label: 'Contact'),
+    ],
+  );
 }
 ```

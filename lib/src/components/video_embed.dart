@@ -100,9 +100,9 @@ class NdsVideoEmbed extends StatelessWidget {
                 mainAxisSize: .min,
                 children: [
                   Text(title, style: t.titleSmall.copyWith(color: c.textPrimary)),
-                  if (description != null) ...[
+                  if (description case final description?) ...[
                     const SizedBox(height: NdsSpacing.s100),
-                    Text(description!, style: t.bodySmall.copyWith(color: c.textSecondary)),
+                    Text(description, style: t.bodySmall.copyWith(color: c.textSecondary)),
                   ],
                   if (onTranscript != null) ...[
                     const SizedBox(height: NdsSpacing.s100),

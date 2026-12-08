@@ -81,11 +81,11 @@ class NdsFaq extends StatelessWidget {
             style: theme.font(t.headlineLarge.copyWith(fontWeight: .w700)).copyWith(color: c.textPrimary),
           ),
         ),
-        if (body != null) ...[
+        if (body case final body?) ...[
           const SizedBox(height: NdsSpacing.s100),
           ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 640),
-            child: Text(body!, style: t.bodyMedium.copyWith(color: c.textSecondary)),
+            child: Text(body, style: t.bodyMedium.copyWith(color: c.textSecondary)),
           ),
         ],
         const SizedBox(height: NdsSpacing.s400),

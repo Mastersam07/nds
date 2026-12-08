@@ -15,42 +15,40 @@ class _Playground extends StatelessWidget {
   const _Playground();
 
   @override
-  Widget build(BuildContext context) {
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final columns = constraints.maxWidth >= 760 ? 2 : 1;
-        const cards = <Widget>[
-          _ApplyCard(),
-          _StatusCard(),
-          _PaymentCard(),
-          _NoticesCard(),
-          _FiguresCard(),
-          _SettingsCard(),
-          _OfficesCard(),
-          _FaqCard(),
-        ];
-        final lists = List.generate(columns, (_) => <Widget>[]);
-        for (var i = 0; i < cards.length; i++) {
-          lists[i % columns].add(cards[i]);
-        }
-        return Row(
-          crossAxisAlignment: .start,
-          children: [
-            for (var col = 0; col < columns; col++) ...[
-              if (col > 0) const SizedBox(width: NdsSpacing.s200),
-              Expanded(
-                child: Column(
-                  children: [
-                    for (final card in lists[col]) ...[card, const SizedBox(height: NdsSpacing.s200)],
-                  ],
-                ),
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, constraints) {
+      final columns = constraints.maxWidth >= 760 ? 2 : 1;
+      const cards = <Widget>[
+        _ApplyCard(),
+        _StatusCard(),
+        _PaymentCard(),
+        _NoticesCard(),
+        _FiguresCard(),
+        _SettingsCard(),
+        _OfficesCard(),
+        _FaqCard(),
+      ];
+      final lists = List.generate(columns, (_) => <Widget>[]);
+      for (var i = 0; i < cards.length; i++) {
+        lists[i % columns].add(cards[i]);
+      }
+      return Row(
+        crossAxisAlignment: .start,
+        children: [
+          for (var col = 0; col < columns; col++) ...[
+            if (col > 0) const SizedBox(width: NdsSpacing.s200),
+            Expanded(
+              child: Column(
+                children: [
+                  for (final card in lists[col]) ...[card, const SizedBox(height: NdsSpacing.s200)],
+                ],
               ),
-            ],
+            ),
           ],
-        );
-      },
-    );
-  }
+        ],
+      );
+    },
+  );
 }
 
 class _Panel extends StatelessWidget {
@@ -75,8 +73,8 @@ class _Panel extends StatelessWidget {
       child: Column(
         crossAxisAlignment: .stretch,
         children: [
-          if (caption != null) ...[
-            Text(caption!.toUpperCase(), style: theme.typography.utilityOverline.copyWith(color: c.textSecondary)),
+          if (caption case final caption?) ...[
+            Text(caption.toUpperCase(), style: theme.typography.utilityOverline.copyWith(color: c.textSecondary)),
             const SizedBox(height: NdsSpacing.s050),
           ],
           Text(title, style: theme.typography.titleMedium),
@@ -101,62 +99,60 @@ class _ApplyCardState extends State<_ApplyCard> {
   bool _agree = false;
 
   @override
-  Widget build(BuildContext context) {
-    return _Panel(
-      caption: 'Step 1 of 4',
-      title: 'Apply for a passport',
-      child: Column(
-        crossAxisAlignment: .stretch,
-        children: [
-          const NdsTextInput(label: 'Full name', required: true, initialValue: 'Adaeze Okafor'),
-          const SizedBox(height: NdsSpacing.s300),
-          const NdsTextInput(label: 'Phone number', type: .phone, initialValue: '8031234567'),
-          const SizedBox(height: NdsSpacing.s300),
-          NdsRadioGroup<String>(
-            legend: 'Passport type',
-            options: const [
-              NdsRadioOption(value: 'standard', label: 'Standard, 32 pages'),
-              NdsRadioOption(value: 'large', label: 'Large, 64 pages'),
-            ],
-            value: _type,
-            onChanged: (v) => setState(() => _type = v),
-          ),
-          const SizedBox(height: NdsSpacing.s300),
-          NdsSelect<String>(
-            label: 'Office for your capture appointment',
-            options: const [
-              NdsOption(value: 'ikoyi', label: 'Ikoyi, Lagos'),
-              NdsOption(value: 'garki', label: 'Garki, Abuja'),
-              NdsOption(value: 'kano', label: 'Kano'),
-            ],
-            value: _office,
-            onChanged: (v) => setState(() => _office = v),
-          ),
-          const SizedBox(height: NdsSpacing.s300),
-          NdsCheckbox(
-            label: 'The information I have given is correct',
-            value: _agree,
-            onChanged: (v) => setState(() => _agree = v),
-          ),
-          const SizedBox(height: NdsSpacing.s300),
-          Wrap(
-            spacing: NdsSpacing.s200,
-            runSpacing: NdsSpacing.s200,
-            children: [
-              NdsButton(
-                label: 'Continue',
-                trailingIcon: NdsIcons.arrowRight,
-                onPressed: _agree
-                    ? () => NdsToast.show(context, status: .success, message: 'Your details are saved.')
-                    : null,
-              ),
-              NdsButton(label: 'Save and come back later', variant: .tertiary, onPressed: () {}),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
+  Widget build(BuildContext context) => _Panel(
+    caption: 'Step 1 of 4',
+    title: 'Apply for a passport',
+    child: Column(
+      crossAxisAlignment: .stretch,
+      children: [
+        const NdsTextInput(label: 'Full name', required: true, initialValue: 'Adaeze Okafor'),
+        const SizedBox(height: NdsSpacing.s300),
+        const NdsTextInput(label: 'Phone number', type: .phone, initialValue: '8031234567'),
+        const SizedBox(height: NdsSpacing.s300),
+        NdsRadioGroup<String>(
+          legend: 'Passport type',
+          options: const [
+            NdsRadioOption(value: 'standard', label: 'Standard, 32 pages'),
+            NdsRadioOption(value: 'large', label: 'Large, 64 pages'),
+          ],
+          value: _type,
+          onChanged: (v) => setState(() => _type = v),
+        ),
+        const SizedBox(height: NdsSpacing.s300),
+        NdsSelect<String>(
+          label: 'Office for your capture appointment',
+          options: const [
+            NdsOption(value: 'ikoyi', label: 'Ikoyi, Lagos'),
+            NdsOption(value: 'garki', label: 'Garki, Abuja'),
+            NdsOption(value: 'kano', label: 'Kano'),
+          ],
+          value: _office,
+          onChanged: (v) => setState(() => _office = v),
+        ),
+        const SizedBox(height: NdsSpacing.s300),
+        NdsCheckbox(
+          label: 'The information I have given is correct',
+          value: _agree,
+          onChanged: (v) => setState(() => _agree = v),
+        ),
+        const SizedBox(height: NdsSpacing.s300),
+        Wrap(
+          spacing: NdsSpacing.s200,
+          runSpacing: NdsSpacing.s200,
+          children: [
+            NdsButton(
+              label: 'Continue',
+              trailingIcon: NdsIcons.arrowRight,
+              onPressed: _agree
+                  ? () => NdsToast.show(context, status: .success, message: 'Your details are saved.')
+                  : null,
+            ),
+            NdsButton(label: 'Save and come back later', variant: .tertiary, onPressed: () {}),
+          ],
+        ),
+      ],
+    ),
+  );
 }
 
 class _StatusCard extends StatelessWidget {
@@ -255,45 +251,41 @@ class _NoticesCard extends StatelessWidget {
   const _NoticesCard();
 
   @override
-  Widget build(BuildContext context) {
-    return const _Panel(
-      title: 'Notices',
-      child: Column(
-        crossAxisAlignment: .stretch,
-        children: [
-          NdsAlert(
-            title: 'New offices in Kano and Enugu',
-            message: 'Choose them when you book your capture appointment.',
-          ),
-          SizedBox(height: NdsSpacing.s200),
-          NdsAlert(
-            status: .warning,
-            title: 'Bring your NIN slip',
-            message: 'We cannot capture you without it. A photocopy is not enough.',
-          ),
-        ],
-      ),
-    );
-  }
+  Widget build(BuildContext context) => const _Panel(
+    title: 'Notices',
+    child: Column(
+      crossAxisAlignment: .stretch,
+      children: [
+        NdsAlert(
+          title: 'New offices in Kano and Enugu',
+          message: 'Choose them when you book your capture appointment.',
+        ),
+        SizedBox(height: NdsSpacing.s200),
+        NdsAlert(
+          status: .warning,
+          title: 'Bring your NIN slip',
+          message: 'We cannot capture you without it. A photocopy is not enough.',
+        ),
+      ],
+    ),
+  );
 }
 
 class _FiguresCard extends StatelessWidget {
   const _FiguresCard();
 
   @override
-  Widget build(BuildContext context) {
-    return const _Panel(
-      title: 'This year',
-      child: NdsKeyFigures(
-        alignStart: true,
-        figures: [
-          NdsKeyFigure(value: '1,284,301', label: 'Passports issued'),
-          NdsKeyFigure(value: '96%', label: 'Within six weeks'),
-        ],
-        source: 'January to November 2026.',
-      ),
-    );
-  }
+  Widget build(BuildContext context) => const _Panel(
+    title: 'This year',
+    child: NdsKeyFigures(
+      alignStart: true,
+      figures: [
+        NdsKeyFigure(value: '1,284,301', label: 'Passports issued'),
+        NdsKeyFigure(value: '96%', label: 'Within six weeks'),
+      ],
+      source: 'January to November 2026.',
+    ),
+  );
 }
 
 class _SettingsCard extends StatefulWidget {
@@ -309,25 +301,23 @@ class _SettingsCardState extends State<_SettingsCard> {
   bool _yoruba = false;
 
   @override
-  Widget build(BuildContext context) {
-    return _Panel(
-      title: 'Notifications',
-      child: Column(
-        children: [
-          NdsToggle(label: 'Text messages', value: _sms, onChanged: (v) => setState(() => _sms = v)),
-          const SizedBox(height: NdsSpacing.s200),
-          NdsToggle(label: 'Email', value: _email, onChanged: (v) => setState(() => _email = v)),
-          const SizedBox(height: NdsSpacing.s200),
-          NdsToggle(
-            label: 'Messages in Yorùbá',
-            value: _yoruba,
-            hint: 'We will also send each message in English.',
-            onChanged: (v) => setState(() => _yoruba = v),
-          ),
-        ],
-      ),
-    );
-  }
+  Widget build(BuildContext context) => _Panel(
+    title: 'Notifications',
+    child: Column(
+      children: [
+        NdsToggle(label: 'Text messages', value: _sms, onChanged: (v) => setState(() => _sms = v)),
+        const SizedBox(height: NdsSpacing.s200),
+        NdsToggle(label: 'Email', value: _email, onChanged: (v) => setState(() => _email = v)),
+        const SizedBox(height: NdsSpacing.s200),
+        NdsToggle(
+          label: 'Messages in Yorùbá',
+          value: _yoruba,
+          hint: 'We will also send each message in English.',
+          onChanged: (v) => setState(() => _yoruba = v),
+        ),
+      ],
+    ),
+  );
 }
 
 class _OfficesCard extends StatefulWidget {
@@ -341,53 +331,46 @@ class _OfficesCardState extends State<_OfficesCard> {
   int _page = 1;
 
   @override
-  Widget build(BuildContext context) {
-    return _Panel(
-      title: 'Find an office',
-      child: Column(
-        crossAxisAlignment: .stretch,
-        children: [
-          NdsSearchField(placeholder: 'Search by state or town', onSubmitted: (_) {}),
-          const SizedBox(height: NdsSpacing.s200),
-          NdsDataTable<(String, String, int)>(
-            caption: 'Waiting times, December 2026',
-            minWidth: 320,
-            columns: [
-              NdsTableColumn(label: 'Office', cell: (r) => r.$1, sortKey: (r) => r.$1, flex: 2),
-              NdsTableColumn(label: 'State', cell: (r) => r.$2, sortKey: (r) => r.$2),
-              NdsTableColumn(label: 'Wait', cell: (r) => '${r.$3} days', sortKey: (r) => r.$3, numeric: true),
-            ],
-            rows: const [('Ikoyi', 'Lagos', 12), ('Garki', 'FCT', 7), ('Kano', 'Kano', 15)],
-          ),
-          const SizedBox(height: NdsSpacing.s200),
-          NdsPagination(
-            type: .prevNext,
-            currentPage: _page,
-            totalPages: 5,
-            onPageChanged: (p) => setState(() => _page = p),
-          ),
-        ],
-      ),
-    );
-  }
+  Widget build(BuildContext context) => _Panel(
+    title: 'Find an office',
+    child: Column(
+      crossAxisAlignment: .stretch,
+      children: [
+        NdsSearchField(placeholder: 'Search by state or town', onSubmitted: (_) {}),
+        const SizedBox(height: NdsSpacing.s200),
+        NdsDataTable<(String, String, int)>(
+          caption: 'Waiting times, December 2026',
+          minWidth: 320,
+          columns: [
+            NdsTableColumn(label: 'Office', cell: (r) => r.$1, sortKey: (r) => r.$1, flex: 2),
+            NdsTableColumn(label: 'State', cell: (r) => r.$2, sortKey: (r) => r.$2),
+            NdsTableColumn(label: 'Wait', cell: (r) => '${r.$3} days', sortKey: (r) => r.$3, numeric: true),
+          ],
+          rows: const [('Ikoyi', 'Lagos', 12), ('Garki', 'FCT', 7), ('Kano', 'Kano', 15)],
+        ),
+        const SizedBox(height: NdsSpacing.s200),
+        NdsPagination(
+          type: .prevNext,
+          currentPage: _page,
+          totalPages: 5,
+          onPageChanged: (p) => setState(() => _page = p),
+        ),
+      ],
+    ),
+  );
 }
 
 class _FaqCard extends StatelessWidget {
   const _FaqCard();
 
   @override
-  Widget build(BuildContext context) {
-    return const _Panel(
-      title: 'Questions',
-      child: NdsAccordionGroup(
-        children: [
-          NdsAccordion(title: 'Can someone collect it for me?', content: 'No. You must collect it in person.'),
-          NdsAccordion(
-            title: 'What if I miss my appointment?',
-            content: 'Book a new one online. There is no extra fee.',
-          ),
-        ],
-      ),
-    );
-  }
+  Widget build(BuildContext context) => const _Panel(
+    title: 'Questions',
+    child: NdsAccordionGroup(
+      children: [
+        NdsAccordion(title: 'Can someone collect it for me?', content: 'No. You must collect it in person.'),
+        NdsAccordion(title: 'What if I miss my appointment?', content: 'Book a new one online. There is no extra fee.'),
+      ],
+    ),
+  );
 }

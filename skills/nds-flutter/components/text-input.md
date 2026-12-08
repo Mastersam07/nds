@@ -39,22 +39,20 @@ class TextInputDefaultExample extends StatelessWidget {
   const TextInputDefaultExample({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return ConstrainedBox(
-      constraints: BoxConstraints(maxWidth: 400),
-      child: Column(
-        mainAxisSize: .min,
-        crossAxisAlignment: .stretch,
-        children: [
-          NdsTextInput(label: 'Full name', required: true, autofillHints: [AutofillHints.name]),
-          SizedBox(height: NdsSpacing.s300),
-          NdsTextInput(label: 'Email address', type: .email, hint: 'We will only use this to send your receipt.'),
-          SizedBox(height: NdsSpacing.s300),
-          NdsTextInput(label: 'Middle name', optional: true),
-        ],
-      ),
-    );
-  }
+  Widget build(BuildContext context) => ConstrainedBox(
+    constraints: BoxConstraints(maxWidth: 400),
+    child: Column(
+      mainAxisSize: .min,
+      crossAxisAlignment: .stretch,
+      children: [
+        NdsTextInput(label: 'Full name', required: true, autofillHints: [AutofillHints.name]),
+        SizedBox(height: NdsSpacing.s300),
+        NdsTextInput(label: 'Email address', type: .email, hint: 'We will only use this to send your receipt.'),
+        SizedBox(height: NdsSpacing.s300),
+        NdsTextInput(label: 'Middle name', optional: true),
+      ],
+    ),
+  );
 }
 ```
 
@@ -70,27 +68,25 @@ class TextInputStatesExample extends StatelessWidget {
   const TextInputStatesExample({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return ConstrainedBox(
-      constraints: BoxConstraints(maxWidth: 400),
-      child: Column(
-        mainAxisSize: .min,
-        crossAxisAlignment: .stretch,
-        children: [
-          NdsTextInput(
-            label: 'National Identification Number (NIN)',
-            initialValue: '1234',
-            type: .number,
-            errorText: 'Enter your NIN as 11 digits',
-          ),
-          SizedBox(height: NdsSpacing.s300),
-          NdsTextInput(label: 'Reference number', initialValue: 'NDS-2026-0042', enabled: false),
-          SizedBox(height: NdsSpacing.s300),
-          NdsTextInput(label: 'Postcode', width: 120, hint: 'For example, 100001'),
-        ],
-      ),
-    );
-  }
+  Widget build(BuildContext context) => ConstrainedBox(
+    constraints: BoxConstraints(maxWidth: 400),
+    child: Column(
+      mainAxisSize: .min,
+      crossAxisAlignment: .stretch,
+      children: [
+        NdsTextInput(
+          label: 'National Identification Number (NIN)',
+          initialValue: '1234',
+          type: .number,
+          errorText: 'Enter your NIN as 11 digits',
+        ),
+        SizedBox(height: NdsSpacing.s300),
+        NdsTextInput(label: 'Reference number', initialValue: 'NDS-2026-0042', enabled: false),
+        SizedBox(height: NdsSpacing.s300),
+        NdsTextInput(label: 'Postcode', width: 120, hint: 'For example, 100001'),
+      ],
+    ),
+  );
 }
 ```
 
@@ -106,16 +102,14 @@ class TextInputPhoneExample extends StatelessWidget {
   const TextInputPhoneExample({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return ConstrainedBox(
-      constraints: BoxConstraints(maxWidth: 400),
-      child: NdsTextInput(
-        label: 'Phone number',
-        type: .phone,
-        hint: 'We will text you a code. Leave out the first 0.',
-        placeholder: '803 123 4567',
-      ),
-    );
-  }
+  Widget build(BuildContext context) => ConstrainedBox(
+    constraints: BoxConstraints(maxWidth: 400),
+    child: NdsTextInput(
+      label: 'Phone number',
+      type: .phone,
+      hint: 'We will text you a code. Leave out the first 0.',
+      placeholder: '803 123 4567',
+    ),
+  );
 }
 ```

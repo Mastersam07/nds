@@ -88,9 +88,9 @@ class NdsModal extends StatelessWidget {
         crossAxisAlignment: .stretch,
         mainAxisSize: .min,
         children: [
-          if (message != null) Text(message!, style: t.bodySmall.copyWith(color: c.textSecondary)),
+          if (message case final message?) Text(message, style: t.bodySmall.copyWith(color: c.textSecondary)),
           if (message != null && content != null) const SizedBox(height: 10),
-          if (content != null) content!,
+          if (content case final content?) content,
         ],
       ),
     );

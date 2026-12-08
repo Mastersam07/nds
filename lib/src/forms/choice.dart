@@ -6,14 +6,8 @@ import '../foundation/tokens.dart';
 import 'field.dart';
 
 /// Focus ring used by checkbox, radio and toggle: 2px `border/dark`.
-Widget _controlRing(BuildContext context, bool visible, BorderRadius radius, Widget child) {
-  return NdsFocusRing(
-    visible: visible,
-    borderRadius: radius,
-    color: NdsTheme.of(context).colors.borderDark,
-    child: child,
-  );
-}
+Widget _controlRing(BuildContext context, bool visible, BorderRadius radius, Widget child) =>
+    NdsFocusRing(visible: visible, borderRadius: radius, color: NdsTheme.of(context).colors.borderDark, child: child);
 
 Widget _choiceRow({
   required NdsThemeData theme,
@@ -67,7 +61,10 @@ class NdsCheckbox extends StatelessWidget {
     final enabled = onChanged != null;
     const radius = BorderRadius.all(.circular(NdsRadius.r050));
     return NdsPressable(
-      onPressed: enabled ? () => onChanged!(!value) : null,
+      onPressed: switch (onChanged) {
+        final onChanged? => () => onChanged(!value),
+        null => null,
+      },
       isButton: false,
       checked: value,
       semanticLabel: label,
@@ -166,7 +163,10 @@ class NdsRadio<T> extends StatelessWidget {
     final selected = value == groupValue;
     const radius = BorderRadius.all(.circular(NdsRadius.r200));
     return NdsPressable(
-      onPressed: enabled ? () => onChanged!(value) : null,
+      onPressed: switch (onChanged) {
+        final onChanged? => () => onChanged(value),
+        null => null,
+      },
       isButton: false,
       checked: selected,
       mutuallyExclusive: true,
@@ -240,12 +240,12 @@ class NdsChoiceGroup extends StatelessWidget {
         crossAxisAlignment: .start,
         mainAxisSize: .min,
         children: [
-          if (legend != null)
-            Text(legend!, style: theme.typography.titleSmall.copyWith(color: theme.colors.textPrimary)),
-          if (hint != null) ...[const SizedBox(height: NdsSpacing.s100), NdsFieldHint(hint!)],
-          if (errorText != null) ...[
+          if (legend case final legend?)
+            Text(legend, style: theme.typography.titleSmall.copyWith(color: theme.colors.textPrimary)),
+          if (hint case final hint?) ...[const SizedBox(height: NdsSpacing.s100), NdsFieldHint(hint)],
+          if (errorText case final errorText?) ...[
             const SizedBox(height: NdsSpacing.s100),
-            NdsFieldError(errorText!, showIcon: true),
+            NdsFieldError(errorText, showIcon: true),
           ],
           const SizedBox(height: NdsSpacing.s100),
           if (direction == .vertical)
@@ -293,24 +293,22 @@ class NdsRadioGroup<T> extends StatelessWidget {
   final Axis direction;
 
   @override
-  Widget build(BuildContext context) {
-    return NdsChoiceGroup(
-      legend: legend,
-      hint: hint,
-      errorText: errorText,
-      direction: direction,
-      children: [
-        for (final o in options)
-          NdsRadio<T>(
-            label: o.label,
-            value: o.value,
-            groupValue: value,
-            hasError: errorText != null,
-            onChanged: o.enabled ? onChanged : null,
-          ),
-      ],
-    );
-  }
+  Widget build(BuildContext context) => NdsChoiceGroup(
+    legend: legend,
+    hint: hint,
+    errorText: errorText,
+    direction: direction,
+    children: [
+      for (final o in options)
+        NdsRadio<T>(
+          label: o.label,
+          value: o.value,
+          groupValue: value,
+          hasError: errorText != null,
+          onChanged: o.enabled ? onChanged : null,
+        ),
+    ],
+  );
 }
 
 class NdsCheckboxOption<T> {
@@ -343,28 +341,27 @@ class NdsCheckboxGroup<T> extends StatelessWidget {
   final String? errorText;
 
   @override
-  Widget build(BuildContext context) {
-    return NdsChoiceGroup(
-      legend: legend,
-      hint: hint,
-      errorText: errorText,
-      children: [
-        for (final o in options)
-          NdsCheckbox(
-            label: o.label,
-            value: values.contains(o.value),
-            hasError: errorText != null,
-            onChanged: onChanged == null || !o.enabled
-                ? null
-                : (checked) {
-                    final next = {...values};
-                    checked ? next.add(o.value) : next.remove(o.value);
-                    onChanged!(next);
-                  },
-          ),
-      ],
-    );
-  }
+  Widget build(BuildContext context) => NdsChoiceGroup(
+    legend: legend,
+    hint: hint,
+    errorText: errorText,
+    children: [
+      for (final o in options)
+        NdsCheckbox(
+          label: o.label,
+          value: values.contains(o.value),
+          hasError: errorText != null,
+          onChanged: switch (onChanged) {
+            final onChanged? when o.enabled => (checked) {
+              final next = {...values};
+              checked ? next.add(o.value) : next.remove(o.value);
+              onChanged(next);
+            },
+            _ => null,
+          },
+        ),
+    ],
+  );
 }
 
 /// A setting that applies immediately. Shows "On" or "Off" beside the switch.
@@ -399,7 +396,10 @@ class NdsToggle extends StatelessWidget {
     final duration = ndsDuration(context, const Duration(milliseconds: 150));
 
     final row = NdsPressable(
-      onPressed: enabled ? () => onChanged!(!value) : null,
+      onPressed: switch (onChanged) {
+        final onChanged? => () => onChanged(!value),
+        null => null,
+      },
       isButton: false,
       toggled: value,
       semanticLabel: label,

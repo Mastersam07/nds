@@ -2,3 +2,7 @@ analyzer:
   errors:
     # test_reflective_loader finds tests by their `test_` prefix.
     non_constant_identifier_names: ignore
+
+linter:
+  rules:
+    prefer_expression_function_bodies: true

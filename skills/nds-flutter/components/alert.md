@@ -34,31 +34,29 @@ class AlertStatusesExample extends StatelessWidget {
   const AlertStatusesExample({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return ConstrainedBox(
-      constraints: BoxConstraints(maxWidth: 560),
-      child: Column(
-        mainAxisSize: .min,
-        crossAxisAlignment: .stretch,
-        children: [
-          NdsAlert(
-            title: 'Offices close early on Friday',
-            message: 'All passport offices close at 1pm on Friday 12 December for the public holiday.',
-          ),
-          SizedBox(height: NdsSpacing.s200),
-          NdsAlert(status: .success, title: 'Payment received', message: 'We have emailed your receipt.'),
-          SizedBox(height: NdsSpacing.s200),
-          NdsAlert(
-            status: .warning,
-            title: 'Your session will end in 5 minutes',
-            message: 'Save your answers now or they will be lost.',
-          ),
-          SizedBox(height: NdsSpacing.s200),
-          NdsAlert(status: .error, layout: .compact, message: 'We could not verify your NIN. Check it and try again.'),
-        ],
-      ),
-    );
-  }
+  Widget build(BuildContext context) => ConstrainedBox(
+    constraints: BoxConstraints(maxWidth: 560),
+    child: Column(
+      mainAxisSize: .min,
+      crossAxisAlignment: .stretch,
+      children: [
+        NdsAlert(
+          title: 'Offices close early on Friday',
+          message: 'All passport offices close at 1pm on Friday 12 December for the public holiday.',
+        ),
+        SizedBox(height: NdsSpacing.s200),
+        NdsAlert(status: .success, title: 'Payment received', message: 'We have emailed your receipt.'),
+        SizedBox(height: NdsSpacing.s200),
+        NdsAlert(
+          status: .warning,
+          title: 'Your session will end in 5 minutes',
+          message: 'Save your answers now or they will be lost.',
+        ),
+        SizedBox(height: NdsSpacing.s200),
+        NdsAlert(status: .error, layout: .compact, message: 'We could not verify your NIN. Check it and try again.'),
+      ],
+    ),
+  );
 }
 ```
 
@@ -74,18 +72,16 @@ class AlertReferenceExample extends StatelessWidget {
   const AlertReferenceExample({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return ConstrainedBox(
-      constraints: const BoxConstraints(maxWidth: 560),
-      child: NdsAlert(
-        status: .success,
-        title: 'Application complete',
-        message: 'Your reference number is below. Keep it to track your application.',
-        reference: 'NDS-2026-0042',
-        links: [NdsAlertLink(label: 'Track your application', onPressed: () {})],
-        action: NdsButton(label: 'Download receipt', size: .sm, variant: .tertiary, onPressed: () {}),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => ConstrainedBox(
+    constraints: const BoxConstraints(maxWidth: 560),
+    child: NdsAlert(
+      status: .success,
+      title: 'Application complete',
+      message: 'Your reference number is below. Keep it to track your application.',
+      reference: 'NDS-2026-0042',
+      links: [NdsAlertLink(label: 'Track your application', onPressed: () {})],
+      action: NdsButton(label: 'Download receipt', size: .sm, variant: .tertiary, onPressed: () {}),
+    ),
+  );
 }
 ```

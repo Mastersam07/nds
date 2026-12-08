@@ -5,10 +5,8 @@ class TextareaLimitExample extends StatelessWidget {
   const TextareaLimitExample({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return ConstrainedBox(
-      constraints: BoxConstraints(maxWidth: 480),
-      child: NdsTextarea(label: 'Your complaint', required: true, maxLength: 200),
-    );
-  }
+  Widget build(BuildContext context) => ConstrainedBox(
+    constraints: BoxConstraints(maxWidth: 480),
+    child: NdsTextarea(label: 'Your complaint', required: true, maxLength: 200),
+  );
 }

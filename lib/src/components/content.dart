@@ -63,13 +63,13 @@ class NdsCard extends StatelessWidget {
         crossAxisAlignment: .start,
         mainAxisSize: .min,
         children: [
-          if (caption != null) ...[
-            Text(caption!.toUpperCase(), style: t.utilityOverline.copyWith(color: c.textSecondary)),
+          if (caption case final caption?) ...[
+            Text(caption.toUpperCase(), style: t.utilityOverline.copyWith(color: c.textSecondary)),
             const SizedBox(height: NdsSpacing.s050),
           ],
-          if (title != null)
+          if (title case final title?)
             Text(
-              title!,
+              title,
               style: theme
                   .font((large ? t.titleMedium : t.titleSmall).copyWith(fontWeight: .w600))
                   .copyWith(
@@ -78,9 +78,9 @@ class NdsCard extends StatelessWidget {
                     decorationColor: c.textPrimary,
                   ),
             ),
-          if (body != null) ...[
+          if (body case final body?) ...[
             const SizedBox(height: NdsSpacing.s050),
-            Text(body!, style: (large ? t.bodyMedium : t.bodySmall).copyWith(color: c.textSecondary)),
+            Text(body, style: (large ? t.bodyMedium : t.bodySmall).copyWith(color: c.textSecondary)),
           ],
         ],
       );
@@ -214,30 +214,28 @@ class NdsKeyFigures extends StatelessWidget {
     final textAlign = alignStart ? TextAlign.start : TextAlign.center;
     final animate = countUp && !(MediaQuery.maybeDisableAnimationsOf(context) ?? false);
 
-    Widget item(NdsKeyFigure f) {
-      return Semantics(
-        label: '${f.value} ${f.label}',
-        excludeSemantics: true,
-        child: Column(
-          crossAxisAlignment: align,
-          mainAxisSize: .min,
-          children: [
-            _CountUp(
-              value: f.value,
-              animate: animate,
-              style: t.headlineLarge.copyWith(color: c.textPrimary, fontFeatures: const [FontFeature.tabularFigures()]),
-              textAlign: textAlign,
-            ),
-            const SizedBox(height: NdsSpacing.s100),
-            Text(
-              f.label,
-              textAlign: textAlign,
-              style: t.bodyMedium.copyWith(color: c.textMuted),
-            ),
-          ],
-        ),
-      );
-    }
+    Widget item(NdsKeyFigure f) => Semantics(
+      label: '${f.value} ${f.label}',
+      excludeSemantics: true,
+      child: Column(
+        crossAxisAlignment: align,
+        mainAxisSize: .min,
+        children: [
+          _CountUp(
+            value: f.value,
+            animate: animate,
+            style: t.headlineLarge.copyWith(color: c.textPrimary, fontFeatures: const [FontFeature.tabularFigures()]),
+            textAlign: textAlign,
+          ),
+          const SizedBox(height: NdsSpacing.s100),
+          Text(
+            f.label,
+            textAlign: textAlign,
+            style: t.bodyMedium.copyWith(color: c.textMuted),
+          ),
+        ],
+      ),
+    );
 
     final line = BorderSide(color: c.borderDivider);
     final Widget list;
@@ -276,12 +274,12 @@ class NdsKeyFigures extends StatelessWidget {
       mainAxisSize: .min,
       children: [
         list,
-        if (source != null) ...[
+        if (source case final source?) ...[
           const SizedBox(height: NdsSpacing.s300),
           SizedBox(
             width: .infinity,
             child: Text(
-              source!,
+              source,
               textAlign: textAlign,
               style: t.bodySmall.copyWith(color: c.textSecondary),
             ),
@@ -405,15 +403,13 @@ class _NdsDataTableState<T> extends State<NdsDataTable<T>> {
     final rows = _sorted;
     final line = BorderSide(color: c.borderDivider);
 
-    Widget cellBox(Widget child, NdsTableColumn<T> col) {
-      return Expanded(
-        flex: col.flex,
-        child: Padding(
-          padding: const .symmetric(horizontal: NdsSpacing.s150, vertical: NdsSpacing.s150),
-          child: Align(alignment: col.numeric ? .centerEnd : .centerStart, child: child),
-        ),
-      );
-    }
+    Widget cellBox(Widget child, NdsTableColumn<T> col) => Expanded(
+      flex: col.flex,
+      child: Padding(
+        padding: const .symmetric(horizontal: NdsSpacing.s150, vertical: NdsSpacing.s150),
+        child: Align(alignment: col.numeric ? .centerEnd : .centerStart, child: child),
+      ),
+    );
 
     final header = Container(
       decoration: BoxDecoration(
@@ -575,13 +571,11 @@ class _NdsSpinnerState extends State<NdsSpinner> with SingleTickerProviderStateM
   }
 
   @override
-  Widget build(BuildContext context) {
-    return Semantics(
-      label: widget.semanticLabel,
-      child: RotationTransition(
-        turns: _controller,
-        child: NdsIcon(NdsIcons.spinner, size: widget.size, color: widget.color),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => Semantics(
+    label: widget.semanticLabel,
+    child: RotationTransition(
+      turns: _controller,
+      child: NdsIcon(NdsIcons.spinner, size: widget.size, color: widget.color),
+    ),
+  );
 }

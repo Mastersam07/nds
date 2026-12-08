@@ -39,23 +39,21 @@ class _CheckboxGroupExampleState extends State<CheckboxGroupExample> {
   Set<String> _docs = {'nin'};
 
   @override
-  Widget build(BuildContext context) {
-    return ConstrainedBox(
-      constraints: const BoxConstraints(maxWidth: 480),
-      child: NdsCheckboxGroup<String>(
-        legend: 'Which documents do you have?',
-        hint: 'Select all that apply.',
-        options: const [
-          NdsCheckboxOption(value: 'nin', label: 'National Identity Number slip'),
-          NdsCheckboxOption(value: 'passport', label: 'International passport'),
-          NdsCheckboxOption(value: 'licence', label: "Driver's licence"),
-          NdsCheckboxOption(value: 'pvc', label: "Voter's card (PVC)", enabled: false),
-        ],
-        values: _docs,
-        onChanged: (v) => setState(() => _docs = v),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => ConstrainedBox(
+    constraints: const BoxConstraints(maxWidth: 480),
+    child: NdsCheckboxGroup<String>(
+      legend: 'Which documents do you have?',
+      hint: 'Select all that apply.',
+      options: const [
+        NdsCheckboxOption(value: 'nin', label: 'National Identity Number slip'),
+        NdsCheckboxOption(value: 'passport', label: 'International passport'),
+        NdsCheckboxOption(value: 'licence', label: "Driver's licence"),
+        NdsCheckboxOption(value: 'pvc', label: "Voter's card (PVC)", enabled: false),
+      ],
+      values: _docs,
+      onChanged: (v) => setState(() => _docs = v),
+    ),
+  );
 }
 ```
 
@@ -78,21 +76,19 @@ class _CheckboxSingleExampleState extends State<CheckboxSingleExample> {
   bool _agreed = false;
 
   @override
-  Widget build(BuildContext context) {
-    return ConstrainedBox(
-      constraints: const BoxConstraints(maxWidth: 480),
-      child: NdsChoiceGroup(
-        errorText: _agreed ? null : 'Confirm the information is correct to continue',
-        children: [
-          NdsCheckbox(
-            label: 'I confirm the information I have given is correct',
-            value: _agreed,
-            hasError: !_agreed,
-            onChanged: (v) => setState(() => _agreed = v),
-          ),
-        ],
-      ),
-    );
-  }
+  Widget build(BuildContext context) => ConstrainedBox(
+    constraints: const BoxConstraints(maxWidth: 480),
+    child: NdsChoiceGroup(
+      errorText: _agreed ? null : 'Confirm the information is correct to continue',
+      children: [
+        NdsCheckbox(
+          label: 'I confirm the information I have given is correct',
+          value: _agreed,
+          hasError: !_agreed,
+          onChanged: (v) => setState(() => _agreed = v),
+        ),
+      ],
+    ),
+  );
 }
 ```

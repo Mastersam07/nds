@@ -6,41 +6,39 @@ class HeaderDesktopExample extends StatelessWidget {
   const HeaderDesktopExample({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return NdsHeader(
-      device: .desktop,
-      lockup: NdsLockup(
-        type: .ministry,
-        name: 'Example Affairs',
-        coatOfArms: const ArmsStandIn(),
-        mobile: false,
-        onPressed: () {},
+  Widget build(BuildContext context) => NdsHeader(
+    device: .desktop,
+    lockup: NdsLockup(
+      type: .ministry,
+      name: 'Example Affairs',
+      coatOfArms: const ArmsStandIn(),
+      mobile: false,
+      onPressed: () {},
+    ),
+    onSearch: (query) {},
+    onReportGov: () {},
+    navigation: [
+      NdsNavItem(label: 'Home', onPressed: () {}),
+      NdsNavItem(
+        label: 'Services',
+        current: true,
+        links: [
+          NdsNavLink(label: 'Passports', onPressed: () {}),
+          NdsNavLink(label: 'Births and deaths', onPressed: () {}),
+          NdsNavLink(label: 'Fees and payments', onPressed: () {}),
+        ],
       ),
-      onSearch: (query) {},
-      onReportGov: () {},
-      navigation: [
-        NdsNavItem(label: 'Home', onPressed: () {}),
-        NdsNavItem(
-          label: 'Services',
-          current: true,
-          links: [
-            NdsNavLink(label: 'Passports', onPressed: () {}),
-            NdsNavLink(label: 'Births and deaths', onPressed: () {}),
-            NdsNavLink(label: 'Fees and payments', onPressed: () {}),
-          ],
-        ),
-        NdsNavItem(
-          label: 'About us',
-          subMenuType: .rich,
-          subMenuHeading: 'Who we are',
-          links: [
-            NdsNavLink(label: 'Our mandate', description: 'What the law asks us to do.', onPressed: () {}),
-            NdsNavLink(label: 'Leadership', description: 'The people who run the ministry.', onPressed: () {}),
-          ],
-        ),
-        NdsNavItem(label: 'News', onPressed: () {}),
-        NdsNavItem(label: 'Contact', onPressed: () {}),
-      ],
-    );
-  }
+      NdsNavItem(
+        label: 'About us',
+        subMenuType: .rich,
+        subMenuHeading: 'Who we are',
+        links: [
+          NdsNavLink(label: 'Our mandate', description: 'What the law asks us to do.', onPressed: () {}),
+          NdsNavLink(label: 'Leadership', description: 'The people who run the ministry.', onPressed: () {}),
+        ],
+      ),
+      NdsNavItem(label: 'News', onPressed: () {}),
+      NdsNavItem(label: 'Contact', onPressed: () {}),
+    ],
+  );
 }

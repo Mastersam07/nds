@@ -192,13 +192,11 @@ class NdsTextSelectionControls extends TextSelectionControls with TextSelectionH
   Size getHandleSize(double textLineHeight) => const Size(_handleSize, _handleSize);
 
   @override
-  Offset getHandleAnchor(TextSelectionHandleType type, double textLineHeight) {
-    return switch (type) {
-      .left => const Offset(_handleSize, 0),
-      .right => .zero,
-      .collapsed => const Offset(_handleSize / 2, -4),
-    };
-  }
+  Offset getHandleAnchor(TextSelectionHandleType type, double textLineHeight) => switch (type) {
+    .left => const Offset(_handleSize, 0),
+    .right => .zero,
+    .collapsed => const Offset(_handleSize / 2, -4),
+  };
 
   @override
   Widget buildHandle(BuildContext context, TextSelectionHandleType type, double textLineHeight, [VoidCallback? onTap]) {

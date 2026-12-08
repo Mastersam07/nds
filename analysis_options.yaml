@@ -12,6 +12,7 @@ linter:
     require_trailing_commas: false
     always_declare_return_types: true
     avoid_print: true
+    prefer_expression_function_bodies: true
 
 plugins:
   nds_lints:

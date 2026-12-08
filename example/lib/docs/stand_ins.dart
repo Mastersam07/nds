@@ -121,17 +121,11 @@ class PosterStandIn extends StatelessWidget {
   const PosterStandIn({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: 640,
-      height: 360,
-      decoration: const BoxDecoration(
-        gradient: LinearGradient(
-          colors: [NdsPalette.brand800, NdsPalette.brand400],
-          begin: .topLeft,
-          end: .bottomRight,
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => Container(
+    width: 640,
+    height: 360,
+    decoration: const BoxDecoration(
+      gradient: LinearGradient(colors: [NdsPalette.brand800, NdsPalette.brand400], begin: .topLeft, end: .bottomRight),
+    ),
+  );
 }

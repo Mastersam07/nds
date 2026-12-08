@@ -53,13 +53,13 @@ class NdsAlert extends StatelessWidget {
     final compact = layout == .compact;
     final gap = compact ? NdsSpacing.s050 : NdsSpacing.s100;
     final children = <Widget>[
-      if (title != null)
+      if (title case final title?)
         Semantics(
           header: true,
-          child: Text(title!, style: t.bodyMediumEmphasized.copyWith(color: c.textPrimary)),
+          child: Text(title, style: t.bodyMediumEmphasized.copyWith(color: c.textPrimary)),
         ),
-      if (message != null) Text(message!, style: t.bodySmall.copyWith(color: c.textPrimary)),
-      if (reference != null) Text(reference!, style: t.titleMedium.copyWith(color: c.textPrimary)),
+      if (message case final message?) Text(message, style: t.bodySmall.copyWith(color: c.textPrimary)),
+      if (reference case final reference?) Text(reference, style: t.titleMedium.copyWith(color: c.textPrimary)),
       if (links.isNotEmpty)
         Column(
           crossAxisAlignment: .start,
@@ -70,7 +70,7 @@ class NdsAlert extends StatelessWidget {
             ],
           ],
         ),
-      if (action != null) action!,
+      if (action case final action?) action,
     ];
     final urgent = status == .error || status == .warning;
     return Semantics(
@@ -185,7 +185,10 @@ class NdsBadge extends StatelessWidget {
     final content = Row(
       mainAxisSize: .min,
       children: [
-        if (icon != null) ...[NdsIcon(icon!, size: NdsIconSize.sm, color: fg), const SizedBox(width: NdsSpacing.s025)],
+        if (icon case final icon?) ...[
+          NdsIcon(icon, size: NdsIconSize.sm, color: fg),
+          const SizedBox(width: NdsSpacing.s025),
+        ],
         if (count != null)
           Semantics(
             label: '$count $countLabel',
@@ -331,7 +334,7 @@ class NdsBanner extends StatelessWidget {
                 runSpacing: NdsSpacing.s025,
                 children: [
                   Text(message!, style: messageStyle),
-                  if (linkText != null)
+                  if (linkText case final linkText?)
                     NdsPressable(
                       onPressed: onLink,
                       isLink: true,
@@ -341,7 +344,7 @@ class NdsBanner extends StatelessWidget {
                         gapColor: c.staticNaijaGreen,
                         borderRadius: const .all(.circular(NdsRadius.r025)),
                         child: Text(
-                          linkText!,
+                          linkText,
                           style: messageStyle.copyWith(
                             decoration: .underline,
                             decorationColor: white,

@@ -12,16 +12,14 @@ class _RadioInlineExampleState extends State<RadioInlineExample> {
   bool? _yes;
 
   @override
-  Widget build(BuildContext context) {
-    return NdsRadioGroup<bool>(
-      legend: 'Have you applied before?',
-      direction: .horizontal,
-      options: const [
-        NdsRadioOption(value: true, label: 'Yes'),
-        NdsRadioOption(value: false, label: 'No'),
-      ],
-      value: _yes,
-      onChanged: (v) => setState(() => _yes = v),
-    );
-  }
+  Widget build(BuildContext context) => NdsRadioGroup<bool>(
+    legend: 'Have you applied before?',
+    direction: .horizontal,
+    options: const [
+      NdsRadioOption(value: true, label: 'Yes'),
+      NdsRadioOption(value: false, label: 'No'),
+    ],
+    value: _yes,
+    onChanged: (v) => setState(() => _yes = v),
+  );
 }

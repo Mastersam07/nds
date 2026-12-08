@@ -149,13 +149,13 @@ class NdsCookieBannerLayer extends StatelessWidget {
       fit: .passthrough,
       children: [
         child,
-        if (banner != null)
+        if (banner case final banner?)
           Positioned(
             left: left ? inset : null,
             right: right ? inset : null,
             bottom: inset,
             width: mobile ? null : 360,
-            child: SafeArea(top: false, child: banner!),
+            child: SafeArea(top: false, child: banner),
           ),
       ],
     );

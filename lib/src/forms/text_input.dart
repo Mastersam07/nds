@@ -174,7 +174,7 @@ class _NdsTextInputState extends State<NdsTextInput> with NdsTextFieldOwner<NdsT
                   ),
                 ),
               ),
-              if (widget.suffix != null) widget.suffix!,
+              if (widget.suffix case final suffix?) suffix,
             ],
           ),
         );

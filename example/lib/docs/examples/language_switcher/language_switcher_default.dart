@@ -12,20 +12,18 @@ class _LanguageSwitcherDefaultExampleState extends State<LanguageSwitcherDefault
   String _current = 'en';
 
   @override
-  Widget build(BuildContext context) {
-    return Align(
-      alignment: .topRight,
-      child: NdsLanguageSwitcher(
-        current: _current,
-        // English first, then the rest by their own names.
-        languages: const [
-          NdsLanguage(code: 'en', name: 'English'),
-          NdsLanguage(code: 'ha', name: 'Hausa'),
-          NdsLanguage(code: 'ig', name: 'Igbo'),
-          NdsLanguage(code: 'yo', name: 'Yorùbá'),
-        ],
-        onChanged: (language) => setState(() => _current = language.code),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => Align(
+    alignment: .topRight,
+    child: NdsLanguageSwitcher(
+      current: _current,
+      // English first, then the rest by their own names.
+      languages: const [
+        NdsLanguage(code: 'en', name: 'English'),
+        NdsLanguage(code: 'ha', name: 'Hausa'),
+        NdsLanguage(code: 'ig', name: 'Igbo'),
+        NdsLanguage(code: 'yo', name: 'Yorùbá'),
+      ],
+      onChanged: (language) => setState(() => _current = language.code),
+    ),
+  );
 }

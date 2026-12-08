@@ -92,13 +92,13 @@ class _NdsOptionMenuState<T> extends State<NdsOptionMenu<T>> {
         crossAxisAlignment: .stretch,
         mainAxisSize: .min,
         children: [
-          if (widget.header != null)
+          if (widget.header case final header?)
             Container(
               height: _row,
               color: c.surfaceMuted,
               padding: const .symmetric(horizontal: NdsSpacing.s150),
               alignment: .centerStart,
-              child: Text(widget.header!, style: t.bodyMedium.copyWith(color: c.textPrimary)),
+              child: Text(header, style: t.bodyMedium.copyWith(color: c.textPrimary)),
             ),
           if (options.isEmpty && widget.emptyText != null)
             Padding(

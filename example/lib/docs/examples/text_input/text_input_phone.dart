@@ -5,15 +5,13 @@ class TextInputPhoneExample extends StatelessWidget {
   const TextInputPhoneExample({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return ConstrainedBox(
-      constraints: BoxConstraints(maxWidth: 400),
-      child: NdsTextInput(
-        label: 'Phone number',
-        type: .phone,
-        hint: 'We will text you a code. Leave out the first 0.',
-        placeholder: '803 123 4567',
-      ),
-    );
-  }
+  Widget build(BuildContext context) => ConstrainedBox(
+    constraints: BoxConstraints(maxWidth: 400),
+    child: NdsTextInput(
+      label: 'Phone number',
+      type: .phone,
+      hint: 'We will text you a code. Leave out the first 0.',
+      placeholder: '803 123 4567',
+    ),
+  );
 }

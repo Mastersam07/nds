@@ -5,20 +5,18 @@ class TextInputDefaultExample extends StatelessWidget {
   const TextInputDefaultExample({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return ConstrainedBox(
-      constraints: BoxConstraints(maxWidth: 400),
-      child: Column(
-        mainAxisSize: .min,
-        crossAxisAlignment: .stretch,
-        children: [
-          NdsTextInput(label: 'Full name', required: true, autofillHints: [AutofillHints.name]),
-          SizedBox(height: NdsSpacing.s300),
-          NdsTextInput(label: 'Email address', type: .email, hint: 'We will only use this to send your receipt.'),
-          SizedBox(height: NdsSpacing.s300),
-          NdsTextInput(label: 'Middle name', optional: true),
-        ],
-      ),
-    );
-  }
+  Widget build(BuildContext context) => ConstrainedBox(
+    constraints: BoxConstraints(maxWidth: 400),
+    child: Column(
+      mainAxisSize: .min,
+      crossAxisAlignment: .stretch,
+      children: [
+        NdsTextInput(label: 'Full name', required: true, autofillHints: [AutofillHints.name]),
+        SizedBox(height: NdsSpacing.s300),
+        NdsTextInput(label: 'Email address', type: .email, hint: 'We will only use this to send your receipt.'),
+        SizedBox(height: NdsSpacing.s300),
+        NdsTextInput(label: 'Middle name', optional: true),
+      ],
+    ),
+  );
 }

@@ -57,39 +57,37 @@ class _SelectDefaultExampleState extends State<SelectDefaultExample> {
   ];
 
   @override
-  Widget build(BuildContext context) {
-    return ConstrainedBox(
-      constraints: const BoxConstraints(maxWidth: 400),
-      child: Column(
-        mainAxisSize: .min,
-        crossAxisAlignment: .stretch,
-        children: [
-          NdsSelect<String>(
-            label: 'State of residence',
-            placeholder: 'Select a state',
-            hint: 'The state you live in now.',
-            options: [for (final s in _states) NdsOption(value: s, label: s)],
-            value: _state,
-            onChanged: (v) => setState(() => _state = v),
-          ),
-          const SizedBox(height: NdsSpacing.s300),
-          NdsSelect<String>(
-            label: 'Passport office',
-            optional: true,
-            errorText: _office == null ? 'Select the office you will visit' : null,
-            options: const [
-              NdsOption(value: 'ikoyi', label: 'Ikoyi, Lagos'),
-              NdsOption(value: 'alausa', label: 'Alausa, Lagos'),
-              NdsOption(value: 'abuja', label: 'Garki, Abuja'),
-            ],
-            value: _office,
-            onChanged: (v) => setState(() => _office = v),
-          ),
-          const SizedBox(height: NdsSpacing.s300),
-          const NdsSelect<String>(label: 'Local government area', options: [], value: null, onChanged: null),
-        ],
-      ),
-    );
-  }
+  Widget build(BuildContext context) => ConstrainedBox(
+    constraints: const BoxConstraints(maxWidth: 400),
+    child: Column(
+      mainAxisSize: .min,
+      crossAxisAlignment: .stretch,
+      children: [
+        NdsSelect<String>(
+          label: 'State of residence',
+          placeholder: 'Select a state',
+          hint: 'The state you live in now.',
+          options: [for (final s in _states) NdsOption(value: s, label: s)],
+          value: _state,
+          onChanged: (v) => setState(() => _state = v),
+        ),
+        const SizedBox(height: NdsSpacing.s300),
+        NdsSelect<String>(
+          label: 'Passport office',
+          optional: true,
+          errorText: _office == null ? 'Select the office you will visit' : null,
+          options: const [
+            NdsOption(value: 'ikoyi', label: 'Ikoyi, Lagos'),
+            NdsOption(value: 'alausa', label: 'Alausa, Lagos'),
+            NdsOption(value: 'abuja', label: 'Garki, Abuja'),
+          ],
+          value: _office,
+          onChanged: (v) => setState(() => _office = v),
+        ),
+        const SizedBox(height: NdsSpacing.s300),
+        const NdsSelect<String>(label: 'Local government area', options: [], value: null, onChanged: null),
+      ],
+    ),
+  );
 }
 ```

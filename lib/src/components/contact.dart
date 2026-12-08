@@ -103,8 +103,8 @@ class NdsContactBlock extends StatelessWidget {
 
     Widget item(NdsContactItem item) {
       final Widget value;
-      if (item.text != null) {
-        value = Text(item.text!, style: textStyle);
+      if (item.text case final text?) {
+        value = Text(text, style: textStyle);
       } else if (item.links.isNotEmpty) {
         value = Wrap(
           crossAxisAlignment: .end,
@@ -187,10 +187,10 @@ class NdsContactBlock extends StatelessWidget {
         crossAxisAlignment: .stretch,
         mainAxisSize: .min,
         children: [
-          if (heading != null) ...[
+          if (heading case final heading?) ...[
             Semantics(
               header: true,
-              child: Text(heading!, style: (compact ? t.titleSmall : t.titleMedium).copyWith(color: c.textPrimary)),
+              child: Text(heading, style: (compact ? t.titleSmall : t.titleMedium).copyWith(color: c.textPrimary)),
             ),
             SizedBox(height: compact ? NdsSpacing.s200 : NdsSpacing.s300),
           ],

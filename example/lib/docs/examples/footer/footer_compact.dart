@@ -6,27 +6,25 @@ class FooterCompactExample extends StatelessWidget {
   const FooterCompactExample({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return NdsFooter(
-      layout: .compact,
-      prefix: 'Federal Ministry of',
-      name: 'Example Affairs',
-      copyright: '© 2026 Federal Ministry of Example Affairs',
-      logo: const ArmsStandIn(),
-      onHome: () {},
-      social: [
-        NdsSocialLink(platform: .facebook, onPressed: () {}),
-        NdsSocialLink(platform: .x, onPressed: () {}),
-        NdsSocialLink(platform: .instagram, onPressed: () {}),
-        NdsSocialLink(platform: .linkedin, onPressed: () {}),
-        NdsSocialLink(platform: .youtube, onPressed: () {}),
-      ],
-      legal: [
-        NdsFooterLink(label: 'Privacy policy', onPressed: () {}),
-        NdsFooterLink(label: 'Cookie settings', onPressed: () {}),
-        NdsFooterLink(label: 'Accessibility statement', onPressed: () {}),
-        NdsFooterLink(label: 'Terms of use', onPressed: () {}),
-      ],
-    );
-  }
+  Widget build(BuildContext context) => NdsFooter(
+    layout: .compact,
+    prefix: 'Federal Ministry of',
+    name: 'Example Affairs',
+    copyright: '© 2026 Federal Ministry of Example Affairs',
+    logo: const ArmsStandIn(),
+    onHome: () {},
+    social: [
+      NdsSocialLink(platform: .facebook, onPressed: () {}),
+      NdsSocialLink(platform: .x, onPressed: () {}),
+      NdsSocialLink(platform: .instagram, onPressed: () {}),
+      NdsSocialLink(platform: .linkedin, onPressed: () {}),
+      NdsSocialLink(platform: .youtube, onPressed: () {}),
+    ],
+    legal: [
+      NdsFooterLink(label: 'Privacy policy', onPressed: () {}),
+      NdsFooterLink(label: 'Cookie settings', onPressed: () {}),
+      NdsFooterLink(label: 'Accessibility statement', onPressed: () {}),
+      NdsFooterLink(label: 'Terms of use', onPressed: () {}),
+    ],
+  );
 }

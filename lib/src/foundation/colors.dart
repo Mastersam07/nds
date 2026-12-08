@@ -24,17 +24,15 @@ class NdsActionColors {
   final Color text;
   final Color disabled;
 
-  static NdsActionColors lerp(NdsActionColors a, NdsActionColors b, double t) {
-    return NdsActionColors(
-      base: Color.lerp(a.base, b.base, t)!,
-      hover: Color.lerp(a.hover, b.hover, t)!,
-      pressed: Color.lerp(a.pressed, b.pressed, t)!,
-      subtle: Color.lerp(a.subtle, b.subtle, t)!,
-      border: Color.lerp(a.border, b.border, t)!,
-      text: Color.lerp(a.text, b.text, t)!,
-      disabled: Color.lerp(a.disabled, b.disabled, t)!,
-    );
-  }
+  static NdsActionColors lerp(NdsActionColors a, NdsActionColors b, double t) => NdsActionColors(
+    base: Color.lerp(a.base, b.base, t)!,
+    hover: Color.lerp(a.hover, b.hover, t)!,
+    pressed: Color.lerp(a.pressed, b.pressed, t)!,
+    subtle: Color.lerp(a.subtle, b.subtle, t)!,
+    border: Color.lerp(a.border, b.border, t)!,
+    text: Color.lerp(a.text, b.text, t)!,
+    disabled: Color.lerp(a.disabled, b.disabled, t)!,
+  );
 }
 
 @immutable
@@ -50,13 +48,11 @@ class NdsStatusColors {
   /// Outline; also a fill for hairlines and dividers.
   final Color border;
 
-  static NdsStatusColors lerp(NdsStatusColors a, NdsStatusColors b, double t) {
-    return NdsStatusColors(
-      background: Color.lerp(a.background, b.background, t)!,
-      surface: Color.lerp(a.surface, b.surface, t)!,
-      border: Color.lerp(a.border, b.border, t)!,
-    );
-  }
+  static NdsStatusColors lerp(NdsStatusColors a, NdsStatusColors b, double t) => NdsStatusColors(
+    background: Color.lerp(a.background, b.background, t)!,
+    surface: Color.lerp(a.surface, b.surface, t)!,
+    border: Color.lerp(a.border, b.border, t)!,
+  );
 }
 
 /// NDS colour roles: text, surface, border, action and status.
@@ -235,37 +231,35 @@ class NdsColors {
     NdsStatusColors? error,
     Color? brand900,
     Color? scrim,
-  }) {
-    return NdsColors(
-      textPrimary: textPrimary ?? this.textPrimary,
-      textSecondary: textSecondary ?? this.textSecondary,
-      textMuted: textMuted ?? this.textMuted,
-      textDisabled: textDisabled ?? this.textDisabled,
-      textWhite: textWhite ?? this.textWhite,
-      textLink: textLink ?? this.textLink,
-      surfaceCanvas: surfaceCanvas ?? this.surfaceCanvas,
-      surfaceSubtle: surfaceSubtle ?? this.surfaceSubtle,
-      surfaceMuted: surfaceMuted ?? this.surfaceMuted,
-      surfaceContainer: surfaceContainer ?? this.surfaceContainer,
-      borderDefault: borderDefault ?? this.borderDefault,
-      borderStrong: borderStrong ?? this.borderStrong,
-      borderSubtle: borderSubtle ?? this.borderSubtle,
-      borderDivider: borderDivider ?? this.borderDivider,
-      borderDark: borderDark ?? this.borderDark,
-      borderFocus: borderFocus ?? this.borderFocus,
-      primary: primary ?? this.primary,
-      secondary: secondary ?? this.secondary,
-      tertiary: tertiary ?? this.tertiary,
-      info: info ?? this.info,
-      infoHover: infoHover ?? this.infoHover,
-      infoPressed: infoPressed ?? this.infoPressed,
-      success: success ?? this.success,
-      warning: warning ?? this.warning,
-      error: error ?? this.error,
-      brand900: brand900 ?? this.brand900,
-      scrim: scrim ?? this.scrim,
-    );
-  }
+  }) => NdsColors(
+    textPrimary: textPrimary ?? this.textPrimary,
+    textSecondary: textSecondary ?? this.textSecondary,
+    textMuted: textMuted ?? this.textMuted,
+    textDisabled: textDisabled ?? this.textDisabled,
+    textWhite: textWhite ?? this.textWhite,
+    textLink: textLink ?? this.textLink,
+    surfaceCanvas: surfaceCanvas ?? this.surfaceCanvas,
+    surfaceSubtle: surfaceSubtle ?? this.surfaceSubtle,
+    surfaceMuted: surfaceMuted ?? this.surfaceMuted,
+    surfaceContainer: surfaceContainer ?? this.surfaceContainer,
+    borderDefault: borderDefault ?? this.borderDefault,
+    borderStrong: borderStrong ?? this.borderStrong,
+    borderSubtle: borderSubtle ?? this.borderSubtle,
+    borderDivider: borderDivider ?? this.borderDivider,
+    borderDark: borderDark ?? this.borderDark,
+    borderFocus: borderFocus ?? this.borderFocus,
+    primary: primary ?? this.primary,
+    secondary: secondary ?? this.secondary,
+    tertiary: tertiary ?? this.tertiary,
+    info: info ?? this.info,
+    infoHover: infoHover ?? this.infoHover,
+    infoPressed: infoPressed ?? this.infoPressed,
+    success: success ?? this.success,
+    warning: warning ?? this.warning,
+    error: error ?? this.error,
+    brand900: brand900 ?? this.brand900,
+    scrim: scrim ?? this.scrim,
+  );
 
   static NdsColors lerp(NdsColors a, NdsColors b, double t) {
     Color c(Color x, Color y) => Color.lerp(x, y, t)!;

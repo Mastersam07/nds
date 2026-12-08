@@ -170,8 +170,7 @@ class _NdsPressableState extends State<NdsPressable> {
   };
 
   void _activate() {
-    if (!_enabled) return;
-    widget.onPressed!();
+    if (widget.onPressed case final onPressed?) onPressed();
   }
 
   void _setPressed(bool value) {

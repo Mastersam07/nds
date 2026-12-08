@@ -5,16 +5,14 @@ class ButtonIconsExample extends StatelessWidget {
   const ButtonIconsExample({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return Wrap(
-      spacing: NdsSpacing.s200,
-      runSpacing: NdsSpacing.s200,
-      crossAxisAlignment: .center,
-      children: [
-        NdsButton(label: 'Continue', trailingIcon: NdsIcons.arrowRight, onPressed: () {}),
-        NdsButton(label: 'Download form', leadingIcon: NdsIcons.download, variant: .tertiary, onPressed: () {}),
-        NdsButton.icon(icon: NdsIcons.arrowRight, semanticLabel: 'Continue', onPressed: () {}),
-      ],
-    );
-  }
+  Widget build(BuildContext context) => Wrap(
+    spacing: NdsSpacing.s200,
+    runSpacing: NdsSpacing.s200,
+    crossAxisAlignment: .center,
+    children: [
+      NdsButton(label: 'Continue', trailingIcon: NdsIcons.arrowRight, onPressed: () {}),
+      NdsButton(label: 'Download form', leadingIcon: NdsIcons.download, variant: .tertiary, onPressed: () {}),
+      NdsButton.icon(icon: NdsIcons.arrowRight, semanticLabel: 'Continue', onPressed: () {}),
+    ],
+  );
 }

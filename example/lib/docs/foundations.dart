@@ -85,115 +85,110 @@ class _IntroductionBody extends StatelessWidget {
   const _IntroductionBody();
 
   @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: .stretch,
-      children: [
-        NdsKeyFigures(
-          alignStart: true,
-          countUp: false,
-          figures: [
-            NdsKeyFigure(
-              value: '${componentGroups.where((g) => g.title != 'Patterns').expand((g) => g.pages).length}',
-              label: 'Components',
-            ),
-            NdsKeyFigure(
-              value: '${componentGroups.where((g) => g.title == 'Patterns').expand((g) => g.pages).length}',
-              label: 'Patterns',
-            ),
-            const NdsKeyFigure(value: '29', label: 'Text styles'),
-            NdsKeyFigure(value: '${NdsIcons.all.length}', label: 'Icons'),
-            const NdsKeyFigure(value: '0', label: 'Material imports'),
-          ],
-        ),
-        const SizedBox(height: NdsSpacing.s600),
-        const DocSection(
-          title: 'What it is',
-          children: [
-            DocParagraph(
-              'Every value comes from the published NDS packages: `@nigerian-design-system/tokens` for colour, '
-              'type, spacing, radius, motion and layout; `component-spec` for each component\'s options; '
-              '`styles` for the exact states; and `icons` for the icon set, converted to Flutter paths.',
-            ),
-            DocBullets(
-              items: [
-                'Colour roles, never raw values: `theme.colors.primary.base`, `theme.colors.error.surface`.',
-                'Type, grid and spacing switch between mobile, tablet and desktop at 768px and 1280px, as the NDS CSS does.',
-                'Keyboard focus shows the NDS ring: a 1px canvas gap and a 2px `border/focus` stroke.',
-                'Reduced motion turns transitions into cuts.',
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: .stretch,
+    children: [
+      NdsKeyFigures(
+        alignStart: true,
+        countUp: false,
+        figures: [
+          NdsKeyFigure(
+            value: '${componentGroups.where((g) => g.title != 'Patterns').expand((g) => g.pages).length}',
+            label: 'Components',
+          ),
+          NdsKeyFigure(
+            value: '${componentGroups.where((g) => g.title == 'Patterns').expand((g) => g.pages).length}',
+            label: 'Patterns',
+          ),
+          const NdsKeyFigure(value: '29', label: 'Text styles'),
+          NdsKeyFigure(value: '${NdsIcons.all.length}', label: 'Icons'),
+          const NdsKeyFigure(value: '0', label: 'Material imports'),
+        ],
+      ),
+      const SizedBox(height: NdsSpacing.s600),
+      const DocSection(
+        title: 'What it is',
+        children: [
+          DocParagraph(
+            'Every value comes from the published NDS packages: `@nigerian-design-system/tokens` for colour, '
+            'type, spacing, radius, motion and layout; `component-spec` for each component\'s options; '
+            '`styles` for the exact states; and `icons` for the icon set, converted to Flutter paths.',
+          ),
+          DocBullets(
+            items: [
+              'Colour roles, never raw values: `theme.colors.primary.base`, `theme.colors.error.surface`.',
+              'Type, grid and spacing switch between mobile, tablet and desktop at 768px and 1280px, as the NDS CSS does.',
+              'Keyboard focus shows the NDS ring: a 1px canvas gap and a 2px `border/focus` stroke.',
+              'Reduced motion turns transitions into cuts.',
+            ],
+          ),
+        ],
+      ),
+      const SizedBox(height: NdsSpacing.s600),
+      const DocSection(
+        title: 'Install',
+        children: [
+          DocParagraph('Add the package to `pubspec.yaml`:'),
+          CodeBlock(code: _install),
+          DocParagraph(
+            'Wrap your app in `NdsApp`. It is a `WidgetsApp` with the NDS theme, page transitions and a toast host. '
+            'A government service shows the official banner at the very top of every screen:',
+          ),
+          CodeBlock(code: _app),
+        ],
+      ),
+      const SizedBox(height: NdsSpacing.s600),
+      const DocSection(
+        title: 'How it fits together',
+        children: [
+          DocParagraph('Each layer builds on the one before it. Change a foundation and every component follows.'),
+          NdsStepper(
+            layout: .vertical,
+            semanticLabel: 'Layers of the system',
+            steps: [
+              NdsStep(label: 'Principles', description: 'Why we make the choices we make.'),
+              NdsStep(label: 'Foundations', description: 'Colour, type, spacing, icons and the coat of arms.'),
+              NdsStep(label: 'Components', description: 'Button, text input, alert, modal and the rest.'),
+              NdsStep(label: 'Patterns', description: 'Components working together for a common task, such as an FAQ.'),
+              NdsStep(label: 'Services', description: 'Whole services for ministries, departments and agencies.'),
+            ],
+          ),
+        ],
+      ),
+      const SizedBox(height: NdsSpacing.s600),
+      const DocSection(
+        title: 'Check before you publish',
+        children: [
+          DocParagraph('NDS sets four rules for every federal site. In an app they become:'),
+          DocTable(
+            columns: ['Rule', 'On the web', 'In a Flutter app'],
+            rows: [
+              [
+                'Accessibility',
+                'Meets WCAG 2.2 Level AA.',
+                'Every control has a semantics label; contrast, focus order and target sizes meet AA.',
               ],
-            ),
-          ],
-        ),
-        const SizedBox(height: NdsSpacing.s600),
-        const DocSection(
-          title: 'Install',
-          children: [
-            DocParagraph('Add the package to `pubspec.yaml`:'),
-            CodeBlock(code: _install),
-            DocParagraph(
-              'Wrap your app in `NdsApp`. It is a `WidgetsApp` with the NDS theme, page transitions and a toast host. '
-              'A government service shows the official banner at the very top of every screen:',
-            ),
-            CodeBlock(code: _app),
-          ],
-        ),
-        const SizedBox(height: NdsSpacing.s600),
-        const DocSection(
-          title: 'How it fits together',
-          children: [
-            DocParagraph('Each layer builds on the one before it. Change a foundation and every component follows.'),
-            NdsStepper(
-              layout: .vertical,
-              semanticLabel: 'Layers of the system',
-              steps: [
-                NdsStep(label: 'Principles', description: 'Why we make the choices we make.'),
-                NdsStep(label: 'Foundations', description: 'Colour, type, spacing, icons and the coat of arms.'),
-                NdsStep(label: 'Components', description: 'Button, text input, alert, modal and the rest.'),
-                NdsStep(
-                  label: 'Patterns',
-                  description: 'Components working together for a common task, such as an FAQ.',
-                ),
-                NdsStep(label: 'Services', description: 'Whole services for ministries, departments and agencies.'),
+              [
+                'Page weight',
+                'Each page is under 700 KB.',
+                'The components ship no images, icon fonts or extra packages. Keep your own assets small.',
               ],
-            ),
-          ],
-        ),
-        const SizedBox(height: NdsSpacing.s600),
-        const DocSection(
-          title: 'Check before you publish',
-          children: [
-            DocParagraph('NDS sets four rules for every federal site. In an app they become:'),
-            DocTable(
-              columns: ['Rule', 'On the web', 'In a Flutter app'],
-              rows: [
-                [
-                  'Accessibility',
-                  'Meets WCAG 2.2 Level AA.',
-                  'Every control has a semantics label; contrast, focus order and target sizes meet AA.',
-                ],
-                [
-                  'Page weight',
-                  'Each page is under 700 KB.',
-                  'The components ship no images, icon fonts or extra packages. Keep your own assets small.',
-                ],
-                [
-                  'Speed',
-                  'Essential content loads in 3 seconds on 3G.',
-                  'Show the first screen without waiting on the network; load the rest after.',
-                ],
-                [
-                  'Masthead',
-                  'The official masthead shows at the top of every page.',
-                  '`NdsBanner.official` at the top of every screen of a government service.',
-                ],
+              [
+                'Speed',
+                'Essential content loads in 3 seconds on 3G.',
+                'Show the first screen without waiting on the network; load the rest after.',
               ],
-            ),
-          ],
-        ),
-      ],
-    );
-  }
+              [
+                'Masthead',
+                'The official masthead shows at the top of every page.',
+                '`NdsBanner.official` at the top of every screen of a government service.',
+              ],
+            ],
+          ),
+        ],
+      ),
+    ],
+  );
 }
 
 final principlesDoc = ComponentDoc(
@@ -241,32 +236,30 @@ class _PrinciplesBody extends StatelessWidget {
   ];
 
   @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: .stretch,
-      children: [
-        DocSection(
-          title: 'Foundations',
-          children: [
-            const DocParagraph(
-              'Understand the context first. Ground every design, technical or buying decision in these two.',
-            ),
-            for (var i = 0; i < _foundations.length; i++)
-              _Principle(number: i + 1, title: _foundations[i].$1, body: _foundations[i].$2),
-          ],
-        ),
-        const SizedBox(height: NdsSpacing.s600),
-        DocSection(
-          title: 'Enablers',
-          children: [
-            const DocParagraph('How we build. Use them as checks throughout design, development and improvement.'),
-            for (var i = 0; i < _enablers.length; i++)
-              _Principle(number: i + 3, title: _enablers[i].$1, body: _enablers[i].$2),
-          ],
-        ),
-      ],
-    );
-  }
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: .stretch,
+    children: [
+      DocSection(
+        title: 'Foundations',
+        children: [
+          const DocParagraph(
+            'Understand the context first. Ground every design, technical or buying decision in these two.',
+          ),
+          for (var i = 0; i < _foundations.length; i++)
+            _Principle(number: i + 1, title: _foundations[i].$1, body: _foundations[i].$2),
+        ],
+      ),
+      const SizedBox(height: NdsSpacing.s600),
+      DocSection(
+        title: 'Enablers',
+        children: [
+          const DocParagraph('How we build. Use them as checks throughout design, development and improvement.'),
+          for (var i = 0; i < _enablers.length; i++)
+            _Principle(number: i + 3, title: _enablers[i].$1, body: _enablers[i].$2),
+        ],
+      ),
+    ],
+  );
 }
 
 class _Principle extends StatelessWidget {

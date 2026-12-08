@@ -36,27 +36,25 @@ class _BannerTypesExampleState extends State<BannerTypesExample> {
   bool _showAnnouncement = true;
 
   @override
-  Widget build(BuildContext context) {
-    return Column(
-      mainAxisSize: .min,
-      children: [
-        NdsBanner.official(onKnow: () {}),
-        const SizedBox(height: NdsSpacing.s200),
-        if (_showAnnouncement)
-          NdsBanner.siteWide(
-            message: 'New passport fees apply from 1 January 2027.',
-            linkText: 'See the new fees',
-            onLink: () {},
-            onDismiss: () => setState(() => _showAnnouncement = false),
-          )
-        else
-          NdsButton(
-            label: 'Show announcement again',
-            variant: .tertiary,
-            onPressed: () => setState(() => _showAnnouncement = true),
-          ),
-      ],
-    );
-  }
+  Widget build(BuildContext context) => Column(
+    mainAxisSize: .min,
+    children: [
+      NdsBanner.official(onKnow: () {}),
+      const SizedBox(height: NdsSpacing.s200),
+      if (_showAnnouncement)
+        NdsBanner.siteWide(
+          message: 'New passport fees apply from 1 January 2027.',
+          linkText: 'See the new fees',
+          onLink: () {},
+          onDismiss: () => setState(() => _showAnnouncement = false),
+        )
+      else
+        NdsButton(
+          label: 'Show announcement again',
+          variant: .tertiary,
+          onPressed: () => setState(() => _showAnnouncement = true),
+        ),
+    ],
+  );
 }
 ```

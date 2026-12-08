@@ -15,12 +15,10 @@ class CustomizerPanel extends StatelessWidget {
   static final NdsThemeData _chrome = NdsThemeData();
 
   @override
-  Widget build(BuildContext context) {
-    return MediaQuery(
-      data: MediaQuery.of(context).copyWith(textScaler: .noScaling),
-      child: NdsTheme(data: _chrome, responsive: false, child: const _Panel()),
-    );
-  }
+  Widget build(BuildContext context) => MediaQuery(
+    data: MediaQuery.of(context).copyWith(textScaler: .noScaling),
+    child: NdsTheme(data: _chrome, responsive: false, child: const _Panel()),
+  );
 }
 
 class _Panel extends StatefulWidget {
