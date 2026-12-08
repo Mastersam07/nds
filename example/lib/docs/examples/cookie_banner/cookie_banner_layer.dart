@@ -27,14 +27,19 @@ class _CookieBannerLayerExampleState extends State<CookieBannerLayerExample> {
               ),
         child: ColoredBox(
           color: theme.colors.surfaceSubtle,
-          child: Center(
+          // The page sits at the top so the banner never covers it.
+          child: Align(
+            alignment: .topCenter,
             child: _decided
                 ? NdsButton(
                     label: 'Cookie settings',
                     variant: .tertiary,
                     onPressed: () => setState(() => _decided = false),
                   )
-                : Text('The page', style: theme.typography.bodyMedium),
+                : Padding(
+                    padding: const .all(NdsSpacing.s300),
+                    child: Text('The page', style: theme.typography.bodyMedium),
+                  ),
           ),
         ),
       ),

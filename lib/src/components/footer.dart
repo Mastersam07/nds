@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/widgets.dart';
 
 import '../foundation/icon.dart';
@@ -244,9 +246,16 @@ class _Parts {
     );
   }
 
-  Widget groups(int columns) => _Grid(
-    columns: columns,
-    children: [for (final g in f.groups) _FooterGroup(group: g)],
+  /// As many columns as fit at [minWidth] or wider, up to [maxColumns], so
+  /// labels like "Publications" never break mid-word.
+  static int fit(double width, int maxColumns, {double minWidth = 160}) =>
+      ((width + NdsSpacing.s400) ~/ (minWidth + NdsSpacing.s400)).clamp(1, maxColumns);
+
+  Widget groups(int maxColumns) => LayoutBuilder(
+    builder: (context, box) => _Grid(
+      columns: fit(box.maxWidth, maxColumns),
+      children: [for (final g in f.groups) _FooterGroup(group: g)],
+    ),
   );
 
   Widget contactView(NdsFooterContact contact, {bool showHeading = true}) =>
@@ -272,7 +281,11 @@ class _Parts {
           if (f.groups.isNotEmpty) Expanded(child: groups(3)),
           if (f.groups.isNotEmpty && contact != null) SizedBox(width: gap),
           if (contact != null)
-            SizedBox(width: constraints.maxWidth * 0.25 - NdsSpacing.s300, child: contactView(contact)),
+            SizedBox(
+              // A quarter of the width, but never so narrow that an email address wraps.
+              width: math.max(constraints.maxWidth * 0.25 - NdsSpacing.s300, 220),
+              child: contactView(contact),
+            ),
         ],
       ),
     );
@@ -320,7 +333,12 @@ class _Parts {
   Widget twoToneBody() {
     final contact = f.contact;
     final cells = [if (contact != null) contactView(contact), for (final g in f.groups) _FooterGroup(group: g)];
-    if (wide) return _Grid(columns: 4, columnGap: NdsSpacing.s400, children: cells);
+    if (wide) {
+      return LayoutBuilder(
+        builder: (context, box) =>
+            _Grid(columns: fit(box.maxWidth, 4, minWidth: 200), columnGap: NdsSpacing.s400, children: cells),
+      );
+    }
     return Column(
       crossAxisAlignment: .stretch,
       mainAxisSize: .min,

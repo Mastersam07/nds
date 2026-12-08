@@ -30,6 +30,8 @@ Design guidance: https://www.design.gov.ng/components/header/
 Sections with links open a submenu: a list, or rich links with descriptions.
 
 ```dart
+import 'dart:math' as math;
+
 import 'package:example/docs/stand_ins.dart';
 import 'package:flutter/widgets.dart';
 import 'package:nds_flutter/nds_flutter.dart';
@@ -38,7 +40,16 @@ class HeaderDesktopExample extends StatelessWidget {
   const HeaderDesktopExample({super.key});
 
   @override
-  Widget build(BuildContext context) => NdsHeader(
+  // The desktop layout needs room. On a phone the preview scrolls sideways
+  // instead of squeezing the lockup.
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) => SingleChildScrollView(
+      scrollDirection: .horizontal,
+      child: SizedBox(width: math.max(box.maxWidth, 720), child: _header()),
+    ),
+  );
+
+  Widget _header() => NdsHeader(
     device: .desktop,
     lockup: NdsLockup(
       type: .ministry,

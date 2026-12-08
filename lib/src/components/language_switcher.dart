@@ -56,6 +56,12 @@ class NdsLanguageSwitcher extends StatefulWidget {
 
 class _NdsLanguageSwitcherState extends State<NdsLanguageSwitcher> {
   bool _open = false;
+
+  /// Whether the trigger has keyboard focus, read when the menu opens: only a
+  /// keyboard-opened menu moves focus into the list, so a mouse click never
+  /// shows a focus ring.
+  bool _triggerFocusVisible = false;
+  bool _keyboardOpened = false;
   final FocusNode _trigger = FocusNode(debugLabel: 'NdsLanguageSwitcher');
 
   @override
@@ -82,57 +88,68 @@ class _NdsLanguageSwitcherState extends State<NdsLanguageSwitcher> {
     final enabled = widget.onChanged != null;
 
     final trigger = NdsPressable(
-      onPressed: enabled ? () => setState(() => _open = !_open) : null,
+      onPressed: enabled
+          ? () => setState(() {
+              _open = !_open;
+              _keyboardOpened = _open && _triggerFocusVisible;
+            })
+          : null,
       focusNode: _trigger,
       expanded: _open,
       semanticLabel: '${widget.semanticLabel}: ${current.name}',
       excludeChildSemantics: true,
-      builder: (context, s) => NdsFocusRing(
-        visible: s.focusVisible,
-        child: NdsAnimatedBox(
-          constraints: BoxConstraints(minHeight: mobile ? 44 : NdsSpacing.s250 + NdsSpacing.s100),
-          padding: .symmetric(horizontal: mobile ? NdsSpacing.s150 : NdsSpacing.s100, vertical: NdsSpacing.s050),
-          decoration: BoxDecoration(
-            color: _open || s.hovered || s.focusVisible ? c.surfaceContainer : c.surfaceContainer.withValues(alpha: 0),
-            borderRadius: const .all(.circular(NdsRadius.r050)),
-          ),
-          child: Row(
-            mainAxisSize: .min,
-            children: [
-              NdsIcon(NdsIcons.globe, size: NdsIconSize.sm, color: enabled ? c.textPrimary : c.textDisabled),
-              const SizedBox(width: NdsSpacing.s075),
-              Text(
-                current.name,
-                locale: Locale(current.code),
-                style: t.labelMedium.copyWith(
-                  color: enabled ? c.textPrimary : c.textDisabled,
-                  decoration: s.hovered ? .underline : null,
-                  decorationColor: c.textPrimary,
+      builder: (context, s) {
+        _triggerFocusVisible = s.focusVisible;
+        return NdsFocusRing(
+          visible: s.focusVisible,
+          child: NdsAnimatedBox(
+            constraints: BoxConstraints(minHeight: mobile ? 44 : NdsSpacing.s250 + NdsSpacing.s100),
+            padding: .symmetric(horizontal: mobile ? NdsSpacing.s150 : NdsSpacing.s100, vertical: NdsSpacing.s050),
+            decoration: BoxDecoration(
+              color: _open || s.hovered || s.focusVisible
+                  ? c.surfaceContainer
+                  : c.surfaceContainer.withValues(alpha: 0),
+              borderRadius: const .all(.circular(NdsRadius.r050)),
+            ),
+            child: Row(
+              mainAxisSize: .min,
+              children: [
+                NdsIcon(NdsIcons.globe, size: NdsIconSize.sm, color: enabled ? c.textPrimary : c.textDisabled),
+                const SizedBox(width: NdsSpacing.s075),
+                Text(
+                  current.name,
+                  locale: Locale(current.code),
+                  style: t.labelMedium.copyWith(
+                    color: enabled ? c.textPrimary : c.textDisabled,
+                    decoration: s.hovered ? .underline : null,
+                    decorationColor: c.textPrimary,
+                  ),
                 ),
-              ),
-              const SizedBox(width: NdsSpacing.s075),
-              AnimatedRotation(
-                turns: _open ? 0.5 : 0,
-                duration: ndsDuration(context, const Duration(milliseconds: 150)),
-                child: NdsIcon(NdsIcons.caret, size: NdsIconSize.sm, color: enabled ? c.textPrimary : c.textDisabled),
-              ),
-            ],
+                const SizedBox(width: NdsSpacing.s075),
+                AnimatedRotation(
+                  turns: _open ? 0.5 : 0,
+                  duration: ndsDuration(context, const Duration(milliseconds: 150)),
+                  child: NdsIcon(NdsIcons.caret, size: NdsIconSize.sm, color: enabled ? c.textPrimary : c.textDisabled),
+                ),
+              ],
+            ),
           ),
-        ),
-      ),
+        );
+      },
     );
 
     return NdsAnchoredPanel(
       open: _open,
-      onClose: () => _close(refocus: true),
+      onClose: () => _close(refocus: _keyboardOpened),
       alignEnd: true,
       anchor: trigger,
       panel: _LanguageMenu(
         languages: widget.languages,
         current: current.code,
         header: widget.menuHeader,
+        focusCurrent: _keyboardOpened,
         onSelect: (language) {
-          _close(refocus: true);
+          _close(refocus: _keyboardOpened);
           if (language.code != widget.current) widget.onChanged?.call(language);
         },
       ),
@@ -141,7 +158,17 @@ class _NdsLanguageSwitcherState extends State<NdsLanguageSwitcher> {
 }
 
 class _LanguageMenu extends StatelessWidget {
-  const _LanguageMenu({required this.languages, required this.current, required this.onSelect, this.header});
+  const _LanguageMenu({
+    required this.languages,
+    required this.current,
+    required this.onSelect,
+    required this.focusCurrent,
+    this.header,
+  });
+
+  /// Move focus to the current language: only when the menu was opened from
+  /// the keyboard, so pointer users never see a focus ring.
+  final bool focusCurrent;
 
   final List<NdsLanguage> languages;
   final String current;
@@ -182,7 +209,7 @@ class _LanguageMenu extends StatelessWidget {
               for (final language in languages)
                 NdsPressable(
                   onPressed: () => onSelect(language),
-                  autofocus: language.code == current,
+                  autofocus: focusCurrent && language.code == current,
                   isLink: true,
                   selected: language.code == current,
                   semanticLabel: language.name,

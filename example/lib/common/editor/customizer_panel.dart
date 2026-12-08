@@ -244,6 +244,7 @@ class _ScaleStrip extends StatelessWidget {
           child: SizedBox(
             height: 32,
             child: Row(
+              crossAxisAlignment: .stretch,
               children: [for (final c in scale.steps) Expanded(child: ColoredBox(color: c))],
             ),
           ),
