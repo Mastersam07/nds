@@ -1,0 +1,66 @@
+name: example
+description: "Docs site and component browser for the Nigerian Design System for Flutter."
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.11.0 <4.0.0"
+  flutter: ">=3.41.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  nds_flutter:
+    path: ..
+  google_fonts: ^8.2.1
+  syntax_highlight: ^0.5.0
+  url_launcher: ^6.3.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  # The docs show the exact source of each example; every example folder
+  # is bundled so the Code tab can load it.
+  assets:
+    - lib/docs/examples/material/
+    - lib/docs/examples/accordion/
+    - lib/docs/examples/alert/
+    - lib/docs/examples/badge/
+    - lib/docs/examples/banner/
+    - lib/docs/examples/breadcrumb/
+    - lib/docs/examples/button/
+    - lib/docs/examples/card/
+    - lib/docs/examples/checkbox/
+    - lib/docs/examples/combo_box/
+    - lib/docs/examples/contact_block/
+    - lib/docs/examples/cookie_banner/
+    - lib/docs/examples/data_table/
+    - lib/docs/examples/date_input/
+    - lib/docs/examples/error_summary/
+    - lib/docs/examples/faq/
+    - lib/docs/examples/file_upload/
+    - lib/docs/examples/footer/
+    - lib/docs/examples/form_field/
+    - lib/docs/examples/header/
+    - lib/docs/examples/input_group/
+    - lib/docs/examples/key_figures/
+    - lib/docs/examples/language_switcher/
+    - lib/docs/examples/link/
+    - lib/docs/examples/lockup/
+    - lib/docs/examples/meet_the_leadership/
+    - lib/docs/examples/modal/
+    - lib/docs/examples/office_location/
+    - lib/docs/examples/pagination/
+    - lib/docs/examples/radio/
+    - lib/docs/examples/search_field/
+    - lib/docs/examples/select/
+    - lib/docs/examples/stepper/
+    - lib/docs/examples/tabs/
+    - lib/docs/examples/text_input/
+    - lib/docs/examples/textarea/
+    - lib/docs/examples/toast/
+    - lib/docs/examples/toggle/
+    - lib/docs/examples/video_embed/
