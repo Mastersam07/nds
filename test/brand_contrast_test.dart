@@ -6,11 +6,11 @@ import 'package:nds_flutter/nds_flutter.dart';
 void main() {
   final brands = {
     'Naija Green': NdsColors.naijaGreen,
-    'Naija Red': NdsColors.naijaGreen.withBrand(NdsBrandScale.naijaRed),
-    'Naija Yellow': NdsColors.naijaGreen.withBrand(NdsBrandScale.naijaYellow),
-    'Custom #FDD700': NdsColors.naijaGreen.withBrand(NdsBrandScale.fromSeed(const Color(0xFFFDD700))),
-    'Custom #C2A400': NdsColors.naijaGreen.withBrand(NdsBrandScale.fromSeed(const Color(0xFFC2A400))),
-    'Custom #FFF59D': NdsColors.naijaGreen.withBrand(NdsBrandScale.fromSeed(const Color(0xFFFFF59D))),
+    'Naija Red': NdsColors.naijaGreen.withBrand(.naijaRed),
+    'Naija Yellow': NdsColors.naijaGreen.withBrand(.naijaYellow),
+    'Custom #FDD700': NdsColors.naijaGreen.withBrand(.fromSeed(const Color(0xFFFDD700))),
+    'Custom #C2A400': NdsColors.naijaGreen.withBrand(.fromSeed(const Color(0xFFC2A400))),
+    'Custom #FFF59D': NdsColors.naijaGreen.withBrand(.fromSeed(const Color(0xFFFFF59D))),
   };
 
   group('every brand meets WCAG contrast on the page', () {
@@ -27,7 +27,7 @@ void main() {
 
   test('Naija Green is unchanged', () {
     const green = NdsColors.naijaGreen;
-    final rebranded = green.withBrand(NdsBrandScale.naijaGreen);
+    final rebranded = green.withBrand(.naijaGreen);
     expect(green.controlSelected, green.primary.base);
     expect(rebranded.controlSelected, green.primary.base);
     expect(rebranded.borderFocus, green.borderFocus);
@@ -35,13 +35,13 @@ void main() {
   });
 
   test('a light brand keeps its colour as the button fill', () {
-    final yellow = NdsColors.naijaGreen.withBrand(NdsBrandScale.naijaYellow);
+    final yellow = NdsColors.naijaGreen.withBrand(.naijaYellow);
     expect(yellow.primary.base, NdsBrandScale.naijaYellow.s600);
     expect(yellow.controlSelected, isNot(yellow.primary.base));
   });
 
   test('withBrand twice does not keep the earlier control shade', () {
-    final back = NdsColors.naijaGreen.withBrand(NdsBrandScale.naijaYellow).withBrand(NdsBrandScale.naijaGreen);
+    final back = NdsColors.naijaGreen.withBrand(.naijaYellow).withBrand(.naijaGreen);
     expect(back.controlSelected, NdsBrandScale.naijaGreen.s600);
   });
 }
