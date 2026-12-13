@@ -143,10 +143,14 @@ class _NdsTextInputState extends State<NdsTextInput> with NdsTextFieldOwner<NdsT
                   padding: isPhone
                       ? const .only(right: NdsSpacing.s100)
                       : const .symmetric(horizontal: NdsSpacing.s150),
-                  child: Text(
-                    prefix,
-                    style: theme.typography.bodyMedium.copyWith(
-                      color: widget.enabled ? c.textSecondary : c.textDisabled,
+                  // Not part of the value, and hidden from screen readers as in
+                  // the NDS template (aria-hidden).
+                  child: ExcludeSemantics(
+                    child: Text(
+                      prefix,
+                      style: theme.typography.bodyMedium.copyWith(
+                        color: widget.enabled ? c.textSecondary : c.textDisabled,
+                      ),
                     ),
                   ),
                 ),
@@ -172,7 +176,8 @@ class _NdsTextInputState extends State<NdsTextInput> with NdsTextFieldOwner<NdsT
                     maxLength: widget.maxLength ?? (isPhone ? 10 : null),
                     onChanged: widget.onChanged,
                     onSubmitted: widget.onSubmitted,
-                    semanticLabel: widget.label,
+                    semanticLabel: widget.optional ? '${widget.label} (optional)' : widget.label,
+                    semanticsRequired: widget.required ? true : null,
                   ),
                 ),
               ),
@@ -184,6 +189,7 @@ class _NdsTextInputState extends State<NdsTextInput> with NdsTextFieldOwner<NdsT
     );
 
     return NdsFieldLayout(
+      labelInControl: true,
       label: widget.showLabel ? widget.label : null,
       required: widget.required,
       optional: widget.optional,
@@ -313,7 +319,8 @@ class _NdsTextareaState extends State<NdsTextarea> with NdsTextFieldOwner<NdsTex
             minLines: widget.rows,
             textCapitalization: .sentences,
             onChanged: _onChanged,
-            semanticLabel: widget.label,
+            semanticLabel: widget.optional ? '${widget.label} (optional)' : widget.label,
+            semanticsRequired: widget.required ? true : null,
           ),
         );
       },
@@ -324,6 +331,7 @@ class _NdsTextareaState extends State<NdsTextarea> with NdsTextFieldOwner<NdsTex
       null => null,
     };
     return NdsFieldLayout(
+      labelInControl: true,
       label: widget.label,
       required: widget.required,
       optional: widget.optional,
