@@ -105,18 +105,26 @@ double ndsContrast(Color a, Color b) {
 extension NdsColorsBrand on NdsColors {
   /// These roles on another brand scale: the primary action, links, the
   /// focus ring and the current-page marker. Labels on the fill switch to
-  /// dark text where white would fall below 4.5:1, and links step darker
-  /// until they reach 4.5:1 on the canvas.
+  /// dark text where white would fall below 4.5:1. Links step darker until
+  /// they reach 4.5:1 on the canvas, and selected controls and the focus ring
+  /// until they reach 3:1. Override the ring with `copyWith(borderFocus:)`,
+  /// for example to keep a navy ring on a gold brand.
   NdsColors withBrand(NdsBrandScale brand) {
     final onFill = ndsContrast(textWhite, brand.s600) >= 4.5 ? textWhite : textPrimary;
-    var link = brand.s600;
-    for (final candidate in [brand.s600, brand.s700, brand.s800, brand.s900]) {
-      link = candidate;
-      if (ndsContrast(candidate, surfaceCanvas) >= 4.5) break;
-    }
+    // The first shade dark enough for its job on the page: 4.5:1 for link
+    // text, 3:1 for controls and the focus ring (WCAG 1.4.3, 1.4.11).
+    // A seed so light that even its darkest shade fails falls back to the
+    // text colour, so contrast always holds.
+    Color firstReaching(double ratio, List<Color> shades) =>
+        shades.firstWhere((shade) => ndsContrast(shade, surfaceCanvas) >= ratio, orElse: () => textPrimary);
+    final darker = [brand.s600, brand.s700, brand.s800, brand.s900, brand.s950];
+    final control = firstReaching(3, darker);
     return copyWith(
-      textLink: link,
-      borderFocus: brand.s500,
+      textLink: firstReaching(4.5, darker),
+      borderFocus: firstReaching(3, [brand.s500, ...darker]),
+      // Light brands keep their colour as the button fill but draw selected
+      // controls in a darker shade, so they stay visible on the page.
+      control: control,
       brand900: brand.s900,
       primary: NdsActionColors(
         base: brand.s600,

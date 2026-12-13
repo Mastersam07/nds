@@ -75,7 +75,7 @@ class NdsCheckbox extends StatelessWidget {
         final (border, fill, tick) = switch ((enabled, value)) {
           (false, true) => (c.borderSubtle, c.borderSubtle, c.textDisabled),
           (false, false) => (c.borderSubtle, c.surfaceMuted, c.textDisabled),
-          (true, true) => (c.primary.base, c.primary.base, c.primary.text),
+          (true, true) => (c.controlSelected, c.controlSelected, c.onControlSelected),
           (true, false) => (hasError ? c.error.surface : c.borderStrong, c.surfaceCanvas, c.textWhite),
         };
         final box = _controlRing(
@@ -171,8 +171,8 @@ class NdsRadio<T> extends StatelessWidget {
       builder: (context, s) {
         final (border, dot) = switch ((enabled, selected)) {
           (false, _) => (c.borderSubtle, c.textDisabled),
-          (true, true) => (c.primary.base, c.primary.base),
-          (true, false) => (hasError ? c.error.surface : c.borderStrong, c.primary.base),
+          (true, true) => (c.controlSelected, c.controlSelected),
+          (true, false) => (hasError ? c.error.surface : c.borderStrong, c.controlSelected),
         };
         final circle = _controlRing(
           context,
@@ -472,7 +472,7 @@ class NdsToggle extends StatelessWidget {
       builder: (context, s) {
         final track = switch ((enabled, value)) {
           (false, _) => c.surfaceContainer,
-          (_, true) => c.primary.base,
+          (_, true) => c.controlSelected,
           _ => c.textMuted,
         };
         return Row(
