@@ -363,7 +363,7 @@ comp('card','Card','One self-contained item, such as a news story, a service or 
   'Give images a description, or mark them as decorative.',
   'Keep the parts and their order the same across a set.'])
 comp('key_figures','Key figures','A row of numbers with short labels that shows results at a glance.','key-figures','Content',
- [('key_figures_default','Default','Numbers count up once; reduced motion shows them at once.',260)],
+ [('key_figures_default','Default','Numbers count up once; reduced motion shows them at once. Figures stack when they don\'t fit side by side, and a number never breaks across lines.',260)],
  [P('figures','List<NdsKeyFigure>','Value and label pairs.'),P('source','String?','Where the figures come from, and the date.'),
   P('alignStart','bool','Left-aligned, for cards.','false'),P('divider','bool','Lines between figures.','true'),P('countUp','bool','Animate numbers.','true')],
  ['Use key figures for headline results with a clear source and date, usually three in a row.',

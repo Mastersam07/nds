@@ -1026,7 +1026,7 @@ final keyFiguresDoc = ComponentDoc(
     ComponentExample(
       id: 'key_figures_default',
       title: 'Default',
-      description: 'Numbers count up once; reduced motion shows them at once.',
+      description: 'Numbers count up once; reduced motion shows them at once. Figures stack when they don\'t fit side by side, and a number never breaks across lines.',
       minPreviewHeight: 260,
       builder: (_) => const KeyFiguresDefaultExample(),
     ),

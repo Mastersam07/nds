@@ -27,7 +27,7 @@ Design guidance: https://www.design.gov.ng/components/key-figures/
 
 ## Default
 
-Numbers count up once; reduced motion shows them at once.
+Numbers count up once; reduced motion shows them at once. Figures stack when they don't fit side by side, and a number never breaks across lines.
 
 ```dart
 import 'package:flutter/widgets.dart';
