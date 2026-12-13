@@ -222,6 +222,11 @@ class NdsKeyFigures extends StatelessWidget {
     final textAlign = alignStart ? TextAlign.start : TextAlign.center;
     final animate = countUp && !(MediaQuery.maybeDisableAnimationsOf(context) ?? false);
 
+    final numberStyle = t.headlineLarge.copyWith(
+      color: c.textPrimary,
+      fontFeatures: const [FontFeature.tabularFigures()],
+    );
+
     Widget item(NdsKeyFigure f) => Semantics(
       label: '${f.value} ${f.label}',
       excludeSemantics: true,
@@ -229,12 +234,7 @@ class NdsKeyFigures extends StatelessWidget {
         crossAxisAlignment: align,
         mainAxisSize: .min,
         children: [
-          _CountUp(
-            value: f.value,
-            animate: animate,
-            style: t.headlineLarge.copyWith(color: c.textPrimary, fontFeatures: const [FontFeature.tabularFigures()]),
-            textAlign: textAlign,
-          ),
+          _CountUp(value: f.value, animate: animate, style: numberStyle, textAlign: textAlign),
           const SizedBox(height: NdsSpacing.s100),
           Text(
             f.label,
@@ -246,36 +246,59 @@ class NdsKeyFigures extends StatelessWidget {
     );
 
     final line = BorderSide(color: c.borderDivider);
-    final Widget list;
-    if (wide) {
-      list = IntrinsicHeight(
-        child: Row(
-          crossAxisAlignment: .stretch,
-          children: [
-            for (final (i, figure) in figures.indexed)
-              Expanded(
-                child: Container(
-                  padding: const .symmetric(horizontal: NdsSpacing.s300),
-                  decoration: BoxDecoration(border: i > 0 && divider ? BorderDirectional(start: line) : null),
-                  child: item(figure),
-                ),
-              ),
-          ],
-        ),
-      );
-    } else {
-      list = Column(
+    final scaler = MediaQuery.textScalerOf(context);
+    final direction = Directionality.of(context);
+    double numberWidth(String value) {
+      final painter = TextPainter(
+        text: TextSpan(text: value, style: numberStyle),
+        textDirection: direction,
+        textScaler: scaler,
+        maxLines: 1,
+      )..layout();
+      final width = painter.width;
+      painter.dispose();
+      return width;
+    }
+
+    // Figures sit side by side only when every number fits its column. A
+    // number never breaks across lines, so a row that is too narrow stacks.
+    bool fitsSideBySide(double width) {
+      final column = width / figures.length - NdsSpacing.s300 * 2;
+      return figures.every((f) => numberWidth(f.value) <= column);
+    }
+
+    Widget sideBySide() => IntrinsicHeight(
+      child: Row(
         crossAxisAlignment: .stretch,
         children: [
           for (final (i, figure) in figures.indexed)
-            Container(
-              padding: const .symmetric(vertical: NdsSpacing.s300),
-              decoration: BoxDecoration(border: i > 0 && divider ? Border(top: line) : null),
-              child: item(figure),
+            Expanded(
+              child: Container(
+                padding: const .symmetric(horizontal: NdsSpacing.s300),
+                decoration: BoxDecoration(border: i > 0 && divider ? BorderDirectional(start: line) : null),
+                child: item(figure),
+              ),
             ),
         ],
-      );
-    }
+      ),
+    );
+
+    Widget stacked() => Column(
+      crossAxisAlignment: .stretch,
+      children: [
+        for (final (i, figure) in figures.indexed)
+          Container(
+            padding: const .symmetric(vertical: NdsSpacing.s300),
+            decoration: BoxDecoration(border: i > 0 && divider ? Border(top: line) : null),
+            child: item(figure),
+          ),
+      ],
+    );
+
+    final list = switch (wide) {
+      true => LayoutBuilder(builder: (context, box) => fitsSideBySide(box.maxWidth) ? sideBySide() : stacked()),
+      false => stacked(),
+    };
 
     return Column(
       crossAxisAlignment: alignStart ? .start : .center,
@@ -308,6 +331,16 @@ class _CountUp extends StatelessWidget {
 
   static final RegExp _number = RegExp(r'^([^\d]*)([\d,]+(?:\.\d+)?)(.*)$');
 
+  /// One line that shrinks to fit rather than breaking inside the number.
+  Widget _figure(String text) => FittedBox(
+    fit: .scaleDown,
+    alignment: switch (textAlign) {
+      .center => .center,
+      _ => .centerStart,
+    },
+    child: Text(text, style: style, textAlign: textAlign, maxLines: 1, softWrap: false),
+  );
+
   @override
   Widget build(BuildContext context) {
     // A match always fills all three groups, so the nulls never reach the fallback.
@@ -322,11 +355,11 @@ class _CountUp extends StatelessWidget {
         builder: (context, v, _) {
           var s = v.toStringAsFixed(decimals);
           if (grouped) s = _group(s);
-          return Text('$prefix$s$suffix', style: style, textAlign: textAlign);
+          return _figure('$prefix$s$suffix');
         },
       );
     }
-    return Text(value, style: style, textAlign: textAlign);
+    return _figure(value);
   }
 
   static String _group(String s) {
