@@ -599,7 +599,8 @@ class _NdsComboBoxState<T> extends State<NdsComboBox<T>> {
                     focusNode: _focus,
                     enabled: _enabled,
                     placeholder: widget.placeholder,
-                    semanticLabel: widget.label,
+                    semanticLabel: widget.optional ? '${widget.label} (optional)' : widget.label,
+                    semanticsRequired: widget.required ? true : null,
                     semanticsExpanded: _open,
                     onTap: () => setState(() => _open = true),
                     onChanged: _filterChanged,
@@ -631,6 +632,7 @@ class _NdsComboBoxState<T> extends State<NdsComboBox<T>> {
         if (_open) setState(() => _open = false);
       },
       child: NdsFieldLayout(
+        labelInControl: true,
         label: widget.label,
         required: widget.required,
         optional: widget.optional,

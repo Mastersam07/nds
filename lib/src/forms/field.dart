@@ -156,6 +156,7 @@ class NdsFieldLayout extends StatelessWidget {
     this.error,
     this.invalid = false,
     this.announceError = true,
+    this.labelInControl = false,
     required this.control,
   });
 
@@ -174,6 +175,11 @@ class NdsFieldLayout extends StatelessWidget {
 
   /// False when [error] changes as people type, so it is not a live region.
   final bool announceError;
+
+  /// The control already announces the label (and whether it is required or
+  /// optional), like an HTML `<label for>`. The visible label is then hidden
+  /// from screen readers so it is not read twice.
+  final bool labelInControl;
   final Widget control;
 
   @override
@@ -181,7 +187,10 @@ class NdsFieldLayout extends StatelessWidget {
     final outer = NdsFieldDescription.maybeOf(context);
     final children = <Widget?>[
       if (label case final label?)
-        NdsFieldLabel(label: label, required: required, optional: optional, enabled: enabled),
+        ExcludeSemantics(
+          excluding: labelInControl,
+          child: NdsFieldLabel(label: label, required: required, optional: optional, enabled: enabled),
+        ),
       NdsFieldDescription(
         hint: hint ?? outer?.hint,
         error: error ?? outer?.error,

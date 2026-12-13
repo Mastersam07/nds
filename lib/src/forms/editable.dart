@@ -37,6 +37,7 @@ class NdsEditable extends StatefulWidget {
     this.onTap,
     this.semanticLabel,
     this.semanticsExpanded,
+    this.semanticsRequired,
     this.scrollPadding = const .all(20),
   });
 
@@ -47,6 +48,9 @@ class NdsEditable extends StatefulWidget {
   final Color? placeholderColor;
   final bool enabled;
   final bool readOnly;
+
+  /// Marks the field required for screen readers, like `aria-required`.
+  final bool? semanticsRequired;
   final bool obscureText;
   final TextInputType? keyboardType;
   final TextInputAction? textInputAction;
@@ -169,7 +173,14 @@ class _NdsEditableState extends State<NdsEditable> implements TextSelectionGestu
     // The hint or error under the field describes it, like aria-describedby.
     final description = NdsFieldDescription.maybeOf(context);
     final hint = [?description?.semanticHint, ?placeholder].join(', ');
+    // Its own node, so nearby text (a section heading, a prefix, a swatch)
+    // never merges into the field's name, and an explicit enabled state, so
+    // the web never reports an editable field as disabled.
     return Semantics(
+      container: true,
+      enabled: widget.enabled,
+      readOnly: widget.readOnly || !widget.enabled ? true : null,
+      isRequired: widget.semanticsRequired,
       label: widget.semanticLabel,
       hint: hint.isEmpty ? null : hint,
       validationResult: description?.validationResult ?? .none,
