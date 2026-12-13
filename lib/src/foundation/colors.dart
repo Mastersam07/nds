@@ -94,6 +94,7 @@ class NdsColors {
     required this.error,
     required this.brand900,
     required this.scrim,
+    this.control,
   });
 
   static const NdsColors naijaGreen = NdsColors(
@@ -193,6 +194,28 @@ class NdsColors {
   /// Modal backdrop: static black at 50%.
   final Color scrim;
 
+  /// The selected state of radios, checkboxes, toggles and stepper markers.
+  /// Null uses [primary]'s base, as the published Naija Green does.
+  /// [NdsColorsBrand.withBrand] sets it when the brand's fill is too light to
+  /// reach 3:1 on the page (WCAG 1.4.11).
+  final Color? control;
+
+  /// What selected controls are drawn in: [control], or the primary fill.
+  Color get controlSelected => control ?? primary.base;
+
+  /// A tick or dot on [controlSelected]: white or dark, whichever contrasts
+  /// more.
+  Color get onControlSelected {
+    double ratio(Color a, Color b) {
+      final (la, lb) = (a.computeLuminance(), b.computeLuminance());
+      final (hi, lo) = la > lb ? (la, lb) : (lb, la);
+      return (hi + 0.05) / (lo + 0.05);
+    }
+
+    final fill = controlSelected;
+    return ratio(textWhite, fill) >= ratio(textPrimary, fill) ? textWhite : textPrimary;
+  }
+
   Color get staticWhite => NdsPalette.white;
   Color get staticBlack => NdsPalette.black;
   Color get staticNaijaGreen => NdsPalette.naijaGreen;
@@ -234,6 +257,7 @@ class NdsColors {
     NdsStatusColors? error,
     Color? brand900,
     Color? scrim,
+    Color? control,
   }) => NdsColors(
     textPrimary: textPrimary ?? this.textPrimary,
     textSecondary: textSecondary ?? this.textSecondary,
@@ -262,6 +286,7 @@ class NdsColors {
     error: error ?? this.error,
     brand900: brand900 ?? this.brand900,
     scrim: scrim ?? this.scrim,
+    control: control ?? this.control,
   );
 
   static NdsColors lerp(NdsColors a, NdsColors b, double t) {
@@ -294,6 +319,10 @@ class NdsColors {
       error: .lerp(a.error, b.error, t),
       brand900: c(a.brand900, b.brand900),
       scrim: c(a.scrim, b.scrim),
+      control: switch ((a.control, b.control)) {
+        (null, null) => null,
+        _ => c(a.controlSelected, b.controlSelected),
+      },
     );
   }
 }

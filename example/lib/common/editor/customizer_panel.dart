@@ -202,6 +202,18 @@ class _PanelState extends State<_Panel> {
                   ),
                   _ContrastRow(label: 'Link on the page', fg: edited.textLink, bg: edited.surfaceCanvas, min: 4.5),
                   _ContrastRow(
+                    label: 'Selected control on the page',
+                    fg: edited.controlSelected,
+                    bg: edited.surfaceCanvas,
+                    min: 3,
+                  ),
+                  _ContrastRow(
+                    label: 'Tick on a selected control',
+                    fg: edited.onControlSelected,
+                    bg: edited.controlSelected,
+                    min: 3,
+                  ),
+                  _ContrastRow(
                     label: 'Focus ring on the page',
                     fg: edited.borderFocus,
                     bg: edited.surfaceCanvas,

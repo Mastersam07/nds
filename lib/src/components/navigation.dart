@@ -437,9 +437,9 @@ class NdsStepper extends StatelessWidget {
       .complete => Container(
         width: size,
         height: size,
-        decoration: BoxDecoration(color: c.primary.base, shape: .circle),
+        decoration: BoxDecoration(color: c.controlSelected, shape: .circle),
         alignment: .center,
-        child: NdsIcon(NdsIcons.check, size: iconSize, color: c.primary.text),
+        child: NdsIcon(NdsIcons.check, size: iconSize, color: c.onControlSelected),
       ),
       .error => NdsIcon(NdsIcons.error, size: size, color: c.error.surface),
       .explainer => Container(
@@ -455,7 +455,7 @@ class NdsStepper extends StatelessWidget {
         decoration: BoxDecoration(
           color: c.surfaceCanvas,
           shape: .circle,
-          border: .all(color: state == .current ? c.primary.border : c.borderStrong, width: NdsBorderWidth.thick),
+          border: .all(color: state == .current ? c.controlSelected : c.borderStrong, width: NdsBorderWidth.thick),
         ),
         alignment: .center,
         child: Text(
@@ -481,7 +481,7 @@ class NdsStepper extends StatelessWidget {
 
   Color _connector(NdsThemeData theme, int i) {
     final c = theme.colors;
-    return _state(i) == .complete ? c.primary.border : c.borderDefault;
+    return _state(i) == .complete ? c.controlSelected : c.borderDefault;
   }
 
   @override
@@ -516,7 +516,7 @@ class NdsStepper extends StatelessWidget {
                       FractionallySizedBox(
                         widthFactor: (cur + 1) / n,
                         heightFactor: 1,
-                        child: ColoredBox(color: c.primary.base),
+                        child: ColoredBox(color: c.controlSelected),
                       ),
                     ],
                   ),
