@@ -58,7 +58,18 @@ class _AppShellState extends State<AppShell> {
     final wide = theme.layout.device == .desktop;
     final windowWidth = MediaQuery.sizeOf(context).width;
     final page = ComponentDocPage(key: ValueKey(widget.doc.slug), doc: widget.doc);
-    final sidebar = _Sidebar(current: widget.doc.slug, onSelect: _go);
+    final sidebar = _Sidebar(
+      current: widget.doc.slug,
+      onSelect: _go,
+      // The top bar has no room for Customise on narrow screens, so the menu
+      // always offers it there.
+      onCustomise: wide
+          ? null
+          : () {
+              setState(() => _menuOpen = false);
+              editor.toggle();
+            },
+    );
 
     Widget site = ColoredBox(
       color: c.surfaceCanvas,
@@ -163,8 +174,19 @@ class _Header extends StatelessWidget {
   final bool editorOpen;
   final VoidCallback onEditor;
 
+  /// Below this much room (after text scaling) the badge and Customise
+  /// don't fit beside the title and Menu; Customise moves into the menu.
+  static const double _compactBelow = 480;
+
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) {
+      final scale = MediaQuery.textScalerOf(context).scale(1);
+      return _bar(context, compact: showMenu && box.maxWidth / scale < _compactBelow);
+    },
+  );
+
+  Widget _bar(BuildContext context, {required bool compact}) {
     final theme = NdsTheme.of(context);
     final c = theme.colors;
     final t = theme.typography;
@@ -195,11 +217,15 @@ class _Header extends StatelessWidget {
               style: t.titleSmall.copyWith(color: c.textPrimary),
             ),
           ),
-          const SizedBox(width: NdsSpacing.s100),
-          const NdsBadge(label: 'Flutter', variant: .success),
+          if (!compact) ...[
+            const SizedBox(width: NdsSpacing.s100),
+            const NdsBadge(label: 'Flutter', variant: .success),
+          ],
           const Spacer(),
-          NdsButton(label: 'Customise', size: .sm, variant: editorOpen ? .secondary : .tertiary, onPressed: onEditor),
-          const SizedBox(width: NdsSpacing.s100),
+          if (!compact) ...[
+            NdsButton(label: 'Customise', size: .sm, variant: editorOpen ? .secondary : .tertiary, onPressed: onEditor),
+            const SizedBox(width: NdsSpacing.s100),
+          ],
           if (showMenu)
             NdsButton(
               label: menuOpen ? 'Close' : 'Menu',
@@ -215,10 +241,13 @@ class _Header extends StatelessWidget {
 }
 
 class _Sidebar extends StatefulWidget {
-  const _Sidebar({required this.current, required this.onSelect});
+  const _Sidebar({required this.current, required this.onSelect, this.onCustomise});
 
   final String current;
   final ValueChanged<ComponentDoc> onSelect;
+
+  /// Shows a Customise button at the top of the menu.
+  final VoidCallback? onCustomise;
 
   @override
   State<_Sidebar> createState() => _SidebarState();
@@ -247,6 +276,16 @@ class _SidebarState extends State<_Sidebar> {
         controller: _scroll,
         padding: const .symmetric(vertical: NdsSpacing.s300, horizontal: NdsSpacing.s200),
         children: [
+          if (widget.onCustomise case final onCustomise?)
+            Padding(
+              padding: const .symmetric(horizontal: NdsSpacing.s150),
+              child: NdsButton(
+                label: 'Customise the theme',
+                variant: .secondary,
+                fullWidth: true,
+                onPressed: onCustomise,
+              ),
+            ),
           for (final group in allGroups) ...[
             Padding(
               padding: const .fromLTRB(NdsSpacing.s150, NdsSpacing.s200, NdsSpacing.s150, NdsSpacing.s100),
