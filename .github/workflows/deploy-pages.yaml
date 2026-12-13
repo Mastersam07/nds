@@ -28,6 +28,10 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
+          # The version the package is built and tested with. Newer stables
+          # deprecate package:flutter/material.dart (moving to material_ui),
+          # which the opt-in interop library still uses.
+          flutter-version: 3.47.9
           cache: true
 
       - name: Configure GitHub Pages
