@@ -5,6 +5,8 @@ analyzer:
     - "**/*.g.dart"
     - lib/src/foundation/nds_icons.dart
     - build/**
+    # A separate package with its own dependencies; CI analyzes it on its own.
+    - tool/nds_lints/**
 
 linter:
   rules:
